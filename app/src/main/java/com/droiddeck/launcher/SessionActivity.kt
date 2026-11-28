@@ -5758,8 +5758,8 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
             applyTouchRouting()
         }
         view.onPaste = {
-            sendGuestKey(29, true); sendGuestKey(47, true)
-            sendGuestKey(47, false); sendGuestKey(29, false)
+            sendGuestKey(KEY_LEFTCTRL, true); sendGuestKey(KEY_PASTE_V, true)
+            sendGuestKey(KEY_PASTE_V, false); sendGuestKey(KEY_LEFTCTRL, false)
         }
         view.onSaved = {
             device.plugged = false
