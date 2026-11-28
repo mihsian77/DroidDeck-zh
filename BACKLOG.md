@@ -45,9 +45,14 @@
 - 不走 `winlator-input-kit` 的 keysym 方案：它的前提是有 X 协议注入点（`0x01000000 | codepoint` 当 keysym 发给
   xserver），本仓库输入是写 evdev 环（`heldKeys.set` → fakeinput ring），没有 X 注入通道。接过来要先补一层
   X 协议客户端，比剪贴板路线重得多。
-- 路线（待实施）：IME `commitText` 里出现非 ASCII 时，写剪贴板文件并按需发一次粘贴键（wine 下 `Ctrl+V`，
-  纯 X 程序 `Shift+Insert`，做成设置项）。风险点：wine 的 X clipboard 是否取 UTF8_STRING 需要实测。
-- 未验证：wine/Proton 下 UTF-8 粘贴是否完整、粘贴键在各游戏里是否被拦截——需真机。
+- 已落地（`a103678bf`，CI `46174125366` success）：`KeyboardHost` 加 `onUnmappableText`，`type()` 遇到非
+  ASCII 整串交给它；会话侧先 `SessionClipboard.offerToGuest` 写 guest 剪贴板，120ms 后发粘贴键——桌面会话
+  `Shift+Insert`，其余 `Ctrl+V`。纯 ASCII 仍走 evdev 逐键，行为不变。四例单测覆盖 CJK、混排、带重音拉丁文、无 sink。
+- 未覆盖：底部桌面面板的键盘（`BottomDesktopPanel.kt`）和副屏键盘（`SecondScreenPresentation.kt`）各自建
+  `KeyboardHost` 且没接 sink，从那两个入口打中文仍丢弃，与旧版一致。要不要一起接没定。
+- 已知副作用：发布前会顶掉 guest 里原有的剪贴板内容；且 `publish` 在主线程写文件（几十 KB 级，未见卡顿）。
+- 未验证-需真机：wine/Proton 是否取 `UTF8_STRING` 而非 `STRING`、粘贴键是否被游戏窗口拦截、120ms 够不够
+  Xwayland 重新发布 selection。
 
 ## 已修
 
