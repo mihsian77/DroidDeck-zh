@@ -967,6 +967,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         }
         keyboard = KeyboardHost(this).also { host ->
             host.onImeChanged = ::onPrimaryImeChanged
+            host.onUnmappableText = ::pasteViaGuestClipboard
             root.addView(host)
         }
         desktopKeyboardButton = com.droiddeck.launcher.input.DesktopKeyboardButton(this) { showPrimaryKeyboard() }
@@ -5962,6 +5963,30 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         heldKeys.set(owner, code, down)
     }
 
+    /**
+     * Carries text the evdev path cannot: put it on the guest clipboard first, then press
+     * paste. Wine reads Ctrl+V; plain X programs (desktop sessions) want Shift+Insert.
+     */
+    private fun pasteViaGuestClipboard(text: String) {
+        if (!sessionClipboard.offerToGuest(text)) return
+        // Xwayland only republishes the selection once it has processed the new owner;
+        // pressing paste straight away can land the previous clipboard instead.
+        uiHandler.postDelayed({
+            if (!SessionState.running) return@postDelayed
+            if (SessionState.mode == SessionService.MODE_DESKTOP) {
+                sendGuestKey(KEY_LEFTSHIFT, true, 1)
+                sendGuestKey(KEY_INSERT, true, 1)
+                sendGuestKey(KEY_INSERT, false, 1)
+                sendGuestKey(KEY_LEFTSHIFT, false, 1)
+            } else {
+                sendGuestKey(KEY_LEFTCTRL, true, 1)
+                sendGuestKey(KEY_PASTE_V, true, 1)
+                sendGuestKey(KEY_PASTE_V, false, 1)
+                sendGuestKey(KEY_LEFTCTRL, false, 1)
+            }
+        }, PASTE_DELAY_MS)
+    }
+
     private fun capturePausedFrame(manual: Boolean = false, onDone: () -> Unit = {}) {
         fun skipped(reason: String) {
             if (manual) SessionEvents.record("pause.frame_skipped", mapOf("reason" to reason))
@@ -7166,6 +7191,10 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         private const val KEY_RIGHTCTRL = 97
         private const val KEY_A = 30
         private const val KEY_C = 46
+        private const val KEY_PASTE_V = 47
+        private const val KEY_INSERT = 110
+        private const val KEY_LEFTSHIFT = 42
+        private const val PASTE_DELAY_MS = 120L
         private const val KEY_END = 107
         private const val FIELD_READ_MS = 600L
         private const val FIELD_SETTLE_MS = 200L
