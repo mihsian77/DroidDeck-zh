@@ -78,6 +78,16 @@ class SessionClipboard(context: Context, private val hasFocus: () -> Boolean) {
         handler.removeCallbacksAndMessages(null)
     }
 
+    /**
+     * Puts [text] on the guest clipboard so the next paste lands it. Used for text the evdev
+     * keyboard path cannot carry (CJK and the like); the caller follows up with a paste key.
+     */
+    fun offerToGuest(text: String): Boolean {
+        if (text.isEmpty()) return false
+        publish(text)
+        return true
+    }
+
     fun refresh(changed: Boolean = false) {
         if (!active || !hasFocus()) return
         val clip = clipboard.primaryClip

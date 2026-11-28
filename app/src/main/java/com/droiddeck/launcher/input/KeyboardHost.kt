@@ -26,6 +26,12 @@ class KeyboardHost(
     var imeShowing = false
         private set
     var onImeChanged: ((Boolean) -> Unit)? = null
+    /**
+     * Handed the committed text when it contains characters the evdev map cannot express
+     * (CJK, emoji, accents). The guest only gets those through the clipboard, so the host
+     * decides how to paste; without a sink the text is dropped as before.
+     */
+    var onUnmappableText: ((String) -> Unit)? = null
     val hideMeansDismissal: Boolean
         get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.R || (shown && imeShowing)
 
@@ -93,11 +99,17 @@ class KeyboardHost(
 
     fun type(text: CharSequence?) {
         if (text.isNullOrEmpty()) return
-        val events = map.getEvents(text.toString().toCharArray())
+        val raw = text.toString()
+        // Keep the whole string together: one paste beats a char-by-char attempt where every
+        // CJK character would fail to map and get dropped one by one.
+        if (raw.any { it.code > 0x7f }) {
+            onUnmappableText?.let { it(raw); return }
+        }
+        val events = map.getEvents(raw.toCharArray())
         if (events != null) {
             for (event in events) sendKeyEvent(event)
         } else {
-            for (ch in text) {
+            for (ch in raw) {
                 val t = System.currentTimeMillis()
                 val down = KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_UNKNOWN, 0, 0,
                     KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0, 0)
