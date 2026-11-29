@@ -6067,7 +6067,11 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
      * paste. Wine reads Ctrl+V; plain X programs (desktop sessions) want Shift+Insert.
      */
     internal fun pasteViaGuestClipboard(text: String) {
-        if (!sessionClipboard.offerToGuest(text)) return
+        // 发布失败就别按粘贴键：剪贴板里还是上一份，粘进去的是错的内容。
+        if (!sessionClipboard.offerToGuest(text)) {
+            Log.w("SessionActivity", "clipboard publish failed, paste skipped")
+            return
+        }
         // Xwayland only republishes the selection once it has processed the new owner;
         // pressing paste straight away can land the previous clipboard instead.
         uiHandler.postDelayed({
