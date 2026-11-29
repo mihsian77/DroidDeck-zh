@@ -45,6 +45,30 @@
 - DownloadSource（`e7bcdfa9e`）：去掉 `api.github.com` 已提前返回后恒假的 `api` 判断与镜像过滤；`quickest` 不再在排序比较器里读 SharedPreferences。
 - 一键安装（`839d85549`）：目录扫描同时认 `desktop` 包，bundle 解出的两个包都会装。
 
+## 本批「输入链路 + 资源编译」收尾（2026-11-29）
+
+- 合上游 12 提交（`#3387` 右摇杆翻页 + `e9f3d8ec9` 修 `INVALID_DEVICE_ID`），merge `017c13866`，只动
+  `FrontEndActivity` / `PadBridge` / `PadMouse`，不碰字符串，翻译仍 4405/4405。
+- 剪贴板发布失败仍按粘贴键（`309b10309`）：`publish` 吞异常让 `offerToGuest` 恒 true，失败时会把上一份剪贴板
+  内容粘进游戏。改成 `publish` 返回 Boolean 一路透传，失败跳过按键并记日志。
+- 底部面板放弃 text-input、与副屏统一走剪贴板（`fc1cb0702` / merge `d9b259179`）：`BottomDesktopPanel` 构造加
+  `textFallback`，`onUnmappableText` 改为回调；`SessionActivity` 传 `::pasteViaGuestClipboard`，
+  `SecondScreenPresentation` 传 `sessionActivity::pasteViaGuestClipboard`，失败时 Toast `input_paste_failed`。
+  这样不用改 native、不用跨进程 IPC（`BottomDesktopCompositorService` 在 `:bottom_desktop` 进程，面板调不到）。
+- 资源编译两连挂：
+  1. `46257132295`：`game_zoom_hint` 里「100% 到 300%」的字面百分号被 aapt2 当格式符，30 个语言文件全中，
+     ko 先报 `Multiple substitutions specified in non-positional format`。30 条统一加 `formatted="false"`
+     （`e0b6f49f5`）。
+  2. `46257724578`：`input_paste_failed` 报 `Invalid unicode escape sequence`，位置还错位到
+     `input_strings.xml:3`。真实原因是英文值里 `Couldn't` 的裸单引号（`c57d2b69d` 改成 `Could not`）。
+- 构建 `46258311885`（`c57d2b69d`）全绿：Build、单元测试、三个签名变体、`publish-test`、packs 全 success。
+- **本地资源校验手段（重要）**：沙箱无 SDK 跑不了 `compileReleaseKotlin`，但 aapt2 是独立可执行文件。
+  从 `https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.9.2-12782657/aapt2-8.9.2-12782657-linux.jar`
+  解出 `aapt2`（2.19-12782657）后，`aapt2 compile --dir app/src/main/res -o /tmp/x.zip` 约 1.7 秒完成全量资源编译，
+  能直接抓到上面两类错误。改资源前先本地跑一遍，可以省掉一次 40 分钟的 CI 往返。Kotlin 层仍只能靠 CI。
+- 待定：上游 `game_zoom_hint` 字面百分号要不要报 issue（现在 30 个文件是本地 patch，下次 sync 可能冲突）；
+  中文输入要不要带设置开关、粘贴键是否暴露，尚无结论。
+
 ## 已修（2026-11-29）
 
 - 发版校验误判（`cad565771`）：`verify-apk.py` 的中文覆盖检查按同名文件比对，而上游把 `input_command_zoom_*` 的英文放在 `input_strings.xml`、中文放在 `input_zoom_strings.xml`，于是 zh.17 的发布前校验报「`input_strings.xml` 缺 2 条」，发版在第 6 步就停了。判定改成 en 该文件的键减去中文侧全量键集合。整份中文文件漏掉时这些键在全量里也不存在，照样报失败，检查强度没降。本地按三种情形验过：真实资源通过、删整份文件报 2 条、删单条报 1 条。
