@@ -39,6 +39,7 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 | 下载加速 | MirrorHub 按实测延迟选节点；数据包支持本地导入，离线也能装 |
 | GPU 兼容层 | MaliBridge、Venus、Xclipse 三条链路已编入并随包分发 |
 | Steam 区域预设 | 首次启动把下载区域设为 China - Shanghai，只写一次，不动已有配置 |
+| 中文输入 | 游戏会话里可以直接输入中文。桌面面板走合成器的 text-input 协议，其余入口走剪贴板加粘贴键（桌面模式 `Shift+Insert`，游戏模式 `Ctrl+V`），两条路径手感不同 |
 
 签名用的是本仓库自己的 release key，和上游 testkey 签的包不能互相覆盖安装，换过来之前先卸载。
 
