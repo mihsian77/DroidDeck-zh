@@ -23,6 +23,17 @@
 - 2026-11-28 清理：删 `0.7.1-zh.9`、`0.7.1-zh.10` 两个单资产 release 与 8 个孤儿 tag（`0.2.0`/`0.3.0`/`0.3.1`/`0.4.0-zh1`/`0.8.0`/`0.8.1`/`0.7.1-zh.9`/`0.7.1-zh.10`），删前核过 catalog 与代码零引用；issue #1 结案。
 - 2026-11-27 沙箱验证方式确定：`-Xmx2560m` + `kotlin.compiler.execution.strategy=in-process` + `--max-workers=1`，跑前清 `~/.gradle/caches/journal-1` 与 `*.lock`；收尾报 `Could not stop all services` / 缓存锁释放失败属环境噪音，看 `kotlin-classes/release` 产物与 `^e: ` 计数判定。
 
+## 本地验证能力（2026-11-29 实测）
+
+- 沙箱里 SDK 其实是齐的：`~/android-sdk` 有 platforms 34/35/36/37、build-tools 34/35/36、NDK 27/28/29；
+  JDK 17 在 `~/jdk17`（17.0.2）。之前记的「没有 SDK、JDK 11」是没配 `JAVA_HOME` 造成的误判。
+  写法：`export JAVA_HOME=$HOME/jdk17 ANDROID_HOME=$HOME/android-sdk`，`printf 'sdk.dir=...' > local.properties`（已 gitignore）。
+- 可用：`./gradlew :app:mergeReleaseResources` 359 秒通过（冷启动，含配置阶段）。这正是两次 CI 挂掉的那个 task，
+  以后改任何 res 先本地跑这一条，不用等 40 分钟往返。再快的粗筛是 `aapt2 compile --dir app/src/main/res`，1.7 秒。
+- 不可用：`./gradlew :app:compileReleaseKotlin` 在 4GB 内存的沙箱上跑 45 分钟没有 class 产出，
+  Gradle daemon RSS 涨到 3.4G、可用内存剩 45MB，等于在颠簸。Kotlin 层验证仍只能靠 CI。
+  （11-28 那次 24m21s 跑通，环境内存比现在宽裕，不要拿那次当现在的基线。）
+
 ## 待决策
 
 - [ ] cron `0 0 * * *` 是否挪到非整点（实际延迟约 7 小时才执行）
