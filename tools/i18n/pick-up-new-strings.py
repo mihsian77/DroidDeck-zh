@@ -74,11 +74,14 @@ def append_entries(path, entries):
 def zh_report(root):
     """列出英文源里有、zh-rCN 里没有的条目，带英文原文和建议落到的文件。
 
-    合并上游之后要补中文时用这个：它按文件对比（values/X.xml 对
-    values-zh-rCN/X.xml），比只比 key 集合更准 —— 分文件在同步时是直接合
-    进来的，同一批 key 可能散在几个文件里。
+    合并上游之后要补中文时用这个：按文件对比（values/X.xml 对
+    values-zh-rCN/X.xml），这样能说清该往哪个文件里写。上游有时把同一条
+    中文放进另一个分文件（比如 input_command_zoom_* 的中文在
+    values-zh-rCN/input_zoom_strings.xml，英文在 values/input_strings.xml），
+    所以再按全目录的 zh key 兜一层：别的文件里已经有的，不算缺口。
     """
-    gaps = []
+    everywhere = zh_keys(root)
+    gaps, elsewhere = [], []
     for path in sorted(glob.glob(os.path.join(root, "app/src/main/res/values/*.xml"))):
         name = os.path.basename(path)
         zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN", name)
@@ -93,10 +96,16 @@ def zh_report(root):
             if 'translatable="false"' in attrs:
                 continue
             key = re.search(r'name="([^"]+)"', attrs)
-            if not key or key.group(1) in have:
+            if not key:
                 continue
-            gaps.append((target, key.group(1), " ".join(body.split())))
-    return gaps
+            k = key.group(1)
+            if k in have:
+                continue
+            if k in everywhere:
+                elsewhere.append(k)
+                continue
+            gaps.append((target, k, " ".join(body.split())))
+    return gaps, elsewhere
 
 
 def main():
@@ -109,7 +118,9 @@ def main():
 
     root = args.root
     if args.zh_report:
-        gaps = zh_report(root)
+        gaps, elsewhere = zh_report(root)
+        if elsewhere:
+            print(f"已在其他分文件有中文，不用重翻：{', '.join(sorted(elsewhere))}")
         if not gaps:
             print("中文侧没有缺口")
             return 0
