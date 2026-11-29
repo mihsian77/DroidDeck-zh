@@ -8,6 +8,7 @@ on:
       - '**/*.md'
       - 'LICENSE'
       - '.gitignore'
+      - 'catalog.json'
   pull_request:
     branches: [ main ]
     types: [ opened, synchronize, reopened, ready_for_review ]
@@ -15,6 +16,7 @@ on:
       - '**/*.md'
       - 'LICENSE'
       - '.gitignore'
+      - 'catalog.json'
   workflow_dispatch:
 
 permissions:
