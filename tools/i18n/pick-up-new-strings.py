@@ -71,13 +71,53 @@ def append_entries(path, entries):
     open(path, "w", encoding="utf-8").write(head + block + "</resources>\n")
 
 
+def zh_report(root):
+    """列出英文源里有、zh-rCN 里没有的条目，带英文原文和建议落到的文件。
+
+    合并上游之后要补中文时用这个：它按文件对比（values/X.xml 对
+    values-zh-rCN/X.xml），比只比 key 集合更准 —— 分文件在同步时是直接合
+    进来的，同一批 key 可能散在几个文件里。
+    """
+    gaps = []
+    for path in sorted(glob.glob(os.path.join(root, "app/src/main/res/values/*.xml"))):
+        name = os.path.basename(path)
+        zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN", name)
+        text = open(path, encoding="utf-8").read()
+        if os.path.exists(zh_path):
+            have = set(re.findall(r'name="([^"]+)"', open(zh_path, encoding="utf-8").read()))
+            target = f"values-zh-rCN/{name}（已存在，追加）"
+        else:
+            have, target = set(), f"values-zh-rCN/{name}（整文件新建）"
+        for m in re.finditer(r"<string\s+([^>]*?)>(.*?)</string>", text, re.S):
+            attrs, body = m.group(1), m.group(2)
+            if 'translatable="false"' in attrs:
+                continue
+            key = re.search(r'name="([^"]+)"', attrs)
+            if not key or key.group(1) in have:
+                continue
+            gaps.append((target, key.group(1), " ".join(body.split())))
+    return gaps
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ref", default="upstream/main")
     parser.add_argument("--root", default=".")
+    parser.add_argument("--zh-report", action="store_true",
+                        help="只列出待翻译的条目，不改任何文件")
     args = parser.parse_args()
 
     root = args.root
+    if args.zh_report:
+        gaps = zh_report(root)
+        if not gaps:
+            print("中文侧没有缺口")
+            return 0
+        print(f"待翻译 {len(gaps)} 条：")
+        for target, key, source in gaps:
+            print(f"{target}\t{key}\t{source}")
+        return 0
+
     upstream = git_show(args.ref, "app/src/main/res/values/strings.xml")
 
     entries = {}
