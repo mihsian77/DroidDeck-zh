@@ -4461,6 +4461,10 @@
     <string name="dev_preview_shortcut">预览某个状态</string>
     <string name="dev_preview_shortcuts">预览快捷入口</string>
     <string name="dev_preview_shortcuts_hint">在状态对应的位置（例如游戏库工具栏）加一个预览按钮，就地切换状态</string>
+    <string name="dev_preview_steam_home">Steam 主页</string>
+    <string name="dev_preview_steam_none">未安装任何游戏</string>
+    <string name="dev_preview_steam_few">已安装 3 个游戏</string>
+    <string name="dev_preview_steam_many">已安装 12 个游戏</string>
     <string name="dev_ui_zoo">UI 图集</string>
     <string name="dev_ui_zoo_hint">平时难以进入的界面，选中后才显示</string>
     <string name="dev_ui_zoo_note">预览不改变任何真实数据：不会安装、移除或退出登录，菜单里的开关也不会保存。游戏库预览会一直保留，直到你从它的悬浮条结束或重启应用。</string>
