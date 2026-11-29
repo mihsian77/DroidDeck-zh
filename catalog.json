@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-40de929",
-    "title": "测试包 40de929",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：i18n: 补词脚本加待翻译报告\n\n版本：0.7.11-zh.16（40de929）\n文件名带 -test.40de929，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "40de92956097202200cfe981bb25cecf9e6f3209",
+    "tag": "test-209ab89",
+    "title": "测试包 209ab89",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：i18n: 待翻译报告跨文件兜底\n\n版本：0.7.11-zh.16（209ab89）\n文件名带 -test.209ab89，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "209ab899a800d7da420cf6032a143883292db24a",
     "pr": 0,
     "version": "0.7.11-zh.16",
     "versionCode": 39,
-    "publishedAt": 1795926923000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-40de929",
+    "publishedAt": 1795928947000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-209ab89",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.16-test.40de929.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-40de929/DroidDeck-0.7.11-zh.16-test.40de929.apk",
-        "size": 140035257,
-        "sha256": "a0ed08df593d9a76233b45229899f5daae404c87a3755a2e779f3ddc054f746b",
+        "name": "DroidDeck-0.7.11-zh.16-test.209ab89.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-209ab89/DroidDeck-0.7.11-zh.16-test.209ab89.apk",
+        "size": 140031161,
+        "sha256": "fff859e9b62f9e76a76596e5ef0bfaabf6e71befb7729f1e41a00ef297537f6b",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 39,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-209ab89",
+      "title": "测试包 209ab89",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：i18n: 待翻译报告跨文件兜底\n\n版本：0.7.11-zh.16（209ab89）\n文件名带 -test.209ab89，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "209ab899a800d7da420cf6032a143883292db24a",
+      "pr": 0,
+      "version": "0.7.11-zh.16",
+      "versionCode": 39,
+      "publishedAt": 1795928947000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-209ab89",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.16-test.209ab89.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-209ab89/DroidDeck-0.7.11-zh.16-test.209ab89.apk",
+          "size": 140031161,
+          "sha256": "fff859e9b62f9e76a76596e5ef0bfaabf6e71befb7729f1e41a00ef297537f6b",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 39,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-40de929",
       "title": "测试包 40de929",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-40de929/DroidDeck-0.7.11-zh.16-test.40de929.apk",
           "size": 140035257,
           "sha256": "a0ed08df593d9a76233b45229899f5daae404c87a3755a2e779f3ddc054f746b",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 39,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-e3177c7",
-      "title": "测试包 e3177c7",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：docs(backlog): 记录中文输入落地与未覆盖入口\n\n版本：0.7.11-zh.16（e3177c7）\n文件名带 -test.e3177c7，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "e3177c7a5ada58e4d2a86aa4c0bdab0e4a5d1e06",
-      "pr": 0,
-      "version": "0.7.11-zh.16",
-      "versionCode": 39,
-      "publishedAt": 1795892656000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-e3177c7",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.16-test.e3177c7.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-e3177c7/DroidDeck-0.7.11-zh.16-test.e3177c7.apk",
-          "size": 140031161,
-          "sha256": "54f7265b175897d71a1b78cdfd414c27497fd855aaa8b1a9d93c9151bc9f627c",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 39,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
