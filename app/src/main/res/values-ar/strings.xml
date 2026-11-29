@@ -4309,5 +4309,5 @@
     <string name="steam_store_session_wait">أوقف تنزيل Steam مؤقتًا أولاً</string>
     <string name="steam_store_linux_build">تثبّت هذه اللعبة إصدار Linux الخاص بها. ثبّتها من Steam.</string>
     <string name="game_zoom_title">تكبير اللعبة</string>
-    <string name="game_zoom_hint">اضبط تكبير اللعبة من 100% إلى 300%</string>
+    <string name="game_zoom_hint" formatted="false">اضبط تكبير اللعبة من 100% إلى 300%</string>
 </resources>

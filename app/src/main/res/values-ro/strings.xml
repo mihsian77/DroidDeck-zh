@@ -4189,5 +4189,5 @@
     <string name="steam_store_session_wait">Pune mai întâi pe pauză descărcarea Steam</string>
     <string name="steam_store_linux_build">Acest joc își instalează versiunea pentru Linux. Instalează-l din Steam.</string>
     <string name="game_zoom_title">Zoom joc</string>
-    <string name="game_zoom_hint">Reglați mărirea jocului între 100% și 300%</string>
+    <string name="game_zoom_hint" formatted="false">Reglați mărirea jocului între 100% și 300%</string>
 </resources>
