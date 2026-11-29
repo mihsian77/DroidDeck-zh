@@ -7302,7 +7302,9 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         private const val KEY_PASTE_V = 47
         private const val KEY_INSERT = 110
         private const val KEY_LEFTSHIFT = 42
-        private const val PASTE_DELAY_MS = 120L
+        // Xwayland 收到新的剪贴板内容后要重新发布 selection，120ms 偶尔不够，
+        // 那样按下去粘的是上一份内容。留足余量，代价是每次多等 0.18 秒。
+        private const val PASTE_DELAY_MS = 300L
         private const val KEY_END = 107
         private const val FIELD_READ_MS = 600L
         private const val FIELD_SETTLE_MS = 200L
