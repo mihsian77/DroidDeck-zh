@@ -8,6 +8,9 @@
 - 2026-11-29 中文输入补齐两个入口（`535a15d62`）：`BottomDesktopPanel` 与 `SecondScreenPresentation` 各自建的 `KeyboardHost` 都没接 `onUnmappableText`。底部面板接 `BottomDesktop.sendText` → `WaylandCompositor.textInputCommit`，走合成器 text-input，不经剪贴板；副屏走会话键码通路，接 `pasteViaGuestClipboard`（该方法 private 改 internal）。ASCII 仍走原键码。
 - 2026-11-29 README 补 DD-FG 署名（`83093b1a5`）：原来只写 LSFG。补 win-fg（The412Banner，MIT）与 `framegen/ddfg` 里改写的 FidelityFX SDK FSR3 Optical Flow，指向同目录 `NOTICE_FIDELITYFX_OPTICALFLOW.md`。
 - 2026-11-29 帧生成对比面板可行性（判据，未开工）：`vkp_framegen_set_engine` 只写原子变量并置 `g_cfg_dirty`，支持会话中途切换引擎，不需要重启；`nativeFrameGenStats` 返回 6 槽，`[2]` 是源帧率、`[3]` 是呈现帧率（都是 EMA α=0.25），HUD 已只读 `[3]`。所以 A/B 可以在同一会话里切引擎后各采样一段 `[2][3]`，不用两次启动。**疑点**：`[0]` 与 `[1]` 都返回 `g_planned`（上游 `83ec5708e cleanup (#764)` 引入，两行写重），目前无消费者，暂不影响显示，但谁按「计划/实际生成」去读就会拿到同一个数。
+- 2026-11-29 输入链路验证（静态，到 native 层）：`BottomDesktop.sendText` → `droiddeck_host_text_commit` → `text_input_host_commit`，最终走 `zwp_text_input_manager_v3` 的 `commit_string`。接受条件很严：焦点 surface 存在、该客户端已收 keyboard enter、且自己 enable 了输入上下文，三者缺一就丢弃。丢弃只写 logcat（`text-input: typed text dropped: no program accepts text input`），界面没有任何反馈；成功则打 `committed N chars to <program>`。这两行日志就是这套中文输入的判据，有设备时一条 logcat 即可确认。副屏那条走剪贴板，`PASTE_DELAY_MS = 120L`，Xwayland 重新发布 selection 慢于 120ms 时会贴到旧内容。
+- 2026-11-29 疑点修正：`win-fg` 仓库最新提交是 2026-09-09，没有领先 `v0.3.0` 之后的改动，之前记的「master 可能领先」不成立；这次 DDFG 改动是上游 DroidDeck 自己做的。
+- 2026-11-29 上游又进 2 个提交，待下次 sync 合入：`a847ae5f3`（#3387 右摇杆翻页，改 `FrontEndActivity`/`PadBridge`/`PadMouse`）、`e9f3d8ec9`（把 `InputDevice.INVALID_DEVICE_ID` 换成字面量 -1，修 #3387 引入的问题）。两个都不碰字符串资源，不需要补翻译。
 
 
 - 2026-11-27 zh.12（`0.7.11-zh.12` / vc35）已推送 `1d431628d`，CI run 45940539154 全绿（构建/单测/签名/catalog 都过），测试包 `test-1d43162` 已发布，catalog preview 已指向它。
