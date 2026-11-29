@@ -6070,6 +6070,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         // 发布失败就别按粘贴键：剪贴板里还是上一份，粘进去的是错的内容。
         if (!sessionClipboard.offerToGuest(text)) {
             Log.w("SessionActivity", "clipboard publish failed, paste skipped")
+            Toast.makeText(this, R.string.input_paste_failed, Toast.LENGTH_SHORT).show()
             return
         }
         // Xwayland only republishes the selection once it has processed the new owner;
@@ -6900,7 +6901,8 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
                     androidx.compose.ui.viewinterop.AndroidView(
                         factory = { context ->
                             com.droiddeck.launcher.ui.BottomDesktopPanel(context, openMenu, openMenu,
-                                (({ tapSteamButton() }) to ({ tapQam() })).takeIf { steam }, swapBack, fullResolution = true)
+                                (({ tapSteamButton() }) to ({ tapQam() })).takeIf { steam }, swapBack, fullResolution = true,
+                                textFallback = ::pasteViaGuestClipboard)
                         },
                         modifier = Modifier.fillMaxSize(),
                     )

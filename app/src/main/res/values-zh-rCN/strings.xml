@@ -3885,6 +3885,7 @@
     <string name="gpu_auto_system_hint">使用这颗 GPU 的内置驱动</string>
     <string name="input_layout_import_failed">无法导入此布局</string>
     <string name="input_reset_positions">重置位置</string>
+    <string name="input_paste_failed">没能把文本放进剪贴板，这次没有粘贴</string>
     <string name="input_show_label">显示标签</string>
     <string name="setup_android_text_field_keyboard">文本框使用的 Android 键盘</string>
     <string name="setup_low_storage_warning">存储空间不足时提醒</string>
