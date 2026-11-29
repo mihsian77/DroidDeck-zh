@@ -84,8 +84,7 @@ class SessionClipboard(context: Context, private val hasFocus: () -> Boolean) {
      */
     fun offerToGuest(text: String): Boolean {
         if (text.isEmpty()) return false
-        publish(text)
-        return true
+        return publish(text)
     }
 
     fun refresh(changed: Boolean = false) {
@@ -102,19 +101,23 @@ class SessionClipboard(context: Context, private val hasFocus: () -> Boolean) {
         publish(text)
     }
 
-    private fun publish(text: String?) {
+    /** Returns whether the guest got the text; a paste sent after a failure lands the previous clip. */
+    private fun publish(text: String?): Boolean {
         published = true
         shared = text
         WaylandCompositor.setClipboardText(text)
         val pending = File(hostFile.parentFile, "android-clipboard.pending")
-        try {
+        return try {
             hostFile.parentFile?.mkdirs()
             pending.writeText(text.orEmpty(), Charsets.UTF_8)
             Os.rename(pending.path, hostFile.path)
+            true
         } catch (e: IOException) {
             Log.w("SessionClipboard", "Could not share text with Xwayland", e)
+            false
         } catch (e: android.system.ErrnoException) {
             Log.w("SessionClipboard", "Could not publish text for Xwayland", e)
+            false
         } finally {
             pending.delete()
         }
