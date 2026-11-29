@@ -4,7 +4,11 @@
 
 - 2026-11-29 合上游 19 提交（`16e92db23`，merge `8051eae4d`）。唯一冲突在 `values/strings.xml`：上游新增的 `game_zoom_*` 与我们已有的 `display_*` 落在同一 hunk，保留上游新增、丢掉重复项。四个 Kotlin 文件自动合并，逐处核过自有改动仍在。补「游戏缩放」「调整游戏画面的放大倍率」两条中文后 en/zh 各 4404 条。升 vc40 / `0.7.11-zh.17`（`e9f707c8a`），CI `46226214030` 10/10 全绿。
 - 2026-11-29 zh.17 首次 dispatch 发版被 `verify-apk.py` 卡住（误判，见「已修（2026-11-29）」）。修复推 `00fca132a` 后，定时 sync 恰好命中上游新提交 `22642605e`（#3343，DDFG 帧生成性能与稳定性，改 `framegen/ddfg/`、`vk_present.c`，不碰字符串），由 sync 自动合入 main（merge `6069f8b4e`）。构建 `46231218503` 10/10 全绿，发版 `46232896884` 成功，release `0.7.11-zh.17`（id 462117426）tag 指向 `6069f8b4e`。
-- 2026-11-29 发现构建抢占问题（待修）：`catalog.json` 不在 build.yml 的 `paths-ignore` 里，每次 catalog 更新都触发一轮全量构建；`packs` job 与 sync/catalog 共用 `main-write` 组，排队中的会被后来的顶掉。`46229290645` 就是这样变成 cancelled 的（packs 从 05:28 排到 05:52，被定时 sync 挤掉）。
+- 2026-11-29 构建抢占已修（`4cff8a896`）：`catalog.json` 不在 build.yml 的 `paths-ignore` 里，每次 catalog 更新都拉起一轮全量构建；`packs` job 与 sync/catalog 共用 `main-write` 组，排队中的会被后来的顶掉。`46229290645` 就是这样变成 cancelled 的（packs 从 05:28 排到 05:52，被定时 sync 挤掉）。现在 catalog.json 变更不再触发构建。
+- 2026-11-29 中文输入补齐两个入口（`535a15d62`）：`BottomDesktopPanel` 与 `SecondScreenPresentation` 各自建的 `KeyboardHost` 都没接 `onUnmappableText`。底部面板接 `BottomDesktop.sendText` → `WaylandCompositor.textInputCommit`，走合成器 text-input，不经剪贴板；副屏走会话键码通路，接 `pasteViaGuestClipboard`（该方法 private 改 internal）。ASCII 仍走原键码。
+- 2026-11-29 README 补 DD-FG 署名（`83093b1a5`）：原来只写 LSFG。补 win-fg（The412Banner，MIT）与 `framegen/ddfg` 里改写的 FidelityFX SDK FSR3 Optical Flow，指向同目录 `NOTICE_FIDELITYFX_OPTICALFLOW.md`。
+- 2026-11-29 帧生成对比面板可行性（判据，未开工）：`vkp_framegen_set_engine` 只写原子变量并置 `g_cfg_dirty`，支持会话中途切换引擎，不需要重启；`nativeFrameGenStats` 返回 6 槽，`[2]` 是源帧率、`[3]` 是呈现帧率（都是 EMA α=0.25），HUD 已只读 `[3]`。所以 A/B 可以在同一会话里切引擎后各采样一段 `[2][3]`，不用两次启动。**疑点**：`[0]` 与 `[1]` 都返回 `g_planned`（上游 `83ec5708e cleanup (#764)` 引入，两行写重），目前无消费者，暂不影响显示，但谁按「计划/实际生成」去读就会拿到同一个数。
+
 
 - 2026-11-27 zh.12（`0.7.11-zh.12` / vc35）已推送 `1d431628d`，CI run 45940539154 全绿（构建/单测/签名/catalog 都过），测试包 `test-1d43162` 已发布，catalog preview 已指向它。
 - 2026-11-27 机制改造落地：写 main 的三个 workflow 统一 `concurrency: main-write`（catalog-zh 原 cancel-in-progress=true 已关）；sync 的 push 改三次重试并在失败后按白名单恢复 fork workflow、必要时重跑编译预检；白名单收敛到 `tools/ci/fork-whitelist.txt` 单一来源；冲突判定与漂移检查都读该文件，二进制文件单独标注；新增 `tools/ci/fork-assertions.txt` 19 条特性断言；新增 merge 后上游 workflow 漂移检查；`publish-packs` 由 `pull --rebase` 改为 `merge`。
