@@ -3,43 +3,43 @@
   "sourceRepo": "mihsian77/DroidDeck-zh",
   "ciRepo": "mihsian77/DroidDeck-zh",
   "stable": {
-    "tag": "0.7.11-zh.16",
-    "title": "0.7.11-zh.16 (stable)",
-    "summary": "## 0.7.11-zh.16 (stable)\n\n修退出登录不生效、一键安装只装一半、下载源测速排序重复读盘\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- GPU 兼容层与 add-on pack 未逐机型真机验证，详见 README「中文优…",
-    "commit": "d13e3052c1ff56369e384a9497c557f4f43a16d6",
+    "tag": "0.7.11-zh.17",
+    "title": "0.7.11-zh.17 (stable)",
+    "summary": "## 0.7.11-zh.17 (stable)\n\n合入上游 20 个提交：游戏画面缩放、共享存储开关，以及 DDFG 帧生成的一批性能与稳定性修复。游戏内中文输入和下载节点署名随本版一起发出。\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- G…",
+    "commit": "6069f8b4e96d439ab98ad9c589f320617b15bbc5",
     "pr": 0,
-    "version": "0.7.11-zh.16",
-    "versionCode": 39,
-    "publishedAt": 1795871999000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.16",
+    "version": "0.7.11-zh.17",
+    "versionCode": 40,
+    "publishedAt": 1795933151000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.17",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.16.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.16/DroidDeck-0.7.11-zh.16.apk",
-        "size": 140031161,
-        "sha256": "51c84e401f1acd210989049c0ee388300773181e77226096a04dda9c03d7e89e",
+        "name": "DroidDeck-0.7.11-zh.17.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.17/DroidDeck-0.7.11-zh.17.apk",
+        "size": 140117177,
+        "sha256": "c67e5e6defc7ceaeddc547d8c746debd2d511cfdec8bad0217da515809389cbf",
         "packageName": "com.droiddeck.launcher",
-        "versionCode": 39,
+        "versionCode": 40,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
       }
     }
   },
   "preview": {
-    "tag": "test-00fca13",
-    "title": "测试包 00fca13",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main'\n\n版本：0.7.11-zh.17（00fca13）\n文件名带 -test.00fca13，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "00fca132aa942d36f40597e739c8d4b652f3dfd8",
+    "tag": "test-6069f8b",
+    "title": "测试包 6069f8b",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'upstream/main' into auto-sync/upstream-20261129-22642605e\n\n版本：0.7.11-zh.17（6069f8b）\n文件名带 -test.6069f8b，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "6069f8b4e96d439ab98ad9c589f320617b15bbc5",
     "pr": 0,
     "version": "0.7.11-zh.17",
     "versionCode": 40,
-    "publishedAt": 1795931646000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-00fca13",
+    "publishedAt": 1795933061000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-6069f8b",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.17-test.00fca13.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-00fca13/DroidDeck-0.7.11-zh.17-test.00fca13.apk",
-        "size": 140113081,
-        "sha256": "52e4f98d59f120fd76296c54aff8b24ec103bc9793a9ba23f1610724f67cf482",
+        "name": "DroidDeck-0.7.11-zh.17-test.6069f8b.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-6069f8b/DroidDeck-0.7.11-zh.17-test.6069f8b.apk",
+        "size": 140117177,
+        "sha256": "c67e5e6defc7ceaeddc547d8c746debd2d511cfdec8bad0217da515809389cbf",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 40,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-6069f8b",
+      "title": "测试包 6069f8b",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'upstream/main' into auto-sync/upstream-20261129-22642605e\n\n版本：0.7.11-zh.17（6069f8b）\n文件名带 -test.6069f8b，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "6069f8b4e96d439ab98ad9c589f320617b15bbc5",
+      "pr": 0,
+      "version": "0.7.11-zh.17",
+      "versionCode": 40,
+      "publishedAt": 1795933061000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-6069f8b",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.17-test.6069f8b.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-6069f8b/DroidDeck-0.7.11-zh.17-test.6069f8b.apk",
+          "size": 140117177,
+          "sha256": "c67e5e6defc7ceaeddc547d8c746debd2d511cfdec8bad0217da515809389cbf",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 40,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-00fca13",
       "title": "测试包 00fca13",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-00fca13/DroidDeck-0.7.11-zh.17-test.00fca13.apk",
           "size": 140113081,
           "sha256": "52e4f98d59f120fd76296c54aff8b24ec103bc9793a9ba23f1610724f67cf482",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 40,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-e9f707c",
-      "title": "测试包 e9f707c",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：chore: 升 0.7.11-zh.17 / versionCode 40\n\n版本：0.7.11-zh.17（e9f707c）\n文件名带 -test.e9f707c，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "e9f707c8ab00f041701de7939d8fe283df701ce7",
-      "pr": 0,
-      "version": "0.7.11-zh.17",
-      "versionCode": 40,
-      "publishedAt": 1795929826000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-e9f707c",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.17-test.e9f707c.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-e9f707c/DroidDeck-0.7.11-zh.17-test.e9f707c.apk",
-          "size": 140113081,
-          "sha256": "1e558c167a9931ada30095864c4df7dc2a9f6b1bf3f2d9861cea5e8e97f02522",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 40,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
