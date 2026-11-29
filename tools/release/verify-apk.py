@@ -60,12 +60,20 @@ def param_indexes(body):
 
 
 def check_strings(res):
-    """中文覆盖按文件算，不能只看总数——分文件同步时漏一整个文件很容易看不出来。"""
+    """中文覆盖按 key 算。上游会把同一个键的英中文分放在不同文件名里
+    （例如 input_command_zoom_* 英文在 input_strings.xml、中文在
+    input_zoom_strings.xml），只按同名文件比对会误判成缺翻译。
+    这里用中文侧的全量 key 做兜底；漏一整个文件时那些键在全量里也不存在，
+    照样会报出来。"""
     values = os.path.join(res, "values")
     zh_dir = os.path.join(res, "values-zh-rCN")
     if not os.path.isdir(values) or not os.path.isdir(zh_dir):
         fail(f"找不到资源目录：{values} / {zh_dir}")
         return
+
+    zh_all = set()
+    for path in glob.glob(os.path.join(zh_dir, "*.xml")):
+        zh_all |= all_keys(path)
 
     print("strings:")
     missing_total = 0
@@ -75,7 +83,7 @@ def check_strings(res):
         en = all_keys(os.path.join(values, name))
         zh_path = os.path.join(zh_dir, name)
         zh = all_keys(zh_path) if os.path.exists(zh_path) else set()
-        missing = en - zh
+        missing = en - zh - zh_all
         if missing:
             missing_total += len(missing)
             fail(f"{name} 缺 {len(missing)} 条：{', '.join(sorted(missing)[:5])}")
