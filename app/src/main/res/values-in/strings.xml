@@ -4119,5 +4119,5 @@
     <string name="steam_store_session_wait">Jeda unduhan Steam terlebih dahulu</string>
     <string name="steam_store_linux_build">Game ini memasang versi Linux-nya. Pasang dari Steam.</string>
     <string name="game_zoom_title">Zoom game</string>
-    <string name="game_zoom_hint">Sesuaikan pembesaran game dari 100% hingga 300%</string>
+    <string name="game_zoom_hint" formatted="false">Sesuaikan pembesaran game dari 100% hingga 300%</string>
 </resources>

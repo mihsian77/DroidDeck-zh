@@ -2463,7 +2463,7 @@
     <string name="display_preserve">Keep proportions</string>
     <string name="display_stretch">Stretch to display</string>
     <string name="display_image_scaling">Image scaling</string>
-    <string name="game_zoom_hint">Adjust game magnification from 100% to 300%</string>
+    <string name="game_zoom_hint" formatted="false">Adjust game magnification from 100% to 300%</string>
     <string name="game_zoom_title">Game zoom</string>
     <string name="display_filter">Scaling filter</string>
     <string name="display_filter_hint">Shared by Steam and Desktop.</string>
