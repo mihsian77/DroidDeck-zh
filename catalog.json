@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-6b88832",
-    "title": "测试包 6b88832",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：docs(readme): 说明中文输入的两条路径\n\n版本：0.7.11-zh.17（6b88832）\n文件名带 -test.6b88832，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "6b88832bb52b4d57b224f121861b2bd1007a7385",
+    "tag": "test-c57d2b6",
+    "title": "测试包 c57d2b6",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix(res): 提示文案去掉未转义的单引号\n\n版本：0.7.11-zh.17（c57d2b6）\n文件名带 -test.c57d2b6，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "c57d2b69ddfe441d96b22023669da7df30f4583e",
     "pr": 0,
     "version": "0.7.11-zh.17",
     "versionCode": 40,
-    "publishedAt": 1795942443000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-6b88832",
+    "publishedAt": 1795953871000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-c57d2b6",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.17-test.6b88832.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-6b88832/DroidDeck-0.7.11-zh.17-test.6b88832.apk",
+        "name": "DroidDeck-0.7.11-zh.17-test.c57d2b6.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-c57d2b6/DroidDeck-0.7.11-zh.17-test.c57d2b6.apk",
         "size": 140117177,
-        "sha256": "1d2df9ceb9b83e15c41c6504ba092c7613f8fc262da4acafd431c36c2375999f",
+        "sha256": "4d91cd5a59e9a325b0476b1e60fcb3be58e48a36eb0a86dc1ec1a31e27fa0ec1",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 40,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-c57d2b6",
+      "title": "测试包 c57d2b6",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix(res): 提示文案去掉未转义的单引号\n\n版本：0.7.11-zh.17（c57d2b6）\n文件名带 -test.c57d2b6，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "c57d2b69ddfe441d96b22023669da7df30f4583e",
+      "pr": 0,
+      "version": "0.7.11-zh.17",
+      "versionCode": 40,
+      "publishedAt": 1795953871000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-c57d2b6",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.17-test.c57d2b6.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-c57d2b6/DroidDeck-0.7.11-zh.17-test.c57d2b6.apk",
+          "size": 140117177,
+          "sha256": "4d91cd5a59e9a325b0476b1e60fcb3be58e48a36eb0a86dc1ec1a31e27fa0ec1",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 40,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-6b88832",
       "title": "测试包 6b88832",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-6b88832/DroidDeck-0.7.11-zh.17-test.6b88832.apk",
           "size": 140117177,
           "sha256": "1d2df9ceb9b83e15c41c6504ba092c7613f8fc262da4acafd431c36c2375999f",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 40,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-83093b1",
-      "title": "测试包 83093b1",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：docs(readme): 补 DD-FG 与 FidelityFX 光流的署名\n\n版本：0.7.11-zh.17（83093b1）\n文件名带 -test.83093b1，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "83093b1a56a930f8ff153470fa1b60e97a42ab68",
-      "pr": 0,
-      "version": "0.7.11-zh.17",
-      "versionCode": 40,
-      "publishedAt": 1795938298000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-83093b1",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.17-test.83093b1.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-83093b1/DroidDeck-0.7.11-zh.17-test.83093b1.apk",
-          "size": 140113081,
-          "sha256": "1f071053ac24847111ff5ba94be8bc87b98e31fa1d6625a9517ffaee9717661f",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 40,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
