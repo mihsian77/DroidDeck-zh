@@ -56,7 +56,10 @@
 
 ## 已修
 
+- `tools/ci/classify-known-differences.py`（新增，`211568232`）：Python 测试的「已知 fork 差异」改成按失败原因判。以前是 5 条用例全名的白名单，上游改测试名或新加同类用例就漂。现在看 KeyError 的键是否落在 `ABSENT_JOBS`（上游 build.yml 的 jobs 减去本仓的），`--list` 打印当前口径。CI 的 `pytest-known-differences.sh` 和本地 `tools/pre_pr.sh` 都调这个脚本，口径统一。
+- `tools/i18n/pick-up-new-strings.py --zh-report`（`40de92956`）：按文件对比英文源和 zh-rCN，输出目标文件、key、英文原文，合并上游后直接拿这份清单翻译。
 - `tools/i18n/check-strings.py`（新增）：合并后自检重复定义、一行多条、en/zh 缺失、占位符不一致、XML 可解析。`build.yml` 与 `sync-upstream.yml` 各接一步，本地也能直接跑。
+- [已废]「test 包堆积 2.2 GB 该清理」：`build.yml:1089` 的 `KEEP: 2` + `publish-test` 里 `gh release delete --cleanup-tag`，每次发测试包都会把更老的删到只剩 2 个。巡检时看到 4 个是两次发布间隔里的瞬时状态，不是缺陷，不用手工清。
 - [已废]「`sync-data-packages` 搬走旧版数据包 = 缺陷」：核过 `sync-data-packages.yml:257-265` 与 `tools/release/repoint-packages.py`，删旧版同名资产是为避免每版堆 2.7 GB 重复文件，且脚本会把旧 release 的数据包说明段重写成「已迁到最新版」并指向最新 tag，不是死链。数据包与 App 版本无关，旧 APK 配最新包可用。之前判为 P1 缺陷是误判，不改。
 - [已废]「`pick-up-new-strings.py` 压行、不查重」：核过代码，脚本逐条 `render_entry` 追加，且拿 `local_keys` 做过本地去重，本身没有压行逻辑。这次重复的真实来源是手工 merge 时先跑补词再 merge，两段并存；至于那一行 78 条挤在一起是谁造成的，未定位，记疑点。
 
