@@ -2,6 +2,8 @@
 
 ## 进度
 
+- 2026-11-29 合上游 19 提交（`16e92db23`，merge `8051eae4d`）。唯一冲突在 `values/strings.xml`：上游新增的 `game_zoom_*` 与我们已有的 `display_*` 落在同一 hunk，保留上游新增、丢掉重复项。四个 Kotlin 文件自动合并，逐处核过自有改动仍在。补「游戏缩放」「调整游戏画面的放大倍率」两条中文后 en/zh 各 4404 条。升 vc40 / `0.7.11-zh.17`（`e9f707c8a`），CI `46226214030` 10/10 全绿。
+- 2026-11-29 zh.17 首次 dispatch 发版被 `verify-apk.py` 卡住（误判，见「已修（2026-11-29）」），修复后重新走构建。
 - 2026-11-27 zh.12（`0.7.11-zh.12` / vc35）已推送 `1d431628d`，CI run 45940539154 全绿（构建/单测/签名/catalog 都过），测试包 `test-1d43162` 已发布，catalog preview 已指向它。
 - 2026-11-27 机制改造落地：写 main 的三个 workflow 统一 `concurrency: main-write`（catalog-zh 原 cancel-in-progress=true 已关）；sync 的 push 改三次重试并在失败后按白名单恢复 fork workflow、必要时重跑编译预检；白名单收敛到 `tools/ci/fork-whitelist.txt` 单一来源；冲突判定与漂移检查都读该文件，二进制文件单独标注；新增 `tools/ci/fork-assertions.txt` 19 条特性断言；新增 merge 后上游 workflow 漂移检查；`publish-packs` 由 `pull --rebase` 改为 `merge`。
 - 2026-11-27 定时 sync 自行跑通（run 45955178883 schedule success），上游再进 9 个提交（#3203/#3237/#3176/#3239/#3251/#3285/#3051/#3311 等），远端 main 已到 `dba4dd57a`，本地需 merge。
@@ -33,6 +35,10 @@
 - MirrorHub（`889ef0a9c`）：非 2xx 分支补 `disconnect`、`getResponseCode` 只调一次；缓存判定改成「差值 >= 0 才认」，时钟回拨不再永久命中；删掉全仓没调用的 `selectFastestSource`/`ProbeTask`（那条路径内部是串行 `get`，最坏 40 秒）。
 - DownloadSource（`e7bcdfa9e`）：去掉 `api.github.com` 已提前返回后恒假的 `api` 判断与镜像过滤；`quickest` 不再在排序比较器里读 SharedPreferences。
 - 一键安装（`839d85549`）：目录扫描同时认 `desktop` 包，bundle 解出的两个包都会装。
+
+## 已修（2026-11-29）
+
+- 发版校验误判（`cad565771`）：`verify-apk.py` 的中文覆盖检查按同名文件比对，而上游把 `input_command_zoom_*` 的英文放在 `input_strings.xml`、中文放在 `input_zoom_strings.xml`，于是 zh.17 的发布前校验报「`input_strings.xml` 缺 2 条」，发版在第 6 步就停了。判定改成 en 该文件的键减去中文侧全量键集合。整份中文文件漏掉时这些键在全量里也不存在，照样报失败，检查强度没降。本地按三种情形验过：真实资源通过、删整份文件报 2 条、删单条报 1 条。
 
 ## 中文输入：现状与路线（2026-11-28 核查）
 
