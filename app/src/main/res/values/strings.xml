@@ -3986,6 +3986,7 @@
     <string name="gpu_auto_system_hint">Uses the built-in drivers for this GPU</string>
     <string name="input_layout_import_failed">Could not import this layout</string>
     <string name="input_reset_positions">Reset positions</string>
+    <string name="input_paste_failed">Couldn't hand the text to the clipboard, so nothing was pasted</string>
     <string name="input_show_label">Show label</string>
     <string name="setup_android_text_field_keyboard">Android keyboard for text fields</string>
     <string name="setup_low_storage_warning">Warn when storage is low</string>

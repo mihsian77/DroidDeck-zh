@@ -405,7 +405,8 @@ class SecondScreenPresentation(
             SecondScreenMode.DESKTOP -> {
                 root.addView(BottomDesktopPanel(context, onClose, onMenu,
                     (onSteamMenu to onQam).takeIf { SessionState.mode == SessionService.MODE_STEAM }, onSwap,
-                    picker = picker?.let { pick -> { pick(SecondScreenMode.DESKTOP) } }), weightParams())
+                    picker = picker?.let { pick -> { pick(SecondScreenMode.DESKTOP) } },
+                    textFallback = sessionActivity::pasteViaGuestClipboard), weightParams())
             }
             SecondScreenMode.NONE, SecondScreenMode.MENU -> Unit
         }

@@ -39,6 +39,8 @@ class BottomDesktopPanel(
     onSwap: (() -> Unit)? = null,
     private val fullResolution: Boolean = false,
     picker: (() -> ScreenPicker?)? = null,
+    /** 汉字这类 evdev 表达不了的文本交给调用方，由它决定走剪贴板还是别的路子。 */
+    private val textFallback: ((String) -> Unit)? = null,
 ) : LinearLayout(context), SurfaceHolder.Callback {
     private lateinit var surfaceView: SurfaceView
     private val area = FrameLayout(context).apply { clipChildren = true }
@@ -47,8 +49,9 @@ class BottomDesktopPanel(
         setContent { DroidDeckTheme { BottomDesktopStatus(state.value, ::startAgain) } }
     }
     private val keyboardHost = KeyboardHost(context) { event -> sendKey(event) }.apply {
-        // 汉字没有 evdev 键码，交给合成器的 text-input 把整段文本送过去。
-        onUnmappableText = { text -> BottomDesktop.sendText(text) }
+        // 汉字没有 evdev 键码。这条通路和副屏保持一致，都走调用方的剪贴板粘贴，
+        // 这样发不出去的时候还有回话，不会一声不响地吞掉。
+        onUnmappableText = { text -> textFallback?.invoke(text) }
     }
     private var directTouch = SessionPrefs.bottomDesktopDirectTouch(context)
     private val touchMode = mutableStateOf(directTouch)
