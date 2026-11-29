@@ -2343,6 +2343,8 @@
     <string name="display_preserve">保持比例</string>
     <string name="display_stretch">拉伸至屏幕</string>
     <string name="display_image_scaling">画面缩放</string>
+    <string name="game_zoom_title">游戏缩放</string>
+    <string name="game_zoom_hint">在 100% 到 300% 之间调整游戏画面的放大倍率</string>
     <string name="display_filter">缩放滤镜</string>
     <string name="display_filter_hint">由 Steam 和桌面共享。</string>
     <string name="display_filter_live">即时生效。由 Steam 和桌面共享。</string>
