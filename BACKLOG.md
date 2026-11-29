@@ -34,6 +34,16 @@
   Gradle daemon RSS 涨到 3.4G、可用内存剩 45MB，等于在颠簸。Kotlin 层验证仍只能靠 CI。
   （11-28 那次 24m21s 跑通，环境内存比现在宽裕，不要拿那次当现在的基线。）
 
+## 机制（2026-11-29）
+
+- `tools/ci/check-resources.sh`（`06ed94f77`）：用 build-tools 里的 aapt2 编 `app/src/main/res`，
+  两秒内报出裸单引号、裸百分号这类会让 `mergeReleaseResources` 挂掉的错。`pre_pr.sh` 在 res 有改动时调用，
+  机器上没有 aapt2 就按跳过处理（退出码 2），不当失败。配 5 条回归测试。
+- `tools/ci/repatch-res.py`（`4113c8c9a`）：上游 `game_zoom_hint` 写的是字面百分号，我们 29 个语言文件
+  各加了一个 `formatted="false"`（与上游 diff 就只有这一个属性）。sync 冲掉后 `--check` 会报，不加参数则补回。
+  `pre_pr.sh` 与 `fork-assertions.txt` 各接了一条。
+- 实测：`pre_pr.sh` 改 res 时的实际输出是「aapt2 2 秒通过 → fork 资源属性核对 → 再进 Kotlin」，前两步都在秒级。
+
 ## 待决策
 
 - [ ] cron `0 0 * * *` 是否挪到非整点（实际延迟约 7 小时才执行）
