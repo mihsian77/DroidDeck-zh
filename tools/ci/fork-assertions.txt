@@ -35,3 +35,7 @@ app/build.gradle|-zh.|fork 版本号后缀
 
 # 简体中文资源本身
 app/src/main/res/values-zh-rCN/strings.xml||简体中文资源
+
+# 我们对上游资源文件唯一的改动：game_zoom_hint 带 formatted="false"。
+# 上游写的是字面百分号，不标这个 aapt2 会判 non-positional format 直接失败；sync 会把它冲掉。
+app/src/main/res/values-ko/strings.xml|game_zoom_hint" formatted="false"|game_zoom_hint 的 formatted 属性（ko 是最先报错的语言）

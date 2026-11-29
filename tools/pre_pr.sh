@@ -75,6 +75,17 @@ if [[ "${res}" == 1 ]]; then
     esac
 fi
 
+# 我们对上游资源文件唯一的改动是 game_zoom_hint 上的 formatted="false"，sync 会把它冲掉。
+if [[ "${res}" == 1 ]]; then
+    echo "== fork resource patches"
+    if python3 tools/ci/repatch-res.py --check; then
+        echo "ok: fork resource patches"
+    else
+        failed+=("fork resource patches")
+        echo "FAILED: fork resource patches"
+    fi
+fi
+
 if [[ "${app}" == 1 ]]; then
     gradle_tasks=(:app:compileReleaseKotlin :app:lintVitalRelease)
     test_args=()
