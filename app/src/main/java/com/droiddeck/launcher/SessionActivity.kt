@@ -6066,7 +6066,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
      * Carries text the evdev path cannot: put it on the guest clipboard first, then press
      * paste. Wine reads Ctrl+V; plain X programs (desktop sessions) want Shift+Insert.
      */
-    private fun pasteViaGuestClipboard(text: String) {
+    internal fun pasteViaGuestClipboard(text: String) {
         if (!sessionClipboard.offerToGuest(text)) return
         // Xwayland only republishes the selection once it has processed the new owner;
         // pressing paste straight away can land the previous clipboard instead.

@@ -497,6 +497,8 @@ class SecondScreenPresentation(
             handled
         }
         host.onImeChanged = { visible -> if (!visible && keyboardShown.value) keyboardClosed() }
+        // 副屏走的是会话的键码通路，汉字在这里同样过不去，接同一条剪贴板粘贴。
+        host.onUnmappableText = sessionActivity::pasteViaGuestClipboard
         keyboardHost = host
         root.addView(host, ViewGroup.LayoutParams(1, 1))
     }
