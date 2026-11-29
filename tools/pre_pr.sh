@@ -36,9 +36,12 @@ if [[ "${behind}" != 0 ]]; then
     fi
 fi
 
-app=0 settings=0
+app=0 settings=0 res=0
 tests=() python_tests=()
 for path in "${changed[@]}"; do
+    case "${path}" in
+        app/src/main/res/*) res=1 ;;
+    esac
     case "${path}" in
         app/src/main/*|app/build.gradle|gradle.properties|gradle/*) app=1 ;;
         app/src/test/*Test.kt) app=1; [[ ! -f "${path}" ]] || tests+=("$(basename "${path}" .kt)") ;;
@@ -58,6 +61,19 @@ for path in "${changed[@]}"; do
     fi
 done
 [[ "${settings}" == 0 ]] || tests+=(SettingsMapTest)
+
+# aapt2 rejects a literal % or an unescaped apostrophe in seconds, where the same
+# mistake in CI costs a whole build. Exit 2 means this machine has no aapt2.
+if [[ "${res}" == 1 ]]; then
+    echo "== resource XML (aapt2)"
+    status=0
+    tools/ci/check-resources.sh || status=$?
+    case "${status}" in
+        0) echo "ok: resource XML (aapt2)" ;;
+        2) echo "skipped: resource XML (aapt2), no aapt2 on this machine" ;;
+        *) failed+=("resource XML (aapt2)"); echo "FAILED: resource XML (aapt2)" ;;
+    esac
+fi
 
 if [[ "${app}" == 1 ]]; then
     gradle_tasks=(:app:compileReleaseKotlin :app:lintVitalRelease)
