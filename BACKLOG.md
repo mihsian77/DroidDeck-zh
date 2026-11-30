@@ -122,6 +122,7 @@
 
 ## 已修
 
+- `build.yml` 单测步骤遇到 Maven 429 重跑（`6562bf1ca`）：合并上游 #3418 时 `build.yml` 被整份保留成我们的版本，把「429 重跑单测」丢了，而同一提交里的断言更新合了进来，`Gate the test results` 因此红了一次（run `46367219586`）。补回重跑，只认日志里确实是 Maven 依赖下载的 429，累计超过 8 分钟不再重跑，避免 Gradle 挂死时叠第二次。缓存键仍按 Robolectric 版本（不用上游的 run_id 键：每次多存近 800 MB），断言改成锁这个不变量。
 - `tools/ci/classify-known-differences.py`（新增，`211568232`）：Python 测试的「已知 fork 差异」改成按失败原因判。以前是 5 条用例全名的白名单，上游改测试名或新加同类用例就漂。现在看 KeyError 的键是否落在 `ABSENT_JOBS`（上游 build.yml 的 jobs 减去本仓的），`--list` 打印当前口径。CI 的 `pytest-known-differences.sh` 和本地 `tools/pre_pr.sh` 都调这个脚本，口径统一。
 - `tools/i18n/pick-up-new-strings.py --zh-report`（`40de92956`）：按文件对比英文源和 zh-rCN，输出目标文件、key、英文原文，合并上游后直接拿这份清单翻译。
 - `tools/i18n/check-strings.py`（新增）：合并后自检重复定义、一行多条、en/zh 缺失、占位符不一致、XML 可解析。`build.yml` 与 `sync-upstream.yml` 各接一步，本地也能直接跑。
@@ -136,6 +137,12 @@
 
 - auto-sync 的调度漂移（实测）：`sync-upstream.yml` 的 cron 是 `0 0 * * *`，但最近三次实际触发在 `05:52Z`、`06:31Z`、`06:57Z`，即北京时间 13:52 / 14:31 / 14:57，比设定晚 6 小时左右（GitHub 公共 runner 的 schedule 队列延迟）。2026-11-30 11:00 实测 origin/main 落后上游 27 条。结论：不能指望当天自动落，查上游要靠 `peer-watch.py` 手动跑；这条是平台行为，不是我们的缺陷，但漏检窗口最长约 6 小时。
 - zh.18 未发：版本号已是 vc41/`0.7.11-zh.18`，catalog `stable` 仍指向 zh.17。发版等用户点头。
+- [实锤] 上游对 workflow 的改动一律被丢，且没有提醒渠道。`sync-upstream.yml:144-163` 为绕开「App token 没有 workflows 权限」，把 `.github/workflows/` 下 merge base 里存在的文件全部 checkout 回去，上游新增的 workflow 直接删；注释写「靠 fork-drift.yml 每周提醒」，但 `fork-drift.yml` 是上游文件，本 fork 的 workflows 目录里根本没有，等于没有提醒。
+  今天第一次撞上代价：上游 #3418 改的是同一提交里的两半——`build.yml` 被丢掉、测试断言却合进来，`Gate the test results` 红了一次构建（`46367219586`），修它花了额外一轮（`6562bf1ca`）。
+  建议（未做）：sync 回退完 workflow 后比较 `MERGE_BASE..upstream/main -- .github/workflows`，有差异就写进 step summary 并开/更新一条 issue（token 有 issue 权限，约 15 行 YAML）。是否彻底改掉「整份回退」（换成带 workflow 权限的 PAT 推送 + 按 `fork-whitelist.txt` 保留自有文件）属走向选择，等点头。
+- [已验前置、待决策] DirectAudio NEON 混音：wallentx 的补丁对齐的 DirectAudio 版本与我们完全相同（`52aedbf8` / `directaudio-linux-v1.1.0` / sink sha 一致），但它落在 game unixlib 上，要自编 drv：需 `ValveSoftware/wine@e60892cc` 与 `CachyOS/wine-cachyos@2ce6b44c` 两套 ABI 各编一次，ABI 表不对会编出无声驱动（他们脚本自带 mmdevapi `unixlib.h` sha 校验）。这意味着恢复一条 90 分钟级组件自编链，且音频只能真机听测。补丁与脚本已留档在会话目录 `DroidDeck-同行改动留档/directaudio-neon/`，推进前要先定「是否恢复组件自编链」。
+- 驱动源观察项：`TurnipReleases.kt` 的四个来源里还挂着 `WinNative-Emu/Drivers`（该组织 11-02 已归档）。现有 release 还能拉，新驱动不会再有；等上游处理，不主动改。
+- 巡检口径修正：上游「CI-only」提交不能当无关事件忽略——它的测试/脚本那一半会随 merge 落地，而 workflow 那一半不会（见上一条）。以后巡检要把「同一提交里是否含 tools/tests 改动」纳入判断。
 
 
 ## 规则
