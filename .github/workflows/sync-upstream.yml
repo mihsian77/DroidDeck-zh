@@ -373,6 +373,72 @@ jobs:
           git push origin --delete "$BRANCH" || true
           echo "Merged upstream and pushed to main."
 
+      # App token 没有 workflows 权限，上面的合并会把 .github/workflows 整份回退成
+      # 我们的版本，上游对这些文件的改动就悄悄丢了 —— 2026-11-30 就因此把 #3418 的
+      # build.yml 半截丢掉、测试半截合进来，红了一次构建才被发现。这里把差异摊到
+      # 一条固定标题的 issue 上，人工决定移植哪些 hunk。
+      - name: Report upstream workflow changes
+        if: steps.check.outputs.has_updates == 'true' && env.MERGE_BASE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # 只算「本轮新合进来的上游提交」碰了哪些 workflow。不能拿我们的树跟
+          # 上游的树整体 diff：两边的 workflow 早就分叉了，那样每天都报一遍
+          # build.yml +700 行的噪音。
+          files=$(git log --name-only --format='' "$MERGE_BASE"..upstream/main -- .github/workflows/ \
+            | sort -u | sed '/^$/d' || true)
+          [ -n "$files" ] || exit 0
+          kept=""; fresh=""
+          while read -r path; do
+            [ -n "${path:-}" ] || continue
+            stat=$(git log --numstat --format='' "$MERGE_BASE"..upstream/main -- "$path" \
+              | awk '{a+=$1; d+=$2} END {printf "+%d / -%d", a, d}')
+            n=$(git log --format='%h' "$MERGE_BASE"..upstream/main -- "$path" | wc -l | tr -d ' ')
+            row="| \`${path#.github/workflows/}\` | ${n} | ${stat} |"$'\n'
+            if git cat-file -e "$MERGE_BASE:$path" 2>/dev/null; then
+              kept+="$row"
+            else
+              fresh+="$row"
+            fi
+          done <<< "$files"
+          commits=$(git log --oneline "$MERGE_BASE"..upstream/main -- .github/workflows/ | head -20)
+          body="本轮合并的上游提交动了 workflow 文件。这些文件按现有策略整份保留我们的版本（App token 没有 workflows 权限），上游的改动不会自动落地。
+
+          ### 需要我们手工判断要不要移植
+          | 文件 | 提交数 | 改动量 |
+          |---|---|---|
+          ${kept:-（无）}
+
+          ### 上游新增、本 fork 不带过来的
+          | 文件 | 提交数 | 改动量 |
+          |---|---|---|
+          ${fresh:-（无）}
+
+          ### 涉及的上游提交
+          \`\`\`
+          ${commits}
+          \`\`\`
+
+          移植办法：\`git show <sha> -- <文件>\` 看上游那几行在改什么，需要的 hunk 手工打到本仓同名文件，然后跑一次构建。处理完把这条 issue 关掉；下轮同步有差异时会重写正文，没差异时不会再动它。"
+          existing=$(gh issue list --repo "${{ github.repository }}" --state open \
+            --search "in:title 上游改动了保留下来的 workflow" --json number --jq '.[0].number // empty' || true)
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "${{ github.repository }}" --body "$body" \
+              || echo "::warning::更新 workflow 移植 issue 失败，正文见本次 step summary"
+          else
+            gh issue create --repo "${{ github.repository }}" \
+              --title "上游改动了保留下来的 workflow（需人工移植）" --body "$body" \
+                || echo "::warning::创建 workflow 移植 issue 失败，正文见本次 step summary"
+          fi
+          {
+            echo "## 上游 workflow 改动"
+            echo ""
+            echo "$files" | sed 's/^/    /'
+            echo ""
+            echo "已写入 issue「上游改动了保留下来的 workflow（需人工移植）」"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Check if upstream has new stable release
         id: check_release
         if: steps.check.outputs.has_updates == 'true'
