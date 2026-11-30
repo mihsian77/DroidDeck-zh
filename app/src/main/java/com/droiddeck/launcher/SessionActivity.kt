@@ -77,6 +77,7 @@ import com.droiddeck.launcher.input.KeyboardHost
 import com.droiddeck.launcher.input.ControllerPrefs
 import com.droiddeck.launcher.input.SessionClipboard
 import com.droiddeck.launcher.input.OnScreenControls
+import com.droiddeck.launcher.input.PasteCoalescer
 import com.droiddeck.launcher.input.OnScreenLayout
 import com.droiddeck.launcher.input.InputRouter
 import com.droiddeck.launcher.input.InputOutput
@@ -349,6 +350,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         }
     }
     private var watching = true
+    private val pasteQueue = PasteCoalescer()
     private lateinit var touchpad: TouchpadGestures
     private lateinit var directTouchHold: DirectTouchHold
     private lateinit var twoFingerGestures: com.droiddeck.launcher.input.TwoFingerGestures
@@ -6067,8 +6069,17 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
      * paste. Wine reads Ctrl+V; plain X programs (desktop sessions) want Shift+Insert.
      */
     internal fun pasteViaGuestClipboard(text: String) {
+        // 连着打两句话时，两次提交会落进同一个粘贴窗口：后一次先改了剪贴板，
+        // 先排上的那次按下去就粘出重复内容。所以攒成批，一批落定再发下一批。
+        if (!pasteQueue.offer(text)) return
+        flushPaste()
+    }
+
+    private fun flushPaste() {
+        val chunk = pasteQueue.take()
         // 发布失败就别按粘贴键：剪贴板里还是上一份，粘进去的是错的内容。
-        if (!sessionClipboard.offerToGuest(text)) {
+        if (!sessionClipboard.offerToGuest(chunk)) {
+            pasteQueue.abort()
             Log.w("SessionActivity", "clipboard publish failed, paste skipped")
             Toast.makeText(this, R.string.input_paste_failed, Toast.LENGTH_SHORT).show()
             return
@@ -6076,7 +6087,10 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         // Xwayland only republishes the selection once it has processed the new owner;
         // pressing paste straight away can land the previous clipboard instead.
         uiHandler.postDelayed({
-            if (!SessionState.running) return@postDelayed
+            if (!SessionState.running) {
+                pasteQueue.abort()
+                return@postDelayed
+            }
             if (SessionState.mode == SessionService.MODE_DESKTOP) {
                 sendGuestKey(KEY_LEFTSHIFT, true, 1)
                 sendGuestKey(KEY_INSERT, true, 1)
@@ -6088,6 +6102,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
                 sendGuestKey(KEY_PASTE_V, false, 1)
                 sendGuestKey(KEY_LEFTCTRL, false, 1)
             }
+            if (pasteQueue.finish()) flushPaste()
         }, PASTE_DELAY_MS)
     }
 
