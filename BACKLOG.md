@@ -129,6 +129,14 @@
 - [已废]「`sync-data-packages` 搬走旧版数据包 = 缺陷」：核过 `sync-data-packages.yml:257-265` 与 `tools/release/repoint-packages.py`，删旧版同名资产是为避免每版堆 2.7 GB 重复文件，且脚本会把旧 release 的数据包说明段重写成「已迁到最新版」并指向最新 tag，不是死链。数据包与 App 版本无关，旧 APK 配最新包可用。之前判为 P1 缺陷是误判，不改。
 - [已废]「`pick-up-new-strings.py` 压行、不查重」：核过代码，脚本逐条 `render_entry` 追加，且拿 `local_keys` 做过本地去重，本身没有压行逻辑。这次重复的真实来源是手工 merge 时先跑补词再 merge，两段并存；至于那一行 78 条挤在一起是谁造成的，未定位，记疑点。
 
+- `tools/ci/peer-watch.py` + `tools/ci/peers.json` + `tools/tests/test_peer_watch.py`（新增，`da0067772`）：同行巡检从「每天让模型读 API」改成读基线比对。每仓两次请求拿 head SHA、star、archived；只有 head 变或归档翻转报 CHANGED 并以退出码 1 结束，`pushed_at`/star 变化只作 NOTE——上游 ref 操作也会动 `pushed_at`，当事件会天天假报警。`--forks` 扫 fork 列表按「近 N 天推送 + star 门槛」挑清单外的候选，只输出不动文档。基线 14 个仓库，含已归档的 WinNative（留着头，防它复活）。单测 10 条本地全绿。
+- 巡检 query 基线已更新（任务 `17876587908098`）：原先写「上游 0.7.1/vc19、我们 zh.3/vc26」，实际是上游 `0.7.11`/vc20、我们 `0.7.11-zh.18`/vc41；另外删掉「`game_zoom_hint` 报上游 issue」的旧建议，补进 fork 增量比对与新同行判定口径。时间表未动，仍是 `30 10 * * *`。
+
+## 疑点与待办
+
+- auto-sync 的调度漂移（实测）：`sync-upstream.yml` 的 cron 是 `0 0 * * *`，但最近三次实际触发在 `05:52Z`、`06:31Z`、`06:57Z`，即北京时间 13:52 / 14:31 / 14:57，比设定晚 6 小时左右（GitHub 公共 runner 的 schedule 队列延迟）。2026-11-30 11:00 实测 origin/main 落后上游 27 条。结论：不能指望当天自动落，查上游要靠 `peer-watch.py` 手动跑；这条是平台行为，不是我们的缺陷，但漏检窗口最长约 6 小时。
+- zh.18 未发：版本号已是 vc41/`0.7.11-zh.18`，catalog `stable` 仍指向 zh.17。发版等用户点头。
+
 
 ## 规则
 
