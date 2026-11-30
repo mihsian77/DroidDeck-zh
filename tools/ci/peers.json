@@ -1,0 +1,89 @@
+{
+  "checked": "2026-11-30",
+  "repos": {
+    "ASEbrahim/MaliBridge": {
+      "archived": false,
+      "pushed_at": "2026-11-16T14:45:41Z",
+      "sha": "34542a9c4d9ee1fc83f30737d21587354cb68a2b",
+      "stars": 389
+    },
+    "Droid-Deck/Drivers": {
+      "archived": false,
+      "pushed_at": "2026-11-26T04:08:32Z",
+      "sha": "87afeda8588d576e1711de552795933c250be7dd",
+      "stars": 52
+    },
+    "Droid-Deck/DroidDeck": {
+      "archived": false,
+      "pushed_at": "2026-11-30T01:24:38Z",
+      "sha": "c6743730aa15c78e158a3a2dd534340be5edf51d",
+      "stars": 22645
+    },
+    "FristOneRR/FristOneRR-Panvk-Driver": {
+      "archived": false,
+      "pushed_at": "2026-11-02T10:29:10Z",
+      "sha": "e62405dbe3c9bea626a4afe534746180cea06586",
+      "stars": 214
+    },
+    "Geese586/DroidDeckCOK": {
+      "archived": false,
+      "pushed_at": "2026-11-18T07:30:17Z",
+      "sha": "6835f11b273e40a5060a0b0aa229a555d296a0b2",
+      "stars": 72
+    },
+    "StevenMXZ/Adreno-Tools-Drivers": {
+      "archived": false,
+      "pushed_at": "2026-11-27T16:32:00Z",
+      "sha": "a425517609d5074970ec577cd9099e52c710898b",
+      "stars": 1394
+    },
+    "The412Banner/Bannerlator": {
+      "archived": false,
+      "pushed_at": "2026-11-29T21:36:32Z",
+      "sha": "03c7d1cc2d53a9476015c919955a1e00d139f51e",
+      "stars": 575
+    },
+    "The412Banner/DroidDeck": {
+      "archived": false,
+      "pushed_at": "2026-11-10T12:25:19Z",
+      "sha": "ef35c82f12e7e3c83af1cc532b93c6f67ed4013c",
+      "stars": 52
+    },
+    "The412Banner/droiddeck-nonadreno-drivers": {
+      "archived": false,
+      "pushed_at": "2026-10-30T22:17:57Z",
+      "sha": "421d99e4ef2b2cf0e2e51728bdc28225fc38c51a",
+      "stars": 49
+    },
+    "WinNative-Emu/WinNative": {
+      "archived": true,
+      "pushed_at": "2026-11-02T13:31:16Z",
+      "sha": "72d145bccff348f71b1c8baf90a180ccaa474464",
+      "stars": 782
+    },
+    "brunodev85/winlator": {
+      "archived": false,
+      "pushed_at": "2026-11-02T17:21:07Z",
+      "sha": "30aafbdb9eea47b92669201621e03cd2cf04540d",
+      "stars": 20274
+    },
+    "ggfto/DroidDeck": {
+      "archived": false,
+      "pushed_at": "2026-11-27T21:53:24Z",
+      "sha": "00d39ba905100d9effce20de7c3dc474f3cdff71",
+      "stars": 180
+    },
+    "wallentx/DroidDeck": {
+      "archived": false,
+      "pushed_at": "2026-11-19T00:32:54Z",
+      "sha": "3f10973ade9693f70dc400c71028a4f36674519c",
+      "stars": 32
+    },
+    "zenithblue-oss/panvk-kbase-android": {
+      "archived": false,
+      "pushed_at": "2026-11-20T18:55:32Z",
+      "sha": "cf70e02b918e1864cbcd746a7fefa57b96c673ce",
+      "stars": 191
+    }
+  }
+}
