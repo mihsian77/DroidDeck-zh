@@ -79,9 +79,13 @@
   `SecondScreenPresentation` 传 `sessionActivity::pasteViaGuestClipboard`，失败时 Toast `input_paste_failed`。
   这样不用改 native、不用跨进程 IPC（`BottomDesktopCompositorService` 在 `:bottom_desktop` 进程，面板调不到）。
 - 资源编译两连挂：
-  1. `46257132295`：`game_zoom_hint` 里「100% 到 300%」的字面百分号被 aapt2 当格式符，30 个语言文件全中，
-     ko 先报 `Multiple substitutions specified in non-positional format`。30 条统一加 `formatted="false"`
-     （`e0b6f49f5`）。
+  1. [已废] 「`game_zoom_hint` 的字面百分号导致 `46257132295` 失败」——**这条是误判**。翻原始日志，那次任务里
+     `Multiple substitutions ... game_zoom_hint` 只是 warning 行（hi/de/ja/ko/zh 各一条），真正让
+     `mergeReleaseResources FAILED` 的是同一任务里的 `input_paste_failed`: `Invalid unicode escape sequence`
+     → `does not contain a valid string resource`，即裸单引号。30 条 `formatted="false"`（`e0b6f49f5`）
+     消掉的是 warning，不是失败原因。保留它是因为 AGP 打 warning、而 aapt2 命令行会按 error 处理，
+     留着能让 `check-resources.sh` 干净；不提上游 issue 的理由见下一条。
+  1b. 上游侧判据：AGP 的 merge 只把它记成 warning，所以上游 CI 是绿的，他们看不到问题。
   2. `46257724578`：`input_paste_failed` 报 `Invalid unicode escape sequence`，位置还错位到
      `input_strings.xml:3`。真实原因是英文值里 `Couldn't` 的裸单引号（`c57d2b69d` 改成 `Could not`）。
 - 构建 `46258311885`（`c57d2b69d`）全绿：Build、单元测试、三个签名变体、`publish-test`、packs 全 success。
