@@ -24,14 +24,20 @@ class CiChecksTest(unittest.TestCase):
         gradle = (ROOT / 'app/build.gradle').read_text()
         self.assertIn("gitValue(['show', '-s', '--format=%ct', '--end-of-options', sourceCommit])", gradle)
 
-    def test_robolectric_cache_saves_and_restores_the_same_absolute_path(self):
+    def test_robolectric_cache_is_keyed_by_version_not_by_run(self):
         steps = yaml.safe_load((ROOT / '.github/workflows/build.yml').read_text())['jobs']['build']['steps']
         caches = [step['with'] for step in steps if step.get('uses', '').startswith('actions/cache')]
         for cache in caches:
             for path in cache['path'].split('\n'):
                 self.assertNotIn('..', path.split('/'))
-        robolectric = [cache['path'] for cache in caches if cache['key'].startswith('robolectric-')]
-        self.assertEqual(robolectric, ['${{ steps.robolectric-jars.outputs.path }}'] * 2)
+        # 本 fork 的缓存键只含 Robolectric 版本，不含 run_id：Robolectric 的
+        # Android 包只跟它的版本有关，按 run 建键等于每次重存近 800 MB，
+        # 撞上仓库 10 GB 缓存上限会把别的缓存挤掉。
+        robolectric = [cache for cache in caches if cache['key'].startswith('robolectric-')]
+        self.assertEqual(len(robolectric), 1)
+        self.assertEqual(robolectric[0]['path'], '~/.m2/repository/org/robolectric')
+        self.assertIn('steps.robolectric_version.outputs.version', robolectric[0]['key'])
+        self.assertNotIn('run_id', robolectric[0]['key'])
 
     def test_unit_test_retry_requires_maven_exception(self):
         steps = yaml.safe_load((ROOT / '.github/workflows/build.yml').read_text())['jobs']['build']['steps']

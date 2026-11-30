@@ -842,7 +842,7 @@ jobs:
       - name: Unit tests
         id: unit-tests
         continue-on-error: true
-        timeout-minutes: 22
+        timeout-minutes: 45
         env:
           DROIDDECK_BUILD_LABEL: ${{ steps.build-label.outputs.label }}
           SGDB_API_KEY: ${{ secrets.SGDB_API_KEY }}
@@ -855,7 +855,23 @@ jobs:
           # 再上一次加 --no-daemon 反而更早死（2 分半），Gradle 自己说要 fork
           # 一次性 daemon，内存峰值没降下来。这次压内存：
           # Gradle 守护 2G、Kotlin 编译守护 1G、并发降到 2，再保留 kill-after。
-          timeout --kill-after=30s 20m ./gradlew testReleaseUnitTest --console=plain --info --stacktrace -Drobolectric.logging=stderr -Dorg.gradle.jvmargs=-Xmx2048m -Dkotlin.daemon.jvmargs=-Xmx1024m --max-workers=2 -PndkVersion="$NDK_VERSION" 2>&1 | tee app/build/unit-tests.log
+          #
+          # 429 会打死需要那个 jar 的整批测试类，已经下到的包留给下一次尝试，
+          # 所以重跑比修网络快。只在日志里确实是 Maven 依赖下载的 429 时重跑，
+          # 且累计耗时超过 8 分钟后不再重跑 —— 单次上限 20 分钟是为了兜挂死，
+          # 真挂死时本来也不该再叠一次。
+          start=$SECONDS
+          for wait in 60 180 0; do
+            status=0
+            timeout --kill-after=30s 20m ./gradlew testReleaseUnitTest --console=plain --info --stacktrace -Drobolectric.logging=stderr -Dorg.gradle.jvmargs=-Xmx2048m -Dkotlin.daemon.jvmargs=-Xmx1024m --max-workers=2 -PndkVersion="$NDK_VERSION" 2>&1 | tee app/build/unit-tests.log || status=$?
+            elapsed=$((SECONDS - start))
+            if [ "$status" = 0 ] || [ "$wait" = 0 ] || [ "$elapsed" -gt 480 ] \
+               || ! grep -Eq '^[[:space:]]*(Caused by: org\.gradle\.internal\.resource\.transport\.http\.HttpErrorStatusCodeException: Could not GET .*https://repo\.maven\.apache\.org/.*Received status code 429 from server|Caused by: java\.io\.IOException: Server returned HTTP response code: 429 for URL: https://repo\.maven\.apache\.org/)' app/build/unit-tests.log; then
+              exit "$status"
+            fi
+            echo "::warning::Maven Central 返回 429，${wait}s 后重跑单测"
+            sleep "$wait"
+          done
 
       - name: Upload unit test diagnostics
         id: unit-test-diagnostics
