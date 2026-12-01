@@ -3,23 +3,23 @@
   "sourceRepo": "mihsian77/DroidDeck-zh",
   "ciRepo": "mihsian77/DroidDeck-zh",
   "stable": {
-    "tag": "0.7.11-zh.17",
-    "title": "0.7.11-zh.17 (stable)",
-    "summary": "## 0.7.11-zh.17 (stable)\n\n合入上游 20 个提交：游戏画面缩放、共享存储开关，以及 DDFG 帧生成的一批性能与稳定性修复。游戏内中文输入和下载节点署名随本版一起发出。\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- G…",
-    "commit": "6069f8b4e96d439ab98ad9c589f320617b15bbc5",
+    "tag": "0.7.11-zh.18",
+    "title": "0.7.11-zh.18 (stable)",
+    "summary": "## 0.7.11-zh.18 (stable)\n\n合并上游 0.7.11 之后的修复，含 Quest 端 agent 接入、framegen 空间后置上采样、effect 管线按需创建，以及 guest 路径、手柄识别、display 提交时序的修正；上游这批改动里的中文文案已同步。\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意…",
+    "commit": "e4227543c434c8bea3367ceb0eef47e1e28fbd6a",
     "pr": 0,
-    "version": "0.7.11-zh.17",
-    "versionCode": 40,
-    "publishedAt": 1795933151000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.17",
+    "version": "0.7.11-zh.18",
+    "versionCode": 41,
+    "publishedAt": 1796124134000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.18",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.17.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.17/DroidDeck-0.7.11-zh.17.apk",
-        "size": 140117177,
-        "sha256": "c67e5e6defc7ceaeddc547d8c746debd2d511cfdec8bad0217da515809389cbf",
+        "name": "DroidDeck-0.7.11-zh.18.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.18/DroidDeck-0.7.11-zh.18.apk",
+        "size": 140174521,
+        "sha256": "0315331c60c5c511787be36e2f0050e976bd4fce959bd5a559522fb790751a07",
         "packageName": "com.droiddeck.launcher",
-        "versionCode": 40,
+        "versionCode": 41,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
       }
     }
