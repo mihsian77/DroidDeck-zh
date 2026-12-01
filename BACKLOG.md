@@ -142,7 +142,7 @@
 ## 疑点与待办
 
 - auto-sync 的调度漂移（实测）：`sync-upstream.yml` 的 cron 是 `0 0 * * *`，但最近三次实际触发在 `05:52Z`、`06:31Z`、`06:57Z`，即北京时间 13:52 / 14:31 / 14:57，比设定晚 6 小时左右（GitHub 公共 runner 的 schedule 队列延迟）。2026-11-30 11:00 实测 origin/main 落后上游 27 条。结论：不能指望当天自动落，查上游要靠 `peer-watch.py` 手动跑；这条是平台行为，不是我们的缺陷，但漏检窗口最长约 6 小时。
-- zh.18 未发：版本号已是 vc41/`0.7.11-zh.18`，catalog `stable` 仍指向 zh.17。发版等用户点头。
+- [x] zh.18 已发（`0.7.11-zh.18` / vc41）：从绿构建 `46619282298`（`e4227543c`）取包，发布 job `46635681842` 全绿，7 个资产（APK + linuxfs/desktop/proton 数据包 + 两份清单），catalog `stable` 已切到 vc41，`sha256` 与 GitHub 资产 digest 一致。发布说明首行手写，含「文案改动」措辞重复，已 PATCH 修正并触发 catalog 重刷（`46636125883`）。
 - [实锤] 上游对 workflow 的改动一律被丢，且没有提醒渠道。`sync-upstream.yml:144-163` 为绕开「App token 没有 workflows 权限」，把 `.github/workflows/` 下 merge base 里存在的文件全部 checkout 回去，上游新增的 workflow 直接删；注释写「靠 fork-drift.yml 每周提醒」，但 `fork-drift.yml` 是上游文件，本 fork 的 workflows 目录里根本没有，等于没有提醒。
   今天第一次撞上代价：上游 #3418 改的是同一提交里的两半——`build.yml` 被丢掉、测试断言却合进来，`Gate the test results` 红了一次构建（`46367219586`），修它花了额外一轮（`6562bf1ca`）。
   轻量版已做（`7023a2e9e`）：sync 合并后只统计本轮上游提交碰了哪些 workflow 文件，写进 summary 并更新固定 issue。彻底版（带 workflow 权限的 PAT 推送 + 按 `fork-whitelist.txt` 保留自有文件）没做——两边 workflow 已分叉，直接放开会把 test-gate 结构、中文注释、缓存策略一起冲掉，收益和轻量版一样，成本高一个档。
