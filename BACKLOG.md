@@ -139,6 +139,11 @@
 - 上游自己也带 `values-zh-rCN`（约 4000 键），和本 fork 译文同名不同译的地方非常多。合并时不能整段取上游中文，会把术语统一冲掉；只按英文侧实际变更的条目对齐中文。
 
 
+- workflow 漂移报告步骤首次真跑（`46642337257`，步骤 16）：上游这轮 3 条提交都没碰 `.github/workflows/`，步骤正常执行、没有误报 issue（open issue 数仍为 0）。「有改动时建/改 issue」这条分支仍只有桩测覆盖，等上游真改 workflow 才能验。
+- 上游 gamescope 从 `gamescope-3.16.29-f3a45b31` 换到 `gamescope-3.16.29-cb9c4861`（源里带两个新补丁：转发缓冲等 scanout、合成光标不再把默认箭头转给宿主）。`build.yml` 的 preloads 步骤会按 `tools/gamescope/release.env` 拉 `gamescope.tzst` 并校验 `GAMESCOPE_SHA256`，所以这类改动会随 APK 走，不需要另建组件链。构建 `46643036573` 日志里 `gamescope.tzst: OK`，新 tag 的 sha 与 release.env 一致。
+- 这轮合并后 `build.yml` blob 仍是 `2725ae36`（sync 照旧整份保留本 fork 的 workflow），说明回退逻辑在新加的「报告」步骤前后都没被破坏。
+
+
 ## 疑点与待办
 
 - auto-sync 的调度漂移（实测）：`sync-upstream.yml` 的 cron 是 `0 0 * * *`，但最近三次实际触发在 `05:52Z`、`06:31Z`、`06:57Z`，即北京时间 13:52 / 14:31 / 14:57，比设定晚 6 小时左右（GitHub 公共 runner 的 schedule 队列延迟）。2026-11-30 11:00 实测 origin/main 落后上游 27 条。结论：不能指望当天自动落，查上游要靠 `peer-watch.py` 手动跑；这条是平台行为，不是我们的缺陷，但漏检窗口最长约 6 小时。
