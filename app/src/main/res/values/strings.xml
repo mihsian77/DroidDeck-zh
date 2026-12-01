@@ -130,8 +130,8 @@
     <string name="fex_preset_title">FEX preset</string>
     <string name="fex_next_launch">Applies on the next game launch.</string>
     <string name="game_settings_title">Games</string>
-    <string name="fex_default_label">FEX defaults</string>
-    <string name="fex_default_detail">Uses FEX defaults.</string>
+    <string name="fex_default_label">Stock FEX</string>
+    <string name="fex_default_detail">No FEX tuning applied.</string>
     <string name="fex_stability_label">Stability</string>
     <string name="fex_stability_detail">Safest, slowest settings.</string>
     <string name="fex_compatibility_label">Compatibility</string>
@@ -374,7 +374,7 @@
     <string name="mode_return_after_game">Return to DroidDeck after a game</string>
     <string name="mode_return_after_game_hint">When a game you started from DroidDeck or another launcher closes, Steam exits cleanly (cloud saves finish first) and you go back there. Off: stay in Steam.</string>
     <string name="mode_shader_precache">Shader pre-caching</string>
-    <string name="mode_shader_precache_hint">Steam downloads shaders prebuilt for your games and processes them in the background, so games stutter less. Off saves data, storage and battery; games build shaders as they play instead. The same setting as Steam’s Downloads &gt; Shader Pre-Caching. Applies next session.</string>
+    <string name="mode_shader_precache_hint">Steam downloads shaders prebuilt for your games and processes them in the background, so games stutter less. Off saves data, storage and battery; games build shaders as they play instead. The same setting as Steam’s Downloads > Shader Pre-Caching. Applies next session.</string>
     <string name="mode_steam_repair">Repair Steam client</string>
     <string name="mode_steam_repair_hint">Downloads the Steam client again the next time Steam starts. Use it if Steam stays on its loading screen. Games, sign-in and settings are kept.</string>
     <string name="mode_steam_repair_queued">The Steam client will be downloaded again the next time Steam starts.</string>
@@ -633,7 +633,7 @@
     <string name="perf_gpuclock_hint">Adreno only. Fewer hitches, more battery use and heat.</string>
     <string name="perf_fixes">Session fixes</string>
     <string name="perf_sysmem">Turnip: sysmem rendering</string>
-    <string name="perf_sysmem_hint">Faster for the Steam client; in games the driver picks tile or system-memory rendering per pass. Required on Adreno 710/720/722.</string>
+    <string name="perf_sysmem_hint">Applies to the Steam client and games. Required on Adreno 710/720/722.</string>
     <string name="perf_xalia">Skip Steam\'s xalia helper</string>
     <string name="perf_fastsync">droiddeck-ntsync</string>
     <string name="perf_fastsync_hint">A userspace stand-in for the Linux ntsync driver. While it is on, Proton uses it instead of droiddeck-esync and droiddeck-fsync. Works with Proton Experimental ARM64, GE-Proton and proton-cachyos. Applies next session.</string>
@@ -648,7 +648,7 @@
     <string name="perf_fastpath_needs_seccomp">Needs proot\'s seccomp filter.</string>
     <string name="perf_fastpath_hint">Faster file lookups and less stutter. Turn off if a program can\'t find its files.</string>
     <string name="perf_cursor_composite">Draw the cursor inside gamescope</string>
-    <string name="perf_cursor_composite_hint">Gamescope paints the pointer itself instead of handing it to Android. Turn on for a controller-driven cursor. Off is faster on a phone. Applies next session.</string>
+    <string name="perf_cursor_composite_hint">Gamescope paints the pointer itself instead of handing it to Android. Applies next session.</string>
     <string name="perf_identity">Session identity</string>
     <string name="perf_hostname">Host name</string>
     <string name="perf_hostname_hint">The name Steam sees for this device. Blank restores %1$s.</string>
@@ -664,7 +664,7 @@
     <string name="driver_delete_in_use">Its files are removed. It\'s in use, so the default takes over.</string>
     <string name="drawer_page_display">Display</string>
     <string name="drawer_frame_limit">Frame limit</string>
-    <string name="drawer_frame_limit_note">Caps this game. The display switches to a refresh rate the cap divides evenly when it has one; other caps can look uneven. Steam games use Steam\'s Frame Limit in the Quick Access menu.</string>
+    <string name="drawer_frame_limit_note">Remembered for this game, or for Desktop. The display switches to a refresh rate the cap divides evenly; other caps can look uneven.</string>
     <string name="drawer_bfi">Black frame insertion</string>
     <string name="drawer_bfi_note">Sharper motion: a black refresh follows every frame. Needs 100 Hz or more; the game runs at half the refresh rate and looks dimmer. Off while frame generation is on.</string>
     <string name="drawer_page_effects">Effects</string>
@@ -703,7 +703,7 @@
     <string name="hud_size_mega">Mega</string>
     <string name="hud_size_strip">Strip</string>
     <string name="hud_locked">Lock in place</string>
-    <string name="hud_locked_hint">Drag the HUD to move it; a long press locks or unlocks it. While it is locked, on-screen controls under it still work.</string>
+    <string name="hud_locked_hint">Drag the HUD to move it. While it is locked, on-screen controls under it still work.</string>
     <string name="hud_snap">Snap to sides</string>
     <string name="hud_snap_hint">Let go of the HUD and it moves to the nearer side of the screen. A flick throws it that way.</string>
     <string name="hud_group_look">Look</string>
@@ -876,7 +876,7 @@
     <string name="setup_tab_controller">Controller</string>
     <string name="setup_tab_session">Session</string>
     <string name="setup_tab_launcher">Launcher</string>
-    <string name="setup_title">Setup</string>
+    <string name="setup_title">Settings</string>
     <string name="setup_all_set">● All set</string>
     <string name="setup_n_ready">%1$d of %2$d ready</string>
     <string name="setup_system_check">System check</string>
@@ -885,7 +885,7 @@
     <string name="setup_gpu_unsupported">GPU not supported</string>
     <string name="setup_gpu_detail">%1$s · %2$s</string>
     <string name="setup_gpu_untested_detail">%1$s: %2$s</string>
-    <string name="setup_gpu_unsupported_detail">Steam needs an Adreno driver; %1$s may show a black screen</string>
+    <string name="setup_gpu_unsupported_detail">No compatible graphics backend is available; %1$s may show a black screen</string>
     <string name="setup_runtime">Linux runtime</string>
     <string name="setup_runtime_progress">%1$s · %2$d%%</string>
     <string name="setup_runtime_missing">Not installed · about 3 GB, installed on first Play</string>
@@ -966,7 +966,7 @@
     <string name="setup_launcher_orientation_auto">Follow device rotation</string>
     <string name="setup_orientation_portrait">Portrait</string>
     <string name="setup_session_orientation">Session orientation</string>
-    <string name="setup_session_orientation_hint">Applies to Steam, games, desktop, and the controller editor. Resolution presets rotate with the session; custom width and height stay as entered.</string>
+    <string name="setup_session_orientation_hint">Applies to Steam, games, desktop, and the controller editor. Resolution presets rotate with the session; when one orientation follows the other, custom width and height flip to match.</string>
     <string name="setup_orientation_auto">Automatic landscape</string>
     <string name="setup_orientation_landscape">Landscape</string>
     <string name="setup_orientation_reverse">Reverse landscape</string>
@@ -980,7 +980,7 @@
     <string name="setup_dual_screen_launcher">Dual screen launcher</string>
     <string name="setup_dual_screen_launcher_hint">Automatic puts the launcher sections (Steam, Library, Stores and the rest) on the second screen of handhelds with a built-in one. On uses any second display. Off keeps the launcher on one screen.</string>
     <string name="setup_dual_screen_sessions">Dual screen sessions</string>
-    <string name="setup_dual_screen_sessions_hint">Automatic docks the in-game menu on the built-in second screen instead of a pop-over. On uses any second display. Off keeps the menu on the game screen; you can still pick a second screen from it.</string>
+    <string name="setup_dual_screen_sessions_hint">Automatic docks the in-game menu on the built-in second screen instead of a pop-over. On uses any second display. On, game on second screen runs the game there and keeps the menu and controls on this screen, for a phone driving a monitor or TV. Off keeps the menu on the game screen; you can still pick a second screen from it.</string>
     <string name="setup_dual_screen_auto">Automatic</string>
     <string name="setup_dual_screen_on">On</string>
     <string name="setup_dual_screen_off">Off</string>
@@ -1104,6 +1104,11 @@
     <string name="upd_tests">Test builds</string>
     <string name="upd_tests_hint">Try a fix before it\'s released</string>
     <string name="upd_tests_none">None right now</string>
+    <string name="agent_step_connection_quest_hint">Quest has no pairing screen. From a computer, run once: adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS and adb tcpip 5555. Then tap Allow and accept the prompt in the headset</string>
+    <string name="agent_action_allow">Allow</string>
+    <string name="agent_connection_quest_waiting">Accept “Allow debugging?” in the headset, with Always allow ticked</string>
+    <string name="agent_connection_quest_failed">Couldn\'t connect. Accept the debugging prompt in the headset, or if none appeared, run adb tcpip 5555 from a computer and try again</string>
+    <string name="agent_connection_quest_off">Wireless debugging isn\'t reachable. Tap Allow to set it up again</string>
     <string name="upd_pr">PR #%1$d</string>
     <string name="upd_not_built">Not built for this copy of DroidDeck</string>
     <string name="upd_updated">Updated %1$s</string>
@@ -1123,7 +1128,7 @@
         <item quantity="other">Recent changes · %1$d builds</item>
     </plurals>
     <string name="gate_title">One Android setting to change</string>
-    <string name="gate_eyebrow">Steam · Wine</string>
+    <string name="gate_eyebrow">Steam</string>
     <string name="gate_lede">Android stops apps that start many background processes, and Steam starts dozens. Until this changes, games close without an error.</string>
     <string name="gate_fix_for_me">Fix it for me</string>
     <string name="gate_toggle_steps">Turn on “Disable child process restrictions”, then come back. Leave Developer options on, or the switch turns off again.</string>
@@ -1148,8 +1153,8 @@
     <string name="gate_status">Status</string>
     <string name="gate_polling">Checking every 2 seconds. This page closes when it\'s off.</string>
     <string name="gate_other_ways">Other ways</string>
-    <string name="gate_other_toggle">Wireless debugging, manual address, computer ADB</string>
-    <string name="gate_other_no_toggle">Manual address, computer ADB, Developer options</string>
+    <string name="gate_other_toggle">Computer ADB</string>
+    <string name="gate_other_no_toggle">Computer ADB, Developer options</string>
     <string name="gate_use_wireless_instead">Use Wireless debugging instead</string>
     <string name="gate_some_roms">Some ROMs add the switch anyway. Look for “child process” in Developer options.</string>
     <string name="gate_manual_hint">If the notification doesn\'t work, enter the pop-up\'s address and code yourself.</string>
@@ -1401,7 +1406,7 @@
     <string name="rail_store">Store</string>
     <string name="rail_components">Components</string>
     <string name="rail_apps">Apps</string>
-    <string name="rail_setup">Setup</string>
+    <string name="rail_setup">Settings</string>
     <string name="rail_updates">Updates</string>
     <string name="rail_percent">%1$d%%</string>
     <string name="rail_resume_named">Resume %1$s</string>
@@ -1528,8 +1533,8 @@
     <string name="main_wadb_unavailable">Wireless debugging is unavailable</string>
     <string name="main_adb_copied">ADB command copied</string>
     <string name="main_pick_roms">Choose the ROMs folder</string>
-    <string name="main_non_adreno_title">Not an Adreno GPU</string>
-    <string name="main_non_adreno_text">Turnip supports Adreno GPUs. On %1$s, Steam may show a black screen. Download: %2$.0f MB.</string>
+    <string name="main_non_adreno_title">Unsupported GPU</string>
+    <string name="main_non_adreno_text">No compatible graphics backend is available for %1$s. Steam may show a black screen. Download: %2$.0f MB.</string>
     <string name="main_install_anyway">Install anyway</string>
     <string name="main_remove_runtime_title">Remove Linux runtime</string>
     <string name="main_remove_runtime_text">This deletes the runtime, the Steam client inside it, and every game installed there.</string>
@@ -2372,7 +2377,7 @@
     <string name="gpuinfo_experimental">Experimental: its drivers are test builds</string>
     <string name="gpuinfo_a850_experimental">Experimental Adreno 850 support: requires compatible experimental display and game drivers; not verified on this device</string>
     <string name="gpuinfo_below_tested">Below tested hardware (Adreno 725 and newer): it may not run</string>
-    <string name="gpuinfo_unsupported">Not supported: DroidDeck needs an Adreno (Snapdragon) GPU</string>
+    <string name="gpuinfo_unsupported">Not supported: no compatible graphics backend is available for this GPU</string>
 
     <string name="turnip_rate_limited">GitHub\'s rate limit was hit - try again later</string>
     <string name="turnip_github_http">GitHub answered HTTP %1$d</string>
@@ -3172,7 +3177,7 @@
     <string name="hand_camera_done">Done</string>
     <string name="glasses_xreal_network_missing">Waiting for the glasses’ USB Ethernet connection. This phone may not expose it to apps.</string>
     <string name="glasses_xreal_connection_failed">The XREAL connection was interrupted or returned an unsupported response. Retrying…</string>
-    <string name="glasses_xreal_experimental">Experimental 1S support. Use Follow mode and disable stabilization in the glasses menu. Tracking directions and display modes still need device testing.</string>
+    <string name="glasses_xreal_experimental">Experimental XREAL 1S, One, One Pro, One Pro+ and Aura support. Use Follow mode and turn off stabilization in the glasses menu; on the Aura, also turn off Spatial Anchor. Head tracking and 2D/3D switching are tested on the Aura and One Pro+.</string>
     <string name="glasses_pro2_experimental">Experimental Pro 2 head tracking. Brightness, volume, and display switching are not supported yet.</string>
     <string name="display_picture_position">Picture position</string>
     <string name="display_position_top">Top</string>
@@ -3217,7 +3222,7 @@
     <string name="storage_default_choose_folder">Choose folder…</string>
     <string name="storage_default_choose_folder_detail">Use any folder on an SD card or USB drive</string>
     <string name="storage_default_note">Games go into a Games folder inside the selected location. Existing games are not moved.</string>
-    <string name="storage_where">Where it goes</string>
+    <string name="storage_where">What’s using space</string>
     <string name="storage_games">Steam games</string>
     <string name="storage_game_data">Game data</string>
     <string name="storage_game_data_hint">Prefixes %1$s · workshop %2$s · shaders %3$s</string>
@@ -3976,8 +3981,8 @@
     <string name="addons_none_found">No addons found</string>
     <string name="addons_sort_downloads">Most downloaded</string>
     <string name="addons_sort_name">Name</string>
-    <string name="addons_source_curse">CurseForge</string>
-    <string name="addons_source_wowi">WoWInterface</string>
+    <string name="addons_source_curse" translatable="false">CurseForge</string>
+    <string name="addons_source_wowi" translatable="false">WoWInterface</string>
     <string name="addons_unreachable">Could not reach %1$s</string>
     <string name="comp_auto_install_failed">Couldn\'t install %1$s.</string>
     <string name="ctrl_tint_gray">Gray</string>
@@ -4135,7 +4140,7 @@
     <string name="perf_fastpath_needs_proot">Not used without proot.</string>
     <string name="perf_native_userland">Run without proot (experimental)</string>
     <string name="perf_native_userland_hint">Starts the Linux side directly on Android. Applies to the next session. Turn off if something fails to start.</string>
-    <string name="rail_agent">Agent</string>
+    <string name="rail_agent">Dev Harness</string>
     <string name="setup_build_watermark">Build label watermark</string>
     <string name="setup_build_watermark_hint">Show the test or Lab build label on screen. On by default.</string>
     <string name="storage_tool_anticheat">Steam downloads this for games that ship anti-cheat, even when it is off. Removing it stalls their install at 0%</string>
@@ -4384,7 +4389,7 @@
     <string name="agent_waiting_background">Waiting for background work</string>
     <string name="boot_movie_shuffle">Shuffle</string>
     <string name="display_integer_scaling">Integer scaling</string>
-    <string name="display_integer_scaling_hint">Uses the largest whole-number scale that fits. If the source is too large, fits the full image to avoid cropping. Resolution is configured separately.</string>
+    <string name="display_integer_scaling_hint">Uses the largest whole-number scale that fits. May crop screen edges. If the source is larger than the output, fractional scaling fits the full image. Resolution is configured separately.</string>
     <string name="display_scaling_auto">Auto</string>
     <string name="display_scaling_fit">Fit</string>
     <string name="edit_steam_input_default">Use Steam\'s default</string>
@@ -4400,10 +4405,10 @@
     <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
     <string name="agent_action_add_key">Add key</string>
     <string name="agent_action_free">Free models</string>
-    <string name="agent_key_hint">Paste your API key from opencode.ai/auth</string>
+    <string name="agent_key_hint">Paste your %1$s key</string>
     <string name="agent_key_save">Save</string>
-    <string name="agent_step_free_models">Free models · add a Zen key for the rest</string>
-    <string name="agent_step_sign_in_key_hint">Free models, or a Zen key from opencode.ai/auth</string>
+    <string name="agent_step_free_models">Free models · add a key for more</string>
+    <string name="agent_step_sign_in_key_hint">Free models, or a key from your provider</string>
     <string name="agent_storage_opencode">OpenCode</string>
     <string name="display_scaling_integer">Integer</string>
     <string name="drawer_antialiasing">Anti-aliasing</string>

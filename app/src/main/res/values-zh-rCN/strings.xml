@@ -107,8 +107,8 @@
     <string name="fex_preset_title">FEX 预设</string>
     <string name="fex_next_launch">将在下次启动游戏时生效。</string>
     <string name="game_settings_title">游戏</string>
-    <string name="fex_default_label">FEX 默认</string>
-    <string name="fex_default_detail">使用 FEX 默认值。</string>
+    <string name="fex_default_label">FEX 原版</string>
+    <string name="fex_default_detail">不做任何 FEX 调优。</string>
     <string name="fex_stability_label">稳定性</string>
     <string name="fex_stability_detail">最安全、最慢的设置。</string>
     <string name="fex_compatibility_label">兼容性</string>
@@ -590,7 +590,7 @@
     <string name="perf_gpuclock_hint">仅限 Adreno。卡顿更少，但更耗电、更发热。</string>
     <string name="perf_fixes">会话修复</string>
     <string name="perf_sysmem">Turnip：sysmem 渲染</string>
-    <string name="perf_sysmem_hint">Steam 客户端更快；游戏中驱动会为每个渲染通道选择分块渲染或系统内存渲染。Adreno 710/720/722 必需。</string>
+    <string name="perf_sysmem_hint">对 Steam 客户端和游戏生效。Adreno 710/720/722 必需。</string>
     <string name="perf_xalia">跳过 Steam 的 xalia 助手</string>
     <string name="perf_fastsync">droiddeck-ntsync</string>
     <string name="perf_fastsync_hint">Linux ntsync 驱动的用户态替代品。开启时，Proton 使用它代替 droiddeck-esync 和 droiddeck-fsync。适用于 Proton Experimental ARM64、GE-Proton 和 proton-cachyos。将在下次会话生效。</string>
@@ -605,7 +605,7 @@
     <string name="perf_fastpath_needs_seccomp">需要 proot 的 seccomp 过滤器。</string>
     <string name="perf_fastpath_hint">文件查找更快、卡顿更少。若某个程序找不到它的文件，请关闭。</string>
     <string name="perf_cursor_composite">在 gamescope 内绘制光标</string>
-    <string name="perf_cursor_composite_hint">由 Gamescope 自行绘制指针，而不是交给 Android。使用手柄控制光标时请开启。在手机上关闭会更流畅。下次会话时生效。</string>
+    <string name="perf_cursor_composite_hint">由 Gamescope 自行绘制指针，而不是交给 Android。下次会话时生效。</string>
     <string name="perf_identity">会话标识</string>
     <string name="perf_hostname">主机名</string>
     <string name="perf_hostname_hint">Steam 看到的本设备名称。留空恢复为 %1$s。</string>
@@ -621,7 +621,7 @@
     <string name="driver_delete_in_use">文件将被移除。该驱动正在使用，将由默认驱动接管。</string>
     <string name="drawer_page_display">显示</string>
     <string name="drawer_frame_limit">帧率限制</string>
-    <string name="drawer_frame_limit_note">限制此游戏的帧率。如有能被上限整除的刷新率，显示屏会切换到该刷新率；其他上限可能导致画面不均匀。Steam 游戏请使用快捷访问菜单中的 Steam 帧率限制。</string>
+    <string name="drawer_frame_limit_note">对当前游戏或桌面生效。如有能被上限整除的刷新率，显示屏会切到该刷新率；其他上限可能显得不均匀。</string>
     <string name="drawer_bfi">黑帧插入</string>
     <string name="drawer_bfi_note">动态更清晰：每帧之后插入一次黑色刷新。需要 100 Hz 或更高；游戏以一半刷新率运行，画面更暗。开启帧生成时不可用。</string>
     <string name="drawer_page_effects">画面效果</string>
@@ -661,7 +661,7 @@
     <string name="hud_size_mega">超大</string>
     <string name="hud_size_strip">横条</string>
     <string name="hud_locked">锁定位置</string>
-    <string name="hud_locked_hint">拖动 HUD 可移动位置；长按可锁定或解锁。锁定时，下方的屏幕控件仍可使用。</string>
+    <string name="hud_locked_hint">拖动 HUD 可移动位置。锁定时，下方的屏幕控件仍可使用。</string>
     <string name="hud_snap">吸附到两侧</string>
     <string name="hud_snap_hint">松开 HUD 后，它会移到屏幕较近的一侧。轻甩可将它甩向该方向。</string>
     <string name="hud_group_look">外观</string>
@@ -808,7 +808,7 @@
     <string name="setup_tab_controller">手柄</string>
     <string name="setup_tab_session">会话</string>
     <string name="setup_tab_launcher">启动器</string>
-    <string name="setup_title">配置</string>
+    <string name="setup_title">设置</string>
     <string name="setup_all_set">● 全部就绪</string>
     <string name="setup_n_ready">%2$d 项中 %1$d 项就绪</string>
     <string name="setup_system_check">系统检查</string>
@@ -817,7 +817,7 @@
     <string name="setup_gpu_unsupported">GPU 不受支持</string>
     <string name="setup_gpu_detail">%1$s · %2$s</string>
     <string name="setup_gpu_untested_detail">%1$s：%2$s</string>
-    <string name="setup_gpu_unsupported_detail">Steam 需要 Adreno 驱动；%1$s 可能显示黑屏</string>
+    <string name="setup_gpu_unsupported_detail">没有可用的兼容图形后端；%1$s 可能显示黑屏</string>
     <string name="setup_runtime">Linux 运行时</string>
     <string name="setup_runtime_progress">%1$s · %2$d%%</string>
     <string name="setup_runtime_missing">未安装 · 约 3 GB，首次点“游玩”时安装</string>
@@ -1100,6 +1100,11 @@
     <string name="upd_tests">测试构建</string>
     <string name="upd_tests_hint">在修复正式发布前先试用</string>
     <string name="upd_tests_none">当前没有</string>
+    <string name="agent_step_connection_quest_hint">Quest 没有配对界面。请在电脑上运行一次：adb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS 和 adb tcpip 5555。然后点按“允许”，并在头显中接受提示</string>
+    <string name="agent_action_allow">允许</string>
+    <string name="agent_connection_quest_waiting">在头显中接受“允许调试吗？”，并勾选“始终允许”</string>
+    <string name="agent_connection_quest_failed">无法连接。请在头显中接受调试提示；如果没有出现提示，请在电脑上运行 adb tcpip 5555 后重试</string>
+    <string name="agent_connection_quest_off">无法连接无线调试。点按“允许”重新设置</string>
     <string name="upd_pr">PR #%1$d</string>
     <string name="upd_not_built">未为此 DroidDeck 副本构建</string>
     <string name="upd_updated">已于 %1$s 更新</string>
@@ -1116,7 +1121,7 @@
         <item quantity="other">近期更改 · %1$d 个构建</item>
     </plurals>
     <string name="gate_title">需要更改一项 Android 设置</string>
-    <string name="gate_eyebrow">Steam · Wine</string>
+    <string name="gate_eyebrow">Steam</string>
     <string name="gate_lede">Android 会终止启动了大量后台进程的应用。Steam 和 Wine 程序都会启动几十个进程。在更改此设置之前，游戏会在没有报错的情况下关闭。</string>
     <string name="gate_fix_for_me">帮我修复</string>
     <string name="gate_toggle_steps">打开“停止限制子进程”，然后返回。保持开发者选项开启，否则开关会再次关闭。</string>
@@ -1141,8 +1146,8 @@
     <string name="gate_status">状态</string>
     <string name="gate_polling">每 2 秒检查一次。该设置关闭后，本页面会自动关闭。</string>
     <string name="gate_other_ways">其他方式</string>
-    <string name="gate_other_toggle">无线调试、手动地址、电脑 ADB</string>
-    <string name="gate_other_no_toggle">手动地址、电脑 ADB、开发者选项</string>
+    <string name="gate_other_toggle">电脑 ADB</string>
+    <string name="gate_other_no_toggle">电脑 ADB、开发者选项</string>
     <string name="gate_use_wireless_instead">改用无线调试</string>
     <string name="gate_some_roms">部分 Android ROM 仍会加入该开关。请在开发者选项中查找“子进程”。</string>
     <string name="gate_manual_hint">若通知不起作用，请手动输入弹窗中的地址和配对码。</string>
@@ -1353,7 +1358,7 @@
     <string name="rail_store">商店</string>
     <string name="rail_components">组件</string>
     <string name="rail_apps">应用</string>
-    <string name="rail_setup">配置</string>
+    <string name="rail_setup">设置</string>
     <string name="rail_updates">更新</string>
     <string name="rail_percent">%1$d%%</string>
     <string name="rail_resume_named">恢复 %1$s</string>
@@ -1466,8 +1471,8 @@
     <string name="main_wadb_unavailable">无线调试不可用</string>
     <string name="main_adb_copied">已复制 ADB 命令</string>
     <string name="main_pick_roms">选择 ROM 文件夹</string>
-    <string name="main_non_adreno_title">不是 Adreno GPU</string>
-    <string name="main_non_adreno_text">Turnip 支持 Adreno GPU。在 %1$s 上，Steam 可能显示黑屏。需下载：%2$.0f MB。</string>
+    <string name="main_non_adreno_title">GPU 不受支持</string>
+    <string name="main_non_adreno_text">%1$s 没有可用的兼容图形后端，Steam 可能显示黑屏。需下载：%2$.0f MB。</string>
     <string name="main_install_anyway">仍要安装</string>
     <string name="main_remove_runtime_title">移除 Linux 运行时</string>
     <string name="main_remove_runtime_text">这会删除运行时、其中的 Steam 客户端，以及安装在其中的所有游戏。</string>
@@ -2249,7 +2254,7 @@
     <string name="gpuinfo_experimental">实验性：其驱动为测试构建</string>
     <string name="gpuinfo_a850_experimental">Adreno 850 实验支持：需要配套的实验版显示驱动和游戏驱动；尚未在此设备上验证</string>
     <string name="gpuinfo_below_tested">低于已测试的硬件（Adreno 725 及更新）：可能无法运行</string>
-    <string name="gpuinfo_unsupported">不受支持：DroidDeck 需要 Adreno（骁龙）GPU</string>
+    <string name="gpuinfo_unsupported">不受支持：该 GPU 没有可用的兼容图形后端</string>
 
     <string name="turnip_rate_limited">已达到 GitHub 的请求频率限制 — 请稍后重试</string>
     <string name="turnip_github_http">GitHub 返回 HTTP %1$d</string>
@@ -2925,7 +2930,7 @@
     <string name="hand_camera_done">完成</string>
     <string name="glasses_xreal_network_missing">正在等待眼镜的 USB Ethernet 连接。这部手机可能不向应用开放此连接。</string>
     <string name="glasses_xreal_connection_failed">XREAL 连接中断或返回了不受支持的响应。正在重试…</string>
-    <string name="glasses_xreal_experimental">实验性 1S 支持。请在眼镜菜单中使用跟随模式并关闭防抖。追踪方向和显示模式仍需在设备上测试。</string>
+    <string name="glasses_xreal_experimental">实验性支持 XREAL 1S、One、One Pro、One Pro+ 与 Aura。请在眼镜菜单中使用跟随模式并关闭防抖；Aura 另需关闭空间锚点。头部追踪与 2D/3D 切换已在 Aura 与 One Pro+ 上验证。</string>
     <string name="glasses_pro2_experimental">Pro 2 实验性头部追踪。暂不支持亮度、音量调节和显示模式切换。</string>
     <string name="stores_fact_developer">开发商</string>
     <string name="stores_fact_publisher">发行商</string>
@@ -2996,7 +3001,7 @@
     <string name="storage_default_choose_folder">选择文件夹…</string>
     <string name="storage_default_choose_folder_detail">使用 SD 卡或 USB 驱动器上的任意文件夹</string>
     <string name="storage_default_note">游戏会放在所选位置中的 Games 文件夹内。现有游戏不会被移动。</string>
-    <string name="storage_where">占用去向</string>
+    <string name="storage_where">空间被什么占用</string>
     <string name="storage_games">Steam 游戏</string>
     <string name="storage_game_data">游戏数据</string>
     <string name="storage_game_data_hint">前缀 %1$s · 创意工坊 %2$s · 着色器 %3$s</string>
@@ -3762,7 +3767,7 @@
     <string name="setup_dual_screen_launcher">双屏启动器</string>
     <string name="setup_dual_screen_launcher_hint">自动：在有内置副屏的掌机上，自动把启动器的各个部分（Steam、库、商店等）放到副屏。开启：使用任何外接显示器。关闭：启动器始终在一个屏幕上。</string>
     <string name="setup_dual_screen_sessions">双屏会话</string>
-    <string name="setup_dual_screen_sessions_hint">自动：在有内置副屏的掌机上，自动把游戏内菜单停靠到副屏，而不是弹出窗口。开启：使用任何外接显示器。关闭：游戏内菜单始终在游戏屏幕上；你也可以从菜单里选第二个屏幕。</string>
+    <string name="setup_dual_screen_sessions_hint">自动：把游戏内菜单停靠到内置副屏，而不是弹窗。开启：使用任意第二屏幕；游戏在第二屏运行，菜单和控件留在本屏，适合手机接显示器或电视。关闭：菜单留在游戏屏上；仍可从菜单选择第二屏。</string>
     <string name="stores_fact_hltb">HowLongToBeat</string>
     <string name="stores_fact_metacritic">Metacritic</string>
     <string name="stores_game_pass">PC Game Pass</string>
@@ -4120,7 +4125,7 @@
     <string name="perf_fastpath_needs_proot">没有 proot 时不生效。</string>
     <string name="perf_native_userland">不经过 proot 直接运行（实验性）</string>
     <string name="perf_native_userland_hint">在 Android 上直接启动 Linux 侧。下次运行生效；有东西起不来就关掉。</string>
-    <string name="rail_agent">Agent</string>
+    <string name="rail_agent">开发调试</string>
     <string name="storage_tool_anticheat">带反作弊的游戏会用到，Steam 即使关着也会下载。删掉后这些游戏会卡在 0% 装不完。</string>
     <string name="upd_lab">Lab 构建</string>
     <string name="agent_browser_unavailable">没有可用的浏览器打开此链接</string>
@@ -4155,7 +4160,7 @@
     <string name="setup_home_page_hint">DroidDeck 作为桌面应用时，按 Home 键打开的页面</string>
     <string name="stores_rockstar_launch_unavailable">无法启动</string>
     <plurals name="agent_files_changed">
-        <item quantity="one">1 个文件</item>
+        <item quantity="one">%1$d 个文件</item>
         <item quantity="other">%1$d 个文件</item>
     </plurals>
     <string name="boot_movie_skip">跳过启动影片</string>
@@ -4337,7 +4342,7 @@
     <string name="agent_waiting_background">等待后台任务完成</string>
     <string name="boot_movie_shuffle">随机</string>
     <string name="display_integer_scaling">整数缩放</string>
-    <string name="display_integer_scaling_hint">取放得下的最大整数倍。源分辨率比屏幕大时会缩到整幅显示，避免裁掉边缘。分辨率在别处单独设置。</string>
+    <string name="display_integer_scaling_hint">取放得下的最大整数倍，可能裁掉屏幕边缘。源分辨率大于输出时，非整数倍缩放到整幅画面。分辨率在别处单独设置。</string>
     <string name="display_scaling_auto">自动</string>
     <string name="display_scaling_fit">适应</string>
     <string name="edit_steam_input_default">用 Steam 默认</string>
@@ -4351,10 +4356,10 @@
     <string name="exit_hint_back">再按一次返回键退出</string>
     <string name="agent_action_add_key">添加密钥</string>
     <string name="agent_action_free">免费模型</string>
-    <string name="agent_key_hint">粘贴你在 opencode.ai/auth 获取的 API 密钥</string>
+    <string name="agent_key_hint">粘贴你的 %1$s 密钥</string>
     <string name="agent_key_save">保存</string>
-    <string name="agent_step_free_models">免费模型 · 添加 Zen 密钥后可用其余模型</string>
-    <string name="agent_step_sign_in_key_hint">免费模型，或使用 opencode.ai/auth 的 Zen 密钥</string>
+    <string name="agent_step_free_models">免费模型 · 添加密钥解锁更多</string>
+    <string name="agent_step_sign_in_key_hint">免费模型，或填写你的服务商密钥</string>
     <string name="agent_storage_opencode">OpenCode</string>
     <string name="display_scaling_integer">整数倍</string>
     <string name="drawer_antialiasing">抗锯齿</string>
