@@ -134,6 +134,11 @@
 - `tools/ci/peer-watch.py` + `tools/ci/peers.json` + `tools/tests/test_peer_watch.py`（新增，`da0067772`）：同行巡检从「每天让模型读 API」改成读基线比对。每仓两次请求拿 head SHA、star、archived；只有 head 变或归档翻转报 CHANGED 并以退出码 1 结束，`pushed_at`/star 变化只作 NOTE——上游 ref 操作也会动 `pushed_at`，当事件会天天假报警。`--forks` 扫 fork 列表按「近 N 天推送 + star 门槛」挑清单外的候选，只输出不动文档。基线 14 个仓库，含已归档的 WinNative（留着头，防它复活）。单测 10 条本地全绿。
 - 巡检 query 基线已更新（任务 `17876587908098`）：原先写「上游 0.7.1/vc19、我们 zh.3/vc26」，实际是上游 `0.7.11`/vc20、我们 `0.7.11-zh.18`/vc41；另外删掉「`game_zoom_hint` 报上游 issue」的旧建议，补进 fork 增量比对与新同行判定口径。时间表未动，仍是 `30 10 * * *`。
 
+- 上游 13 提交合并（`e4227543c`）：Quest 端 agent 接入、framegen 空间后置上采样、effect 管线按需创建，外加 guest mount 路径、手柄识别、display 提交时序几条修复。构建 `46619282298` 全绿，Gate 的 `py` / `unit` 都是 success（不是 skipped）。
+- 合并资源冲突的口径（本轮定）：上游把 `agent_*` / `lab_*` 整块从 `upd_` 段落之后挪到了前面，直接取上游侧会在原位置留一份，和已有条目撞成 200 条重复英文键 / 137 条重复中文键——aapt2 只在 `check-resources.sh` 编译时才报 duplicate，所以合并后这一步不能省。做法：按块去重，保留本 fork 的条目、只补上游真正新增的键；上游改过措辞的 27 条英文（如 `main_non_adreno_text` 改成通用图形后端、`rail_agent` 从 Agent 改成 Dev Harness）采用上游文案，中文同步改写并逐条核对占位符。
+- 上游自己也带 `values-zh-rCN`（约 4000 键），和本 fork 译文同名不同译的地方非常多。合并时不能整段取上游中文，会把术语统一冲掉；只按英文侧实际变更的条目对齐中文。
+
+
 ## 疑点与待办
 
 - auto-sync 的调度漂移（实测）：`sync-upstream.yml` 的 cron 是 `0 0 * * *`，但最近三次实际触发在 `05:52Z`、`06:31Z`、`06:57Z`，即北京时间 13:52 / 14:31 / 14:57，比设定晚 6 小时左右（GitHub 公共 runner 的 schedule 队列延迟）。2026-11-30 11:00 实测 origin/main 落后上游 27 条。结论：不能指望当天自动落，查上游要靠 `peer-watch.py` 手动跑；这条是平台行为，不是我们的缺陷，但漏检窗口最长约 6 小时。
