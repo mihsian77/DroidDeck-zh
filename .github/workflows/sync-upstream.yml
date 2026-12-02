@@ -255,6 +255,15 @@ jobs:
         if: steps.check.outputs.has_updates == 'true'
         run: python3 tools/i18n/check-strings.py
 
+      # 上游从 11 月起自己也在改 values-zh-rCN。冲突时我们整份保留（见 case 分支），
+      # 不冲突时又可能把英文行直接并进来——两种都不报错，check-strings 也看不出
+      # 「中文值其实是英文」。这里按合并后的实际值算一遍，写进摘要，不阻断。
+      - name: Report upstream Chinese changes
+        if: steps.check.outputs.has_updates == 'true'
+        run: |
+          set -euo pipefail
+          python3 tools/i18n/report-upstream-zh.py --base "$MERGE_BASE" | tee -a "$GITHUB_STEP_SUMMARY"
+
       # 编译预检的环境，与 build.yml 同一套（temurin 17 + setup-gradle）。
       # runner 自带 Android SDK，AGP 直接认 ANDROID_HOME，不用额外装。
       - name: Set up JDK for compile check
