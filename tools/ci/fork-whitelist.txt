@@ -34,3 +34,7 @@ proton-seed.json
 
 # 英文词条基线（上游新增 key 由 pick-up-new-strings.py 单独补进来）
 app/src/main/res/values/strings.xml
+
+# 中文词条。上游自己也在维护 zh-rCN，冲突时不能让它盖掉我们的译法；
+# 上游改动的具体影响由 report-upstream-zh.py 单独报（它不分冲突与否，看最终落地的值）。
+app/src/main/res/values-zh-rCN/strings.xml
