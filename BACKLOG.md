@@ -2,6 +2,8 @@
 
 ## 进度
 
+- 2026-12-03 zh.19（`0.7.11-zh.19` / vc42）已发布：版本号 `878b04a89`，构建 `47127169572`（`604bfd299`）全绿，发版 `47135376378` 成功，release id 467924937，7 个资产（APK 133.9 MB、linuxfs/desktop/proton 数据包、bundle、两份 json），catalog `stable` 指向它（commit `604bfd29`、vc42、sha256 与资产一致）。数据包由 `47135537600` 同步补齐。测试包 `test-604bfd2` 4 个变体已发布。
+- 2026-12-03 上游同步 issue #2 已关（14:29Z），附言说明手工合入 21 条、检查与构建通过。
 - 2026-12-03 合上游 21 条（`8cf1e60cc`，merge `9bea67b68`）：34 处冲突。除两个 `values/strings.xml` 外，各语言文件一律取上游侧——它们的差异来自上一轮合并，不是 fork 自有内容。英文侧以上游为底追加 fork 独有 156 条（`agent_*`、`bottom_notifications_*`、`ctrl_*` 等），顺手拆开上游挤在同一行的 `drawer_pause_game` / `drawer_more_back`；中文侧以 fork 为底补 18 条缺失键，直接取上游 `values-zh-rCN` 译文。最终 en/zh 各 4449 条，`check-strings.py` 干净，`check-resources.sh` 252 项通过（`repatch-res.py` 回填 28 个语言文件的 `formatted="false"`）。workflow 一律保 fork 版：`authorship.yml`、上游新增的 `unit-tests.yml` 删掉，`build.yml` 取 ours，`release.yml` 回退 HEAD，`AGENTS.md` 回退。
 - 2026-12-03 合并后两轮 CI 修正：`34fc08747` 删 `app/build.gradle` 里重复的 `unitTestsOnly` 定义；`40ae3eeb2` 把 `PhantomProcessLimitTest` 的 `blocksSteam` 改成 `blocksSession`（上游把方法名并进 `blocksSession`，测试名同步），三条依赖 `unit-tests.yml` 的 Python 用例改为文件缺失时 skip，`tools/tests/test_ci_checks.py` 的 429 匹配补 `repo1.maven.org`，`build.yml` 同步。
 - 2026-12-03 单测超时根因与修正（`00dc7a940`）：`47083489831` 在 20 分钟处被 SIGTERM（exit 143），日志里 Gradle 前置占了十几分钟，测试才跑不到十分钟就到上限。真正的放大器是 fork 自有的 MirrorHub：Robolectric 每个测试类都是新 SharedPreferences，6 小时缓存不生效，`DownloadSource.init` 每类都发一轮 `active-nodes.json` 请求。`init` 里加 `Build.FINGERPRINT == "robolectric"` 判断后不再拉节点；单测预算同步放到 40 分钟、重跑累计上限改 20 分钟，Gate 文案一并改。构建 `47089185219` 全绿，单测步骤 10:59:55→11:10:04。
