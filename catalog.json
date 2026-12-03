@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-486d3cf",
-    "title": "测试包 486d3cf",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'upstream/main'\n\n版本：0.7.11-zh.18（486d3cf）\n文件名带 -test.486d3cf，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "486d3cffa44f4f7111fcf77e1ca549532a1d0ed0",
+    "tag": "test-00dc7a9",
+    "title": "测试包 00dc7a9",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：ci: 单测预算放到 40 分钟，Robolectric 下不拉 MirrorHub 节点\n\n版本：0.7.11-zh.18（00dc7a9）\n文件名带 -test.00dc7a9，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "00dc7a94083f4c27cd885fb00ceb07956b7bd516",
     "pr": 0,
     "version": "0.7.11-zh.18",
     "versionCode": 41,
-    "publishedAt": 1796190718000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-486d3cf",
+    "publishedAt": 1796296348000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-00dc7a9",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.18-test.486d3cf.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-486d3cf/DroidDeck-0.7.11-zh.18-test.486d3cf.apk",
-        "size": 140207289,
-        "sha256": "41b56118175507ebe312cfddcbc29c5b315933a136ee2d3eb991102a8bd11524",
+        "name": "DroidDeck-0.7.11-zh.18-test.00dc7a9.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-00dc7a9/DroidDeck-0.7.11-zh.18-test.00dc7a9.apk",
+        "size": 140342787,
+        "sha256": "acb89dfcfec25b4c096d7eb9ee406a5290414f37c39a947830a45952dfbdc5da",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 41,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-00dc7a9",
+      "title": "测试包 00dc7a9",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：ci: 单测预算放到 40 分钟，Robolectric 下不拉 MirrorHub 节点\n\n版本：0.7.11-zh.18（00dc7a9）\n文件名带 -test.00dc7a9，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "00dc7a94083f4c27cd885fb00ceb07956b7bd516",
+      "pr": 0,
+      "version": "0.7.11-zh.18",
+      "versionCode": 41,
+      "publishedAt": 1796296348000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-00dc7a9",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.18-test.00dc7a9.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-00dc7a9/DroidDeck-0.7.11-zh.18-test.00dc7a9.apk",
+          "size": 140342787,
+          "sha256": "acb89dfcfec25b4c096d7eb9ee406a5290414f37c39a947830a45952dfbdc5da",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 41,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-486d3cf",
       "title": "测试包 486d3cf",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-486d3cf/DroidDeck-0.7.11-zh.18-test.486d3cf.apk",
           "size": 140207289,
           "sha256": "41b56118175507ebe312cfddcbc29c5b315933a136ee2d3eb991102a8bd11524",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 41,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-9fbe778",
-      "title": "测试包 9fbe778",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'upstream/main' into auto-sync/upstream-20261201-bf772b7c5\n\n版本：0.7.11-zh.18（9fbe778）\n文件名带 -test.9fbe778，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "9fbe778cf69102ad0f1e52abeb76e4a3edc3bc36",
-      "pr": 0,
-      "version": "0.7.11-zh.18",
-      "versionCode": 41,
-      "publishedAt": 1796137340000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-9fbe778",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.18-test.9fbe778.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-9fbe778/DroidDeck-0.7.11-zh.18-test.9fbe778.apk",
-          "size": 140178617,
-          "sha256": "a8f6c832bd0d0d9977380afb18c7918f4ef7b7f0bc55c3dbae55432928c55825",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 41,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
