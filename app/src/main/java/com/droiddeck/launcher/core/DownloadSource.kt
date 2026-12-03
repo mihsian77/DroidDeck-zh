@@ -69,6 +69,9 @@ object DownloadSource {
     fun init(context: Context) {
         app = context.applicationContext
         lastGood = prefs()?.getString(KEY_FASTEST, null)
+        // Robolectric 下每个测试类都是一套新的 SharedPreferences，6 小时缓存不生效，
+        // 拉节点列表的网络请求会在这套单测里反复跑，把测试拖慢一倍多。
+        if (android.os.Build.FINGERPRINT == "robolectric") return
         // 节点列表单独刷新，别挡住测速
         Thread {
             runCatching { MirrorHub.refresh(context.applicationContext) }

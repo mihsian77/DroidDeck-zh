@@ -858,14 +858,15 @@ jobs:
           #
           # 429 会打死需要那个 jar 的整批测试类，已经下到的包留给下一次尝试，
           # 所以重跑比修网络快。只在日志里确实是 Maven 依赖下载的 429 时重跑，
-          # 且累计耗时超过 8 分钟后不再重跑 —— 单次上限 20 分钟是为了兜挂死，
-          # 真挂死时本来也不该再叠一次。
+          # 且累计耗时超过 20 分钟后不再重跑 —— 单次上限 40 分钟是为了兜挂死：
+          # 合完上游这批提交后 release 变体要重编，加上测试本身，20 分钟会在
+          # 测试跑到一半时被 timeout 掐掉（10 分钟内才消化到 ~10 个 executor）。
           start=$SECONDS
           for wait in 60 180 0; do
             status=0
-            timeout --kill-after=30s 20m ./gradlew testReleaseUnitTest --console=plain --info --stacktrace -Drobolectric.logging=stderr -Dorg.gradle.jvmargs=-Xmx2048m -Dkotlin.daemon.jvmargs=-Xmx1024m --max-workers=2 -PndkVersion="$NDK_VERSION" 2>&1 | tee app/build/unit-tests.log || status=$?
+            timeout --kill-after=30s 40m ./gradlew testReleaseUnitTest --console=plain --info --stacktrace -Drobolectric.logging=stderr -Dorg.gradle.jvmargs=-Xmx2048m -Dkotlin.daemon.jvmargs=-Xmx1024m --max-workers=2 -PndkVersion="$NDK_VERSION" 2>&1 | tee app/build/unit-tests.log || status=$?
             elapsed=$((SECONDS - start))
-            if [ "$status" = 0 ] || [ "$wait" = 0 ] || [ "$elapsed" -gt 480 ] \
+            if [ "$status" = 0 ] || [ "$wait" = 0 ] || [ "$elapsed" -gt 1200 ] \
                || ! grep -Eq '^[[:space:]]*(Caused by: org\.gradle\.internal\.resource\.transport\.http\.HttpErrorStatusCodeException: Could not GET .*https://(repo\.maven\.apache\.org|repo1\.maven\.org)/.*Received status code 429 from server|Caused by: java\.io\.IOException: Server returned HTTP response code: 429 for URL: https://(repo\.maven\.apache\.org|repo1\.maven\.org)/)' app/build/unit-tests.log; then
               exit "$status"
             fi
@@ -1063,7 +1064,7 @@ jobs:
             rc=1
           fi
           if [ "$unit" != success ]; then
-            echo '::error::Unit tests failed, did not finish inside 20 minutes, or never reported.'
+            echo '::error::Unit tests failed, did not finish inside 40 minutes, or never reported.'
             rc=1
           fi
           exit $rc
