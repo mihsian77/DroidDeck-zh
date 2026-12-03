@@ -83,6 +83,10 @@ def buildBranch = providers.environmentVariable('GITHUB_HEAD_REF').getOrNull()?.
     ?: gitValue(['branch', '--show-current']) ?: ''
 def escapeJava = { String value -> value.replace('\\', '\\\\').replace('"', '\\"').replace('\n', ' ').replace('\r', ' ') }
 def ciBuild = providers.environmentVariable('GITHUB_ACTIONS').getOrNull() == 'true'
+// The Unit tests workflow compiles no APK, so it has no add-on packs to pin.
+def unitTestsOnly = project.findProperty('unitTestsOnly')?.toString()?.toBoolean() ?: false
+// The Unit tests workflow compiles no APK, so it has no add-on packs to pin.
+def unitTestsOnly = project.findProperty('unitTestsOnly')?.toString()?.toBoolean() ?: false
 def releaseSigner = rootProject.file('keystore/release-signer.sha256').text.trim()
 def commitTime = (gitValue(['show', '-s', '--format=%ct', '--end-of-options', sourceCommit]) ?: '0').with { it.isLong() ? it : '0' }
 def desktopKde = rootProject.file('tools/desktop-kde/release.env').readLines()
@@ -123,7 +127,9 @@ def addonPacks = [
         if (name == 'proot' && prootPackPin.PROOT_PACK_SHA256) {
             return [(name): [sha256: prootPackPin.PROOT_PACK_SHA256, size: (prootPackPin.PROOT_PACK_SIZE ?: '0') as long]]
         }
-        if (ciBuild) throw new GradleException("Add-on pack ${pack} is missing: run tools/packs/build.sh app/build/packs")
+        // 单测 workflow 不编 APK，也没有 add-on pack 要打，给个占位 pin 就够。
+        if (unitTestsOnly) return [(name): [sha256: '0' * 64, size: 0L]]
+        if (ciBuild && !unitTestsOnly) throw new GradleException("Add-on pack ${pack} is missing: run tools/packs/build.sh app/build/packs")
         return [(name): [sha256: '', size: 0L]]
     }
     def digest = java.security.MessageDigest.getInstance('SHA-256')

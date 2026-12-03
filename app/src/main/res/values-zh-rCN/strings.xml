@@ -4617,4 +4617,22 @@
     <string name="steam_store_close_steam">请先关闭 Steam</string>
     <string name="steam_store_session_wait">请先暂停 Steam 下载</string>
     <string name="steam_store_linux_build">该游戏会安装它的 Linux 版本，请通过 Steam 安装。</string>
+    <string name="perf_desktop_as_user">桌面以普通用户运行</string>
+    <string name="perf_desktop_as_user_hint">桌面及其应用和终端以普通用户 deck 而非 root 运行，适用于拒绝以 root 运行的应用。sudo 仍可使用。下次启动桌面时生效。</string>
+    <string name="perf_desktop_as_user_needs_native">需要开启“不使用 proot 运行”。</string>
+    <string name="setup_frosted_background">毛玻璃</string>
+    <string name="setup_frosted_background_hint">在启动器后方显示模糊的壁纸。耗电更多。</string>
+    <string name="setup_frosted_wallpaper">毛玻璃壁纸</string>
+    <string name="setup_frosted_cards">毛玻璃卡片</string>
+    <string name="setup_frosted_cards_hint">卡片和分组会透出少许壁纸。菜单和对话框保持不透明。</string>
+    <string name="setup_frosted_cards_needs_wallpaper">需要开启毛玻璃壁纸。</string>
+    <string name="setup_frost_transparency">壁纸透明度</string>
+    <string name="setup_frost_transparency_hint">壁纸透出的程度。</string>
+    <string name="setup_frost_card_transparency">卡片透明度</string>
+    <string name="setup_frost_card_transparency_hint">卡片透出壁纸的程度。</string>
+    <string name="phantom_title_uncounted">子进程限制由 DroidDeck 处理</string>
+    <string name="phantom_instructions_uncounted">DroidDeck 在 Android 不计数的进程中运行大部分会话程序，使会话远低于上限，因此开发者选项可以保持关闭。Steam 及其部分辅助进程仍会被计数。</string>
+    <string name="glasses_shortcut_group">游戏内快捷方式</string>
+    <string name="glasses_show_shortcut">显示 Smart Glasses 快捷方式</string>
+    <string name="glasses_show_shortcut_hint">在游戏画面上显示悬浮的 Smart Glasses 按钮。</string>
 </resources>

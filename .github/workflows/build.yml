@@ -866,7 +866,7 @@ jobs:
             timeout --kill-after=30s 20m ./gradlew testReleaseUnitTest --console=plain --info --stacktrace -Drobolectric.logging=stderr -Dorg.gradle.jvmargs=-Xmx2048m -Dkotlin.daemon.jvmargs=-Xmx1024m --max-workers=2 -PndkVersion="$NDK_VERSION" 2>&1 | tee app/build/unit-tests.log || status=$?
             elapsed=$((SECONDS - start))
             if [ "$status" = 0 ] || [ "$wait" = 0 ] || [ "$elapsed" -gt 480 ] \
-               || ! grep -Eq '^[[:space:]]*(Caused by: org\.gradle\.internal\.resource\.transport\.http\.HttpErrorStatusCodeException: Could not GET .*https://repo\.maven\.apache\.org/.*Received status code 429 from server|Caused by: java\.io\.IOException: Server returned HTTP response code: 429 for URL: https://repo\.maven\.apache\.org/)' app/build/unit-tests.log; then
+               || ! grep -Eq '^[[:space:]]*(Caused by: org\.gradle\.internal\.resource\.transport\.http\.HttpErrorStatusCodeException: Could not GET .*https://(repo\.maven\.apache\.org|repo1\.maven\.org)/.*Received status code 429 from server|Caused by: java\.io\.IOException: Server returned HTTP response code: 429 for URL: https://(repo\.maven\.apache\.org|repo1\.maven\.org)/)' app/build/unit-tests.log; then
               exit "$status"
             fi
             echo "::warning::Maven Central 返回 429，${wait}s 后重跑单测"
