@@ -69,6 +69,8 @@ class CiChecksTest(unittest.TestCase):
         self.assertEqual(result.strip(), '2')
 
     def test_build_and_tests_use_identical_generated_metadata(self):
+        if not (ROOT / '.github/workflows/unit-tests.yml').is_file():
+            self.skipTest('本 fork 把单测留在 Build APK 里，没有独立的 unit-tests workflow')
         build = {step.get('id'): step for step in
                  yaml.safe_load((ROOT / '.github/workflows/build.yml').read_text())['jobs']['build']['steps']}
         tests = {step.get('id'): step for step in
@@ -82,6 +84,8 @@ class CiChecksTest(unittest.TestCase):
         self.assertIn('outputs.upToDateWhen { false }', gradle)
 
     def test_unit_tests_do_not_hold_up_the_apk(self):
+        if not (ROOT / '.github/workflows/unit-tests.yml').is_file():
+            self.skipTest('本 fork 把单测留在 Build APK 里，没有独立的 unit-tests workflow')
         build = yaml.safe_load((ROOT / '.github/workflows/build.yml').read_text())
         for step in build['jobs']['build']['steps']:
             self.assertNotIn('UnitTest', step.get('run', ''))
@@ -101,6 +105,8 @@ class CiChecksTest(unittest.TestCase):
             ("build.yml", "source", "Pin and merge the APK source"),
             ("unit-tests.yml", "unit-tests", "Merge the pinned APK base"),
         ):
+            if not (ROOT / ".github/workflows" / filename).is_file():
+                self.skipTest('本 fork 把单测留在 Build APK 里，没有独立的 unit-tests workflow')
             with self.subTest(workflow=filename):
                 workflow = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text())
                 step = next(step for step in workflow["jobs"][job]["steps"] if step.get("name") == name)

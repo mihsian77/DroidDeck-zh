@@ -83,8 +83,8 @@ class PhantomProcessLimitTest {
     }
 
     @Test
-    fun theLimitOnDoesNotBlockSteamWhenTheSessionStaysOutOfItsCount() {
-        assertFalse(PhantomProcessLimit.blocksSteam(PhantomProcessStatus.UNCOUNTED))
-        assertTrue(PhantomProcessLimit.blocksSteam(PhantomProcessStatus.ENABLED))
+    fun theLimitOnDoesNotBlockSessionWhenTheSessionStaysOutOfItsCount() {
+        assertFalse(PhantomProcessLimit.blocksSession(PhantomProcessStatus.UNCOUNTED))
+        assertTrue(PhantomProcessLimit.blocksSession(PhantomProcessStatus.ENABLED))
     }
 }
