@@ -246,7 +246,6 @@ class FrontEndActions(
     val onVkBridgeSafe: (Boolean) -> Unit = {},
     val onBridgeProtonDxvk: (Boolean) -> Unit = {},
     val onFrameGenPick: (FrameGen.Mode) -> Unit,
-    val onImportLossless: () -> Unit,
     val onProtons: () -> Unit,
     val onComponents: (focusContent: Boolean) -> Unit,
     val onGameComponents: (Library.SteamGame) -> Unit = { onComponents(true) },
@@ -454,6 +453,15 @@ internal suspend fun focusWithinFrames(done: () -> Boolean, target: () -> FocusR
         androidx.compose.runtime.withFrameNanos { }
         if (done()) return
         if (runCatching { target().requestFocus() }.isSuccess && done()) return
+    }
+}
+
+internal suspend fun holdFocus(held: () -> Boolean, target: () -> FocusRequester?) {
+    val since = MainTabSteps.otherKeys
+    repeat(RAIL_HOLD_FRAMES) { frame ->
+        androidx.compose.runtime.withFrameNanos { }
+        if (MainTabSteps.otherKeys != since) return
+        if (frame == 0 || !held()) runCatching { target()?.requestFocus() }
     }
 }
 
@@ -786,10 +794,13 @@ private fun FrontEndScreenBody(s: FrontEndState, a: FrontEndActions, page: (@Com
         val stepScope = androidx.compose.runtime.rememberCoroutineScope()
         val pageKeyNow = androidx.compose.runtime.rememberUpdatedState(s.pageKey)
         var railHold by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+        val stepView = androidx.compose.ui.platform.LocalView.current
         val tabStep = androidx.compose.runtime.rememberUpdatedState { step: Int ->
             if (!processSettingsPageVisible) {
                 val keys = navigationKeys(s)
                 keys.getOrNull(keys.indexOf(railSelectionNow.value) + step)?.let { key ->
+                    releaseFocusedTextField(stepView)
+                    OpenMenus.leaveAll(withPage = true)
                     PageSwipe.direction = step
                     if (s.dualScreen) { onRailSelect(key); return@let }
                     showRailPage(key, false)
