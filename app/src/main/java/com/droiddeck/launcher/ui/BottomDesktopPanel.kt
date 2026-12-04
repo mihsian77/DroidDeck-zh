@@ -48,11 +48,11 @@ class BottomDesktopPanel(
     private val status = ComposeView(context).apply {
         setContent { DroidDeckTheme { BottomDesktopStatus(state.value, ::startAgain) } }
     }
-    private val keyboardHost = KeyboardHost(context) { event -> sendKey(event) }.apply {
-        // 汉字没有 evdev 键码。这条通路和副屏保持一致，都走调用方的剪贴板粘贴，
-        // 这样发不出去的时候还有回话，不会一声不响地吞掉。
-        onUnmappableText = { text -> textFallback?.invoke(text) }
-    }
+    private val keyboardHost = KeyboardHost(
+        context,
+        sendKeyEvent = { event -> sendKey(event) },
+        sendText = BottomDesktop::sendText,
+    )
     private var directTouch = SessionPrefs.bottomDesktopDirectTouch(context)
     private val touchMode = mutableStateOf(directTouch)
     private val trackpad = TouchpadGestures(ViewConfiguration.get(context).scaledTouchSlop.toFloat(), TrackpadInput()).apply {
