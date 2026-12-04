@@ -2,6 +2,7 @@
 
 ## 进度
 
+- 2026-12-04 zh.20（`0.7.11-zh.20` / vc43）已发布：`1438aec7b` 修两处单测红——`KeyboardHostTextTest` 改上游 #1529 的新构造器（断言文本整段进 `sendText` 队列），`build.yml` 的 Unit tests 步骤换成上游 #3620 的 429 判定（只对 Robolectric 的包换 Google 镜像，其余仍 60/180 秒退避，单次 40 分钟）；`test_ci_checks.py` 新增的两条读 `unit-tests.yml` 的用例加 fork skip。构建 `47258833346` 全绿，发版 `47262382477` 成功，release id 468666858，7 个资产（APK 134.0 MB、linuxfs/desktop/proton、bundle、两份 json），数据包由 `47262464881` 补齐，catalog `stable` 指向它（commit `1438aec7b`、vc43、sha256 与资产一致）。测试包 `test-1438aec` 已发布。
 - 2026-12-04 定时同步（`47231994962`）失败：`check-strings.py` 报 12 条「英文有、中文没有」（`agent_image_missing` + 11 条 `lsfg_import*`），并自动建 issue #3。手工合入上游 25 条（`f761e5f1d`，merge `4b40f0d82`）：冲突 4 处 —— `KeyboardHost.kt`、`BottomDesktopPanel.kt` 取上游（`type()` 统一走 `sendText` 队列，中文不再靠 evdev 拆字，fork 的 `onUnmappableText` 分支已无调用点，副屏剪贴板兜底暂留），`values/strings.xml` 以上游为底追加 fork 键并拆开上游挤行的 `drawer_pause_game`/`drawer_more_back`，`values-zh-rCN` 以 fork 为底补 20 键（18 键上游没翻，按现有术语手写）；`unit-tests.yml` 删除。上游 #3654 去掉手动导入 Lossless Scaling，12 条 `lsfg_import*` 已无引用，从 en/zh 一并删。最终 en/zh 各 4458 条，`check-strings.py` 干净、`check-resources.sh` 252 项通过、`fork-assertions.txt` 全过。
 - 2026-12-03 zh.19（`0.7.11-zh.19` / vc42）已发布：版本号 `878b04a89`，构建 `47127169572`（`604bfd299`）全绿，发版 `47135376378` 成功，release id 467924937，7 个资产（APK 133.9 MB、linuxfs/desktop/proton 数据包、bundle、两份 json），catalog `stable` 指向它（commit `604bfd29`、vc42、sha256 与资产一致）。数据包由 `47135537600` 同步补齐。测试包 `test-604bfd2` 4 个变体已发布。
 - 2026-12-03 上游同步 issue #2 已关（14:29Z），附言说明手工合入 21 条、检查与构建通过。
