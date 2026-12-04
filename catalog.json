@@ -3,23 +3,23 @@
   "sourceRepo": "mihsian77/DroidDeck-zh",
   "ciRepo": "mihsian77/DroidDeck-zh",
   "stable": {
-    "tag": "0.7.11-zh.19",
-    "title": "0.7.11-zh.19 (stable)",
-    "summary": "## 0.7.11-zh.19 (stable)\n\n同步上游 21 条提交：Quest 端 agent 接线、thermal zone/PCI 兜底、帧生成相关改动，并补齐这批新增的中文条目\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- GPU…",
-    "commit": "604bfd299044b673cfdc45e55a572ce1acff7f7c",
+    "tag": "0.7.11-zh.20",
+    "title": "0.7.11-zh.20 (stable)",
+    "summary": "## 0.7.11-zh.20 (stable)\n\nSync upstream to f761e5f1d, with Chinese strings and CI fixes.\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- GPU 兼容层与 a…",
+    "commit": "1438aec7bdfd847272204bd17bdea83a58a7e854",
     "pr": 0,
-    "version": "0.7.11-zh.19",
-    "versionCode": 42,
-    "publishedAt": 1796310680000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.19",
+    "version": "0.7.11-zh.20",
+    "versionCode": 43,
+    "publishedAt": 1796356382000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.20",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.19.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.19/DroidDeck-0.7.11-zh.19.apk",
-        "size": 140355075,
-        "sha256": "95d11b586437184f29a99766ebdb950a1a2df2a3af7df1bc3d4da2073b3fce28",
+        "name": "DroidDeck-0.7.11-zh.20.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.20/DroidDeck-0.7.11-zh.20.apk",
+        "size": 140527412,
+        "sha256": "51bb00a265b12b7d55fe768ca7c07dd95ffb4403dc748649ff78bed8db8bcf4a",
         "packageName": "com.droiddeck.launcher",
-        "versionCode": 42,
+        "versionCode": 43,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
       }
     }
