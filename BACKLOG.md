@@ -2,6 +2,7 @@
 
 ## 进度
 
+- 2026-12-04 定时同步（`47231994962`）失败：`check-strings.py` 报 12 条「英文有、中文没有」（`agent_image_missing` + 11 条 `lsfg_import*`），并自动建 issue #3。手工合入上游 25 条（`f761e5f1d`，merge `4b40f0d82`）：冲突 4 处 —— `KeyboardHost.kt`、`BottomDesktopPanel.kt` 取上游（`type()` 统一走 `sendText` 队列，中文不再靠 evdev 拆字，fork 的 `onUnmappableText` 分支已无调用点，副屏剪贴板兜底暂留），`values/strings.xml` 以上游为底追加 fork 键并拆开上游挤行的 `drawer_pause_game`/`drawer_more_back`，`values-zh-rCN` 以 fork 为底补 20 键（18 键上游没翻，按现有术语手写）；`unit-tests.yml` 删除。上游 #3654 去掉手动导入 Lossless Scaling，12 条 `lsfg_import*` 已无引用，从 en/zh 一并删。最终 en/zh 各 4458 条，`check-strings.py` 干净、`check-resources.sh` 252 项通过、`fork-assertions.txt` 全过。
 - 2026-12-03 zh.19（`0.7.11-zh.19` / vc42）已发布：版本号 `878b04a89`，构建 `47127169572`（`604bfd299`）全绿，发版 `47135376378` 成功，release id 467924937，7 个资产（APK 133.9 MB、linuxfs/desktop/proton 数据包、bundle、两份 json），catalog `stable` 指向它（commit `604bfd29`、vc42、sha256 与资产一致）。数据包由 `47135537600` 同步补齐。测试包 `test-604bfd2` 4 个变体已发布。
 - 2026-12-03 上游同步 issue #2 已关（14:29Z），附言说明手工合入 21 条、检查与构建通过。
 - 2026-12-03 合上游 21 条（`8cf1e60cc`，merge `9bea67b68`）：34 处冲突。除两个 `values/strings.xml` 外，各语言文件一律取上游侧——它们的差异来自上一轮合并，不是 fork 自有内容。英文侧以上游为底追加 fork 独有 156 条（`agent_*`、`bottom_notifications_*`、`ctrl_*` 等），顺手拆开上游挤在同一行的 `drawer_pause_game` / `drawer_more_back`；中文侧以 fork 为底补 18 条缺失键，直接取上游 `values-zh-rCN` 译文。最终 en/zh 各 4449 条，`check-strings.py` 干净，`check-resources.sh` 252 项通过（`repatch-res.py` 回填 28 个语言文件的 `formatted="false"`）。workflow 一律保 fork 版：`authorship.yml`、上游新增的 `unit-tests.yml` 删掉，`build.yml` 取 ours，`release.yml` 回退 HEAD，`AGENTS.md` 回退。
