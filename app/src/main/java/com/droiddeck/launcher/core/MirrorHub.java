@@ -23,7 +23,7 @@ import java.util.List;
  *
  * Attribution: the node list carries a required "节点由 MirrorHub 提供" credit. The UI has
  * not been wired to it yet; {@link #getAttributionText()} and {@link #getAttributionUrl()}
- * return it for that. Tracking: BACKLOG.md.
+ * return it for that.
  */
 public final class MirrorHub {
     private static final String TAG = "MirrorHub";
