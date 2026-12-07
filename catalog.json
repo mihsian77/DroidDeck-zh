@@ -6,7 +6,7 @@
     "tag": "0.7.11-zh.20",
     "title": "0.7.11-zh.20 (stable)",
     "summary": "## 0.7.11-zh.20 (stable)\n\nSync upstream to f761e5f1d, with Chinese strings and CI fixes.\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- GPU 兼容层与 a…",
-    "commit": "30353fb3d595385a8c8ededbc5296be3dbba3f2a",
+    "commit": "73ae28292d3560f6f60dbc6de10abb04d620a52e",
     "pr": 0,
     "version": "0.7.11-zh.20",
     "versionCode": 43,
@@ -24,73 +24,7 @@
       }
     }
   },
-  "preview": {
-    "tag": "test-7cb4a01",
-    "title": "测试包 7cb4a01",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：docs: 移出本地调试过程记录文档\n\n版本：0.7.11-zh.20（7cb4a01）\n文件名带 -test.7cb4a01，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "7cb4a0161a8049820a93784904aa7eabfbbe470b",
-    "pr": 0,
-    "version": "0.7.11-zh.20",
-    "versionCode": 43,
-    "publishedAt": 1796650337000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-7cb4a01",
-    "apks": {
-      "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.20-test.7cb4a01.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-7cb4a01/DroidDeck-0.7.11-zh.20-test.7cb4a01.apk",
-        "size": 140527412,
-        "sha256": "6fbe6d2c38fefacd6727dbe0027a852f83a7f3c679da3be13d975999159c4ac2",
-        "packageName": "com.droiddeck.launcher",
-        "versionCode": 43,
-        "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-      }
-    }
-  },
+  "preview": null,
   "tests": [],
-  "recentPreviews": [
-    {
-      "tag": "test-7cb4a01",
-      "title": "测试包 7cb4a01",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：docs: 移出本地调试过程记录文档\n\n版本：0.7.11-zh.20（7cb4a01）\n文件名带 -test.7cb4a01，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "7cb4a0161a8049820a93784904aa7eabfbbe470b",
-      "pr": 0,
-      "version": "0.7.11-zh.20",
-      "versionCode": 43,
-      "publishedAt": 1796650337000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-7cb4a01",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.20-test.7cb4a01.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-7cb4a01/DroidDeck-0.7.11-zh.20-test.7cb4a01.apk",
-          "size": 140527412,
-          "sha256": "6fbe6d2c38fefacd6727dbe0027a852f83a7f3c679da3be13d975999159c4ac2",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 43,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-23ee319",
-      "title": "测试包 23ee319",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：chore: 更新应用内更新用的 catalog\n\n版本：0.7.11-zh.20（23ee319）\n文件名带 -test.23ee319，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。\n\n历史改写说明：文件名和版本行里的 23ee319 是构建时记录的提交短 SHA，改写后对应 91596357a586，包内容未变。",
-      "commit": "91596357a5860f4b92c4d467a022810254b95e4a",
-      "pr": 0,
-      "version": "0.7.11-zh.20",
-      "versionCode": 43,
-      "publishedAt": 1796619403000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-23ee319",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.20-test.23ee319.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-23ee319/DroidDeck-0.7.11-zh.20-test.23ee319.apk",
-          "size": 140527412,
-          "sha256": "2c0d0aa3caf3573095349cf24041ec951e2eae33f1c901ed1f86d5c174b23e9c",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 43,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    }
-  ]
+  "recentPreviews": []
 }
