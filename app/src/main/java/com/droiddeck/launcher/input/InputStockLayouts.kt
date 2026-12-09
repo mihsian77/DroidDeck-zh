@@ -55,13 +55,8 @@ internal object InputStockLayouts {
 
     fun layouts() = listOf(
         SavedInputLayout(InputLibraries.DECK, "Deck grips + trackpads", pads() + grips(), style = NEUTRAL, screen = InputLayoutScreen.SECONDARY),
-        SavedInputLayout(InputLibraries.TRACKPAD, "Desktop trackpads", listOf(
-            InputSurfaceElement(InputControl.LEFT_PAD, .02f, .02f, .46f, .65f),
-            InputSurfaceElement(InputControl.RIGHT_PAD, .52f, .02f, .46f, .65f),
-            InputSurfaceElement(InputControl.A, .02f, .72f, .20f, .25f),
-            InputSurfaceElement(InputControl.B, .26f, .72f, .20f, .25f),
-            InputSurfaceElement(InputControl.SELECT, .52f, .72f, .20f, .25f),
-            InputSurfaceElement(InputControl.START, .76f, .72f, .22f, .25f)), style = NEUTRAL, screen = InputLayoutScreen.SECONDARY),
+        SavedInputLayout(InputLibraries.TRACKPAD, "Trackpad + keyboard", listOf(
+            InputSurfaceElement(InputControl.RIGHT_PAD, .02f, .02f, .96f, .96f, mouseGestures = true)), style = NEUTRAL, screen = InputLayoutScreen.SECONDARY),
         SavedInputLayout(DeckPanel.GAMEPAD.layout, "Deck gamepad", gamepad(), style = NEUTRAL, screen = InputLayoutScreen.SECONDARY),
         SavedInputLayout(DeckPanel.GRIPS.layout, "Deck grips", gripGrid(), style = NEUTRAL, screen = InputLayoutScreen.SECONDARY),
         SavedInputLayout(DeckPanel.LEFT.layout, "Deck left trackpad", pad(right = false), style = NEUTRAL, screen = InputLayoutScreen.SECONDARY),
