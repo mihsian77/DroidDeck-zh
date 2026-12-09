@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-05c64a5",
-    "title": "测试包 05c64a5",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main' into push/input-snapshots\n\n版本：0.7.11-zh.20（05c64a5）\n文件名带 -test.05c64a5，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "05c64a5d0a2756901d3da32a3318fd833ad9521b",
+    "tag": "test-5245cd9",
+    "title": "测试包 5245cd9",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main' into push/input-snapshots\n\n版本：0.7.11-zh.20（5245cd9）\n文件名带 -test.5245cd9，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "5245cd96c2211ab4336036f9c356bb9f27cd94df",
     "pr": 0,
     "version": "0.7.11-zh.20",
     "versionCode": 43,
-    "publishedAt": 1796795156000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-05c64a5",
+    "publishedAt": 1796803485000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-5245cd9",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.20-test.05c64a5.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-05c64a5/DroidDeck-0.7.11-zh.20-test.05c64a5.apk",
+        "name": "DroidDeck-0.7.11-zh.20-test.5245cd9.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-5245cd9/DroidDeck-0.7.11-zh.20-test.5245cd9.apk",
         "size": 140527412,
-        "sha256": "8e94e366d1ab19c32f8403ee04c00c2d8e4c18ce26311385f99fa0264ac91bdf",
+        "sha256": "bcbf18c2458d6805d56f017a5f4113d943fe1ae6a40a832e63ce7bf4e5e9865b",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 43,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-5245cd9",
+      "title": "测试包 5245cd9",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main' into push/input-snapshots\n\n版本：0.7.11-zh.20（5245cd9）\n文件名带 -test.5245cd9，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "5245cd96c2211ab4336036f9c356bb9f27cd94df",
+      "pr": 0,
+      "version": "0.7.11-zh.20",
+      "versionCode": 43,
+      "publishedAt": 1796803485000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-5245cd9",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.20-test.5245cd9.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-5245cd9/DroidDeck-0.7.11-zh.20-test.5245cd9.apk",
+          "size": 140527412,
+          "sha256": "bcbf18c2458d6805d56f017a5f4113d943fe1ae6a40a832e63ce7bf4e5e9865b",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 43,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-05c64a5",
       "title": "测试包 05c64a5",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-05c64a5/DroidDeck-0.7.11-zh.20-test.05c64a5.apk",
           "size": 140527412,
           "sha256": "8e94e366d1ab19c32f8403ee04c00c2d8e4c18ce26311385f99fa0264ac91bdf",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 43,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-33413e1",
-      "title": "测试包 33413e1",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix: 截图测试改从 layouts() 取手柄预设\n\n版本：0.7.11-zh.20（33413e1）\n文件名带 -test.33413e1，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "33413e124a4a7e32d6689d07f853387c5a1b1eac",
-      "pr": 0,
-      "version": "0.7.11-zh.20",
-      "versionCode": 43,
-      "publishedAt": 1796792629000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-33413e1",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.20-test.33413e1.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-33413e1/DroidDeck-0.7.11-zh.20-test.33413e1.apk",
-          "size": 140527412,
-          "sha256": "60bf56636e5b21932bc8d588f71e02d8501c876af568cb7d43c477a214ebad17",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 43,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
