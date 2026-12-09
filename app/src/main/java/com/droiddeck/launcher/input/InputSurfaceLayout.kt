@@ -99,8 +99,8 @@ object InputSurfaceLayout {
     fun defaults() = listOf(
         InputSurfaceElement(InputControl.LEFT_PAD, 0.03f, 0.46f, 0.35f, 0.36f),
         InputSurfaceElement(InputControl.RIGHT_PAD, 0.62f, 0.46f, 0.35f, 0.36f),
-        InputSurfaceElement(InputControl.A, 0.68f, 0.22f, 0.10f, 0.13f),
-        InputSurfaceElement(InputControl.B, 0.80f, 0.22f, 0.10f, 0.13f),
+        InputSurfaceElement(InputControl.A, 0.70f, 0.32f, 0.10f, 0.13f),
+        InputSurfaceElement(InputControl.B, 0.82f, 0.32f, 0.10f, 0.13f),
         InputSurfaceElement(InputControl.SELECT, 0.40f, 0.06f, 0.09f, 0.11f),
         InputSurfaceElement(InputControl.START, 0.52f, 0.06f, 0.09f, 0.11f),
     )
