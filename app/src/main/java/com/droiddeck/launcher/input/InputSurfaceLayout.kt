@@ -97,12 +97,12 @@ object InputSurfaceLayout {
     fun resetAll(context: Context) { prefs(context).edit().clear().apply() }
 
     fun defaults() = listOf(
-        InputSurfaceElement(InputControl.LEFT_PAD, 0.02f, 0.02f, 0.46f, 0.65f),
-        InputSurfaceElement(InputControl.RIGHT_PAD, 0.52f, 0.02f, 0.46f, 0.65f),
-        InputSurfaceElement(InputControl.A, 0.02f, 0.72f, 0.20f, 0.25f),
-        InputSurfaceElement(InputControl.B, 0.26f, 0.72f, 0.20f, 0.25f),
-        InputSurfaceElement(InputControl.SELECT, 0.52f, 0.72f, 0.20f, 0.25f),
-        InputSurfaceElement(InputControl.START, 0.76f, 0.72f, 0.22f, 0.25f),
+        InputSurfaceElement(InputControl.LEFT_PAD, 0.03f, 0.46f, 0.35f, 0.36f),
+        InputSurfaceElement(InputControl.RIGHT_PAD, 0.62f, 0.46f, 0.35f, 0.36f),
+        InputSurfaceElement(InputControl.A, 0.68f, 0.22f, 0.10f, 0.13f),
+        InputSurfaceElement(InputControl.B, 0.80f, 0.22f, 0.10f, 0.13f),
+        InputSurfaceElement(InputControl.SELECT, 0.40f, 0.06f, 0.09f, 0.11f),
+        InputSurfaceElement(InputControl.START, 0.52f, 0.06f, 0.09f, 0.11f),
     )
 
     fun read(context: Context, profile: String, role: InputRole = InputRole.SECONDARY): List<InputSurfaceElement> =
