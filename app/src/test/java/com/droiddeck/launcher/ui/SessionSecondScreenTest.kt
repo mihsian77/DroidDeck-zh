@@ -426,7 +426,7 @@ class SessionSecondScreenTest {
                 assertEquals(original.profiles, updated.profiles)
                 val controls = descendants(panel.window!!.decorView).filterIsInstance<InputSurfaceView>().single()
                 val pads = descendants(controls).mapNotNull { it.tag as? InputSurfaceElement }.filter { it.kind == InputElementKind.TRACKPAD }.toList()
-                assertEquals(1, pads.size)
+                assertEquals(2, pads.size)
             }
         } finally { panel.closeControls() }
     }

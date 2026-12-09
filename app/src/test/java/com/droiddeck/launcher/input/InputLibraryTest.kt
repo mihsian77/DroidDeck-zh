@@ -34,9 +34,9 @@ class InputLibraryTest {
         assertEquals(InputAction.Native(), library.compileActive(false).action(InputRole.PHYSICAL, InputControl.LS))
 
         val desktop = library.activeLayout(true, InputRole.SECONDARY)!!
-        val pad = desktop.elements.single { it.kind == InputElementKind.TRACKPAD }
+        val pad = desktop.elements.first { it.kind == InputElementKind.TRACKPAD && it.control == InputControl.RIGHT_PAD }
         assertTrue(pad.mouseGestures)
-        assertEquals(1, desktop.elements.size)
+        assertEquals(6, desktop.elements.size)
         assertEquals(InputAction.Pointer(), library.compileActive(true).elementAction(InputRole.SECONDARY, pad.id, pad.control))
         assertEquals(InputAction.MouseButton(272), library.compileActive(true).elementClickAction(InputRole.SECONDARY, pad))
         val game = library.activeLayout(false, InputRole.SECONDARY)!!
@@ -738,7 +738,7 @@ class InputLibraryTest {
             assertTrue(bound.compileActive(desktop, grips).showsLeftMouseButton(InputRole.SECONDARY, listOf(button), bound.compileStock(desktop, grips)))
             assertFalse(bound.compileActive(desktop, grips).showsLeftMouseButton(InputRole.PRIMARY, listOf(button), bound.compileStock(desktop, grips)))
         }
-        val pad = stock.panelLayout(true, InputStockLayouts.TRACKPAD)!!.elements.single()
+        val pad = stock.panelLayout(true, InputStockLayouts.TRACKPAD)!!.elements.first { it.control == InputControl.RIGHT_PAD }
         val rebound = stock.withPreset(stock.preset(InputStockLayouts.TRACKPAD).let { it.copy(clicks = it.clicks + (pad.id to InputAction.MouseButton(273))) })
         assertFalse(rebound.compileActive(true).showsLeftMouseButton(InputRole.SECONDARY, listOf(pad), rebound.compileStock(true)))
     }
