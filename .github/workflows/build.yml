@@ -893,6 +893,7 @@ jobs:
             app/build/unit-tests.log
             app/build/test-results/testReleaseUnitTest/
             app/build/reports/tests/testReleaseUnitTest/
+            app/build/snapshots/
           if-no-files-found: ignore
           retention-days: 14
 
