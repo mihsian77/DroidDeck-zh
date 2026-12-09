@@ -52,7 +52,8 @@ class InputSurfaceSnapshotTest {
         println("SNAPSHOT ${out.absolutePath}")
     }
 
-    @Test fun deckGamepad() = snapshot("deck-gamepad", InputStockLayouts.gamepad())
+    @Test fun deckGamepad() = snapshot("deck-gamepad",
+        InputStockLayouts.layouts().first { it.id == DeckPanel.GAMEPAD.layout }.elements)
 
     @Test fun deckGripsAndTrackpads() = snapshot("deck-grips-trackpads", InputStockLayouts.layouts()[0].elements)
 
