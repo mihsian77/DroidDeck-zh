@@ -35,9 +35,9 @@ class InputSurfaceSnapshotTest {
 
     private fun snapshot(name: String, elements: List<InputSurfaceElement>) {
         val view = InputSurfaceView(activity, null, elements)
-        activity.setContentView(view)
         val width = 1600
         val height = 900
+        view.forceLayout()
         view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
         view.layout(0, 0, width, height)
