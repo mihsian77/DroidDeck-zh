@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-94dacca",
-    "title": "测试包 94dacca",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：chore: 更新应用内更新用的 catalog\n\n版本：0.7.11-zh.20（94dacca）\n文件名带 -test.94dacca，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "94daccabf79b8aae84a943e578c7d583df91760a",
+    "tag": "test-33413e1",
+    "title": "测试包 33413e1",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix: 截图测试改从 layouts() 取手柄预设\n\n版本：0.7.11-zh.20（33413e1）\n文件名带 -test.33413e1，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "33413e124a4a7e32d6689d07f853387c5a1b1eac",
     "pr": 0,
     "version": "0.7.11-zh.20",
     "versionCode": 43,
-    "publishedAt": 1796655808000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-94dacca",
+    "publishedAt": 1796792629000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-33413e1",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.20-test.94dacca.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-94dacca/DroidDeck-0.7.11-zh.20-test.94dacca.apk",
+        "name": "DroidDeck-0.7.11-zh.20-test.33413e1.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-33413e1/DroidDeck-0.7.11-zh.20-test.33413e1.apk",
         "size": 140527412,
-        "sha256": "98d1c6e2dbc584ba8c203567b1ee7df5bd28574801f529cb5a3a1758856e6c52",
+        "sha256": "60bf56636e5b21932bc8d588f71e02d8501c876af568cb7d43c477a214ebad17",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 43,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-33413e1",
+      "title": "测试包 33413e1",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix: 截图测试改从 layouts() 取手柄预设\n\n版本：0.7.11-zh.20（33413e1）\n文件名带 -test.33413e1，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "33413e124a4a7e32d6689d07f853387c5a1b1eac",
+      "pr": 0,
+      "version": "0.7.11-zh.20",
+      "versionCode": 43,
+      "publishedAt": 1796792629000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-33413e1",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.20-test.33413e1.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-33413e1/DroidDeck-0.7.11-zh.20-test.33413e1.apk",
+          "size": 140527412,
+          "sha256": "60bf56636e5b21932bc8d588f71e02d8501c876af568cb7d43c477a214ebad17",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 43,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-94dacca",
       "title": "测试包 94dacca",
