@@ -453,7 +453,9 @@ class SessionSecondScreenTest {
                 assertEquals(original.profiles, updated.profiles)
                 val controls = descendants(panel.window!!.decorView).filterIsInstance<InputSurfaceView>().single()
                 val pads = descendants(controls).mapNotNull { it.tag as? InputSurfaceElement }.filter { it.kind == InputElementKind.TRACKPAD }.toList()
-                assertEquals(if (desktop) 2 else 1, pads.size)
+                // 本 fork 的 Trackpad + keyboard 预设是双板，跟上游的单板不同，pad 数按选中布局现算。
+                val want = updated.activeLayout(desktop, InputRole.SECONDARY)!!.elements.count { it.kind == InputElementKind.TRACKPAD }
+                assertEquals(want, pads.size)
             }
         } finally { panel.closeControls() }
     }

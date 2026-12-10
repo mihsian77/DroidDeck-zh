@@ -61,7 +61,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Enhanced diagnostics for next session | Settings › Developer (`droiddeck://settings/developer`) | logs |
 | Reset all settings | Settings › Developer (`droiddeck://settings/developer`) | default |
 | Show developer tools | Settings › Developer (`droiddeck://settings/developer`) | agent, ai, claude, codex |
-| droiddeckctl | Settings › Developer (`droiddeck://settings/developer`) | debugging tools, cli |
+| Debugging tools | Settings › Developer (`droiddeck://settings/developer`) | debugging tools, cli |
 | Detailed graphics logs | Settings › Developer (`droiddeck://settings/developer`) | logs, gpu |
 
 ## Tabs
