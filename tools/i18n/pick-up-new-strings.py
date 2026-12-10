@@ -108,12 +108,41 @@ def zh_report(root):
     return gaps, elsewhere
 
 
+def fill_zh(root, entries, new_keys):
+    """把缺口按英文原文补进 values-zh-rCN/strings.xml。
+
+    只补英文侧不动中文侧的话，check-strings 会一直报「英文有、中文没有」，
+    同步流水线就卡死在这一步。补英文原文不算翻译，条目带标记注释，配合
+    --zh-report 的清单后续精翻；补进来的是同一条 entry 原文，占位符集合
+    自然一致，运行时 String.format 不会因为少参数崩。
+
+    返回 (已补, 已在其他分文件跳过)。其他分文件里已有的 key 不能再写进
+    strings.xml，同名资源跨文件重复定义 aapt 会直接报 duplicate。
+    """
+    zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN/strings.xml")
+    if not os.path.exists(zh_path):
+        raise SystemExit(f"{zh_path} 不存在")
+    have = set(re.findall(r'name="([^"]+)"', open(zh_path, encoding="utf-8").read()))
+    other = set()
+    for path in glob.glob(os.path.join(root, "app/src/main/res/values-zh-rCN/*.xml")):
+        if os.path.basename(path) == "strings.xml":
+            continue
+        other |= set(re.findall(r'name="([^"]+)"', open(path, encoding="utf-8").read()))
+    to_add = [k for k in new_keys if k not in have and k not in other]
+    skipped = [k for k in new_keys if k in other]
+    if to_add:
+        append_entries(zh_path, [entries[k] for k in to_add])
+    return to_add, skipped
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ref", default="upstream/main")
     parser.add_argument("--root", default=".")
     parser.add_argument("--zh-report", action="store_true",
                         help="只列出待翻译的条目，不改任何文件")
+    parser.add_argument("--fill-zh", action="store_true",
+                        help="缺口同时按英文原文补进 values-zh-rCN/strings.xml，并输出待译清单")
     args = parser.parse_args()
 
     root = args.root
@@ -147,6 +176,12 @@ def main():
 
     print(f"补入 {len(missing)} 个上游新 key（英文原文，未翻译）")
     untranslated = [k for k in missing if k not in zh_keys(root)]
+    if args.fill_zh:
+        filled, skipped = fill_zh(root, entries, missing)
+        print(f"其中 {len(filled)} 个已按英文原文补进 values-zh-rCN/strings.xml，带待译标记")
+        if skipped:
+            print(f"已在其他中文分文件、跳过不补：{', '.join(sorted(skipped))}")
+        untranslated = [k for k in untranslated if k in filled]
     if untranslated:
         print(f"::warning::其中 {len(untranslated)} 个还没有中文翻译，需要补 values-zh-rCN")
         for k in untranslated:

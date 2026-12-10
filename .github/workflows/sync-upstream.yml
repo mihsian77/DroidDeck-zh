@@ -243,8 +243,25 @@ jobs:
           set -euo pipefail
           # values/strings.xml 在白名单里，上游新增的 key 会被整块挡掉，代码一引用就
           # Unresolved reference。这里把缺的 key 按上游原文补进来，先保住构建。
-          python3 tools/i18n/pick-up-new-strings.py --ref upstream/main
-          git add app/src/main/res/values/strings.xml
+          # 中文侧同样有缺口：只补英文的话，下一步 check-strings 必然报「英文有、
+          # 中文没有」，同步就永远停在自检这一步（12-04 起连续红就是这么来的）。
+          # --fill-zh 把缺口按英文原文补进 zh 并加待译标记，条数对齐、占位符一致，
+          # 自检过得去；待译清单写进摘要，精翻是后续单独的动作，不混进同步。
+          python3 tools/i18n/pick-up-new-strings.py --ref upstream/main --fill-zh | tee /tmp/pick-strings.log
+          added=$(grep -c '待翻译: ' /tmp/pick-strings.log || true)
+          if [ "$added" -gt 0 ]; then
+            {
+              echo "### 本轮新词条 ${added} 条待翻译"
+              echo ""
+              echo "已按英文原文补进 values-zh-rCN/strings.xml，条目在文件末尾的标记块里，界面暂时显示英文。精翻后把对应行挪进正文并删掉标记注释。"
+              echo ""
+              echo '```'
+              grep '待翻译: ' /tmp/pick-strings.log | sed 's/.*待翻译: //' | tr '\n' ' '
+              echo
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git add app/src/main/res/values/strings.xml app/src/main/res/values-zh-rCN/strings.xml
           if ! git diff --cached --quiet; then
             git commit -q -m "sync: pick up new strings from upstream"
           fi
