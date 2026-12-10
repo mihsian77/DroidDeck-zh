@@ -39,6 +39,13 @@ class CiChecksTest(unittest.TestCase):
         self.assertIn('steps.robolectric_version.outputs.version', robolectric[0]['key'])
         self.assertNotIn('run_id', robolectric[0]['key'])
 
+    def test_only_main_saves_the_robolectric_cache(self):
+        steps = yaml.safe_load((ROOT / '.github/workflows/unit-tests.yml').read_text())['jobs']['unit-tests']['steps']
+        saves = [step for step in steps if step.get('uses', '').startswith('actions/cache/save')
+                 and step['with']['key'].startswith('robolectric-')]
+        self.assertEqual(len(saves), 1)
+        self.assertIn("github.event_name != 'pull_request'", saves[0]['if'])
+
     def test_unit_test_retry_requires_maven_exception(self):
         steps = yaml.safe_load((ROOT / '.github/workflows/build.yml').read_text())['jobs']['build']['steps']
         run = next(step['run'] for step in steps if step.get('id') == 'unit-tests')

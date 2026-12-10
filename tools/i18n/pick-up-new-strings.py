@@ -167,25 +167,30 @@ def main():
     have = local_keys(root)
     missing = sorted(k for k in entries if k not in have)
 
-    if not missing:
-        print("上游没有新 key，不用补")
-        return 0
+    if missing:
+        append_entries(os.path.join(root, "app/src/main/res/values/strings.xml"),
+                       [entries[k] for k in missing])
+        print(f"补入 {len(missing)} 个上游新 key（英文原文，未翻译）")
+    else:
+        print("上游没有新 key，英文侧不用补")
 
-    append_entries(os.path.join(root, "app/src/main/res/values/strings.xml"),
-                   [entries[k] for k in missing])
-
-    print(f"补入 {len(missing)} 个上游新 key（英文原文，未翻译）")
-    untranslated = [k for k in missing if k not in zh_keys(root)]
     if args.fill_zh:
-        filled, skipped = fill_zh(root, entries, missing)
-        print(f"其中 {len(filled)} 个已按英文原文补进 values-zh-rCN/strings.xml，带待译标记")
+        # 缺口按落地后的英文资源算，不看本轮新增了多少：英文侧上一轮已经补过、
+        # 中文侧还没跟上的情况同样要补，否则自检照样红。
+        en_path = os.path.join(root, "app/src/main/res/values/strings.xml")
+        text = open(en_path, encoding="utf-8").read()
+        local_entries = {}
+        for m in ENTRY_RE.finditer(text):
+            local_entries.setdefault(m.group(2), m.group(0))
+        zh_gap = sorted(set(local_entries) - zh_keys(root))
+        filled, skipped = fill_zh(root, local_entries, zh_gap)
+        print(f"补入 {len(filled)} 个中文缺口（英文原文 + 待译标记）")
         if skipped:
             print(f"已在其他中文分文件、跳过不补：{', '.join(sorted(skipped))}")
-        untranslated = [k for k in untranslated if k in filled]
-    if untranslated:
-        print(f"::warning::其中 {len(untranslated)} 个还没有中文翻译，需要补 values-zh-rCN")
-        for k in untranslated:
-            print(f"  待翻译: {k}")
+        if filled:
+            print(f"::warning::其中 {len(filled)} 个还没有中文翻译，需要补 values-zh-rCN")
+            for k in filled:
+                print(f"  待翻译: {k}")
     return 0
 
 
