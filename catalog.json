@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-31e02dd",
-    "title": "测试包 31e02dd",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix: 同步补键时一并补中文侧，避免字符串自检卡住同步\n\n版本：0.7.11-zh.20（31e02dd）\n文件名带 -test.31e02dd，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "31e02dd7f1aec764f4cfd73836c35b23e1a0190a",
+    "tag": "test-a3a5459",
+    "title": "测试包 a3a5459",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix: 字符串自检改为按目录聚合，分文件条目不再漏检\n\n版本：0.7.11-zh.20（a3a5459）\n文件名带 -test.a3a5459，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "a3a5459827092f93b8bfbb4f5e37d25bdc944f57",
     "pr": 0,
     "version": "0.7.11-zh.20",
     "versionCode": 43,
-    "publishedAt": 1796896833000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-31e02dd",
+    "publishedAt": 1797186329000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-a3a5459",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.20-test.31e02dd.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-31e02dd/DroidDeck-0.7.11-zh.20-test.31e02dd.apk",
+        "name": "DroidDeck-0.7.11-zh.20-test.a3a5459.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-a3a5459/DroidDeck-0.7.11-zh.20-test.a3a5459.apk",
         "size": 140527412,
-        "sha256": "27fa40db354181ddc65369d7e87b90807fa2add6c511c95c97b254a16fb3ea5b",
+        "sha256": "c966bf1fb7a698e7b05bc12e3ff26e7405da39aadc9890819207d4eece4d57a2",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 43,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-a3a5459",
+      "title": "测试包 a3a5459",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix: 字符串自检改为按目录聚合，分文件条目不再漏检\n\n版本：0.7.11-zh.20（a3a5459）\n文件名带 -test.a3a5459，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "a3a5459827092f93b8bfbb4f5e37d25bdc944f57",
+      "pr": 0,
+      "version": "0.7.11-zh.20",
+      "versionCode": 43,
+      "publishedAt": 1797186329000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-a3a5459",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.7.11-zh.20-test.a3a5459.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-a3a5459/DroidDeck-0.7.11-zh.20-test.a3a5459.apk",
+          "size": 140527412,
+          "sha256": "c966bf1fb7a698e7b05bc12e3ff26e7405da39aadc9890819207d4eece4d57a2",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 43,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-31e02dd",
       "title": "测试包 31e02dd",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-31e02dd/DroidDeck-0.7.11-zh.20-test.31e02dd.apk",
           "size": 140527412,
           "sha256": "27fa40db354181ddc65369d7e87b90807fa2add6c511c95c97b254a16fb3ea5b",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 43,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-841b22d",
-      "title": "测试包 841b22d",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main' into push/input-snapshots\n\n版本：0.7.11-zh.20（841b22d）\n文件名带 -test.841b22d，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "841b22d5c3c70973efe3039d98da099aacac97dd",
-      "pr": 0,
-      "version": "0.7.11-zh.20",
-      "versionCode": 43,
-      "publishedAt": 1796828653000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-841b22d",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.7.11-zh.20-test.841b22d.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-841b22d/DroidDeck-0.7.11-zh.20-test.841b22d.apk",
-          "size": 140527412,
-          "sha256": "fc33341b3c024a76a404a067ca6ca4dd40c50af7926a6c6e12e052701c60841f",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 43,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
