@@ -78,14 +78,34 @@ def parse_strings(path):
     return out
 
 
+def collect_strings(root, locale_dir):
+    """把一个 locale 目录下所有 xml 的 <string> 聚合成 {key: 值}。
+
+    上游按功能拆了 values/input_strings.xml、values-zh-rCN/mali_venus.xml
+    这类分文件。只读 strings.xml 会把分文件里的条目当成不存在，两个方向都错：
+    分文件里的中文被误报成缺失，分文件里的英文漏检。
+    """
+    merged, origin, dupes = {}, {}, []
+    pattern = os.path.join(root, "app/src/main/res", locale_dir, "*.xml")
+    for path in sorted(glob.glob(pattern)):
+        rel = os.path.relpath(path, root)
+        for key, value in parse_strings(path).items():
+            if key in merged:
+                dupes.append((key, origin[key], rel))
+                continue
+            merged[key] = value
+            origin[key] = rel
+    return merged, dupes
+
+
 def check_i18n(root):
     bad = 0
-    en_path = os.path.join(root, "app/src/main/res/values/strings.xml")
-    zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN/strings.xml")
-    if not (os.path.exists(en_path) and os.path.exists(zh_path)):
-        return fail("找不到 values/strings.xml 或 values-zh-rCN/strings.xml")
-    en = parse_strings(en_path)
-    zh = parse_strings(zh_path)
+    en, en_dupes = collect_strings(root, "values")
+    zh, zh_dupes = collect_strings(root, "values-zh-rCN")
+    if not en or not zh:
+        return fail("找不到 values 或 values-zh-rCN 下的字符串资源")
+    for key, first, second in en_dupes + zh_dupes:
+        bad |= fail(f"同名资源跨文件重复: {key}（{first} 与 {second}）")
     for key in sorted(set(en) - set(zh)):
         bad |= fail(f"英文有、中文没有: {key}")
     for key in sorted(set(zh) - set(en)):
@@ -94,7 +114,7 @@ def check_i18n(root):
         if set(PH_RE.findall(en[key])) != set(PH_RE.findall(zh[key])):
             bad |= fail(f"占位符不一致: {key}")
     if not bad:
-        print(f"字符串资源干净：en {len(en)} 条，zh {len(zh)} 条")
+        print(f"字符串资源干净：en {len(en)} 条，zh {len(zh)} 条（含分文件）")
     return bad
 
 
