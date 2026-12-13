@@ -186,6 +186,11 @@ android {
             buildConfigField "String", "PACK_${name.toUpperCase()}_SHA256", "\"${pack.sha256}\""
             buildConfigField "long", "PACK_${name.toUpperCase()}_SIZE", "${pack.size}L"
         }
+        // 上游 AddonPack.kt 直接读 UPSCALE 这两个字段，本仓没有 upscale 的打包
+        // 配方，放进 addonPacks 会在 ciBuild 下抛「pack is missing」。单独给空值：
+        // sha 为空时 AddonPack.available 返回 false，包不下载、入口不暴露。
+        buildConfigField "String", "PACK_UPSCALE_SHA256", '""'
+        buildConfigField "long", "PACK_UPSCALE_SIZE", "0L"
 
         ndk {
             abiFilters 'arm64-v8a'
