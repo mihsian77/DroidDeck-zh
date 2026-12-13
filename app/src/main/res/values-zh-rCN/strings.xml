@@ -35,8 +35,17 @@
     <string name="frame_gen_ddfg">DD-FG %1$d×</string>
     <string name="frame_gen_lsfg">LSFG %1$d×</string>
     <string name="frame_gen_lsfg_adaptive">LSFG 自适应 %1$d</string>
+    <string name="frame_gen_adaptive">自适应</string>
     <string name="lsfg_needs_steam">需要 Steam 上的 Lossless Scaling</string>
     <string name="lsfg_problem_failed">LSFG 无法从 Lossless.dll 准备其着色器</string>
+    <string name="lsfg_npu_title">使用 NPU</string>
+    <string name="lsfg_npu_hint">将 LSFG 的运动计算从 GPU 转移到 NPU。会增加一帧延迟。</string>
+    <string name="lsfg_npu_checking">正在检查 NPU</string>
+    <string name="lsfg_npu_unavailable">应用无法使用此设备的 NPU</string>
+    <string name="lsfg_npu_dll">此版本的 Lossless Scaling 不支持 NPU</string>
+    <string name="lsfg_npu_failed">NPU 引擎未能启动</string>
+    <string name="lsfg_flow_scale">光流比例 %1$d%%</string>
+    <string name="lsfg_flow_scale_hint">适用于所有游戏。数值越高，伪影越少，GPU 占用越高</string>
     <string name="hud_fg_unsupported">%1$s：不支持</string>
     <string name="hud_fg_failed">%1$s：引擎失败</string>
     <string name="hud_fg_needs_lossless">%1$s：需要 Lossless Scaling</string>
@@ -310,6 +319,21 @@
     <string name="mode_suspend_steam_note">自动会暂停并在显示时恢复。原生会先让 Steam 做好睡眠准备。手动会等待点按恢复。“从不”则保持运行。</string>
     <string name="mode_background_downloads">后台继续下载</string>
     <string name="mode_background_downloads_hint">Steam 正在下载时推迟后台暂停。</string>
+    <string name="session_snapshots">即时存档</string>
+    <string name="session_snapshots_hint">在会话菜单中添加“即时存档并退出”。整个会话（包括游戏）会在“即时存档”中等待，直到你读取它，即使重启后也是如此。下次启动时生效。</string>
+    <string name="drawer_save_quit">即时存档并退出</string>
+    <string name="snapshot_saving">正在即时存档…</string>
+    <string name="snapshot_freezing">正在即时存档…</string>
+    <string name="snapshot_frozen">已即时存档</string>
+    <string name="snapshot_thawing">正在读取即时存档…</string>
+    <string name="frozen_session">即时存档</string>
+    <string name="frozen_thaw">读取即时存档</string>
+    <string name="frozen_thaw_game">读取 %1$s 的即时存档</string>
+    <string name="frozen_discard">舍弃</string>
+    <string name="frozen_detail">%1$s存档 · %2$s</string>
+    <string name="frozen_empty">还没有即时存档。从会话菜单中即时存档后，它会在此等待，直到你读取或舍弃它。更新应用会舍弃即时存档。</string>
+    <string name="frozen_busy">请先停止正在运行的会话，才能读取此即时存档。</string>
+    <string name="snapshot_save_failed">无法保存会话：%1$s</string>
     <string name="mode_suspend_note">自动会在后台暂停并在显示时恢复。手动会等待点按恢复。“从不”则保持运行。</string>
     <string name="mode_startup">启动</string>
     <string name="mode_startup_session">启动时打开</string>
@@ -577,6 +601,8 @@
     <string name="perf_vram_cap_hint">DXVK 向 Direct3D 游戏报告的显存大小，使游戏按更少的显存分配纹理。游戏自身的 DXVK 设置仍然优先。下次会话时生效。</string>
     <string name="perf_gpuclock">把 GPU 锁定在最高频率</string>
     <string name="perf_gpuclock_hint">仅限 Adreno。卡顿更少，但更耗电、更发热。</string>
+    <string name="perf_menu_fan_off">在 DroidDeck 菜单中关闭风扇</string>
+    <string name="perf_menu_fan_off_hint">只要 DroidDeck 处于打开状态，游戏空间就会开启风扇。开启此项后，主屏幕和 Steam 菜单中风扇保持关闭。游戏开始后，游戏空间的风扇设置重新生效。</string>
     <string name="perf_fixes">会话修复</string>
     <string name="perf_sysmem">Turnip：sysmem 渲染</string>
     <string name="perf_sysmem_hint">对 Steam 客户端和游戏生效。Adreno 710/720/722 必需。</string>
@@ -951,6 +977,19 @@
     <string name="gpu_mode_pair_detail">选择一个组合，同时设置两个驱动</string>
     <string name="gpu_mode_mix">自由搭配</string>
     <string name="gpu_mode_mix_detail">分别选择显示驱动与运行时驱动</string>
+    <string name="fex_builds_title">FEX 构建</string>
+    <string name="fex_mode_title">FEX 选择方式</string>
+    <string name="fex_mode_auto_detail">最新构建，保持更新</string>
+    <string name="fex_mode_pair_detail">选择一个构建，同时设置两部分</string>
+    <string name="fex_mode_mix_detail">分别选择 Linux 和 Windows</string>
+    <string name="fex_slot_linux">Linux FEX</string>
+    <string name="fex_slot_windows">Windows DLL</string>
+    <string name="fex_pair_title">选择构建</string>
+    <string name="fex_mix_title">分别选择</string>
+    <string name="fex_change_linux">更改 Linux FEX</string>
+    <string name="fex_change_windows">更改 Windows DLL</string>
+    <string name="fex_builds_group">构建</string>
+    <string name="fex_none_listed">尚无构建。刷新以查找。</string>
     <string name="gpu_mode_pair_short">配对</string>
     <string name="gpu_mode_mix_short">混合</string>
     <string name="gpu_src_auto">自动</string>
@@ -1214,6 +1253,22 @@
     <string name="ctrl_joycon_vr_hint">SteamVR 运行时，每个 Joy-Con 都会成为一只手。将其指向前方并按住 HOME 键或截图键即可重新居中。</string>
     <string name="setup_animations">动画</string>
     <string name="ctrl_adaptive_hint">摇杆出现在触摸处，松手后隐藏</string>
+    <string name="setup_frosted_background">毛玻璃</string>
+    <string name="setup_frosted_background_hint">在启动器后方显示模糊的壁纸。耗电更多。</string>
+    <string name="setup_frosted_wallpaper">毛玻璃壁纸</string>
+    <string name="setup_frosted_cards">毛玻璃卡片</string>
+    <string name="setup_frosted_cards_hint">卡片和分组会透出少许壁纸。菜单和对话框保持不透明。</string>
+    <string name="setup_frosted_cards_needs_wallpaper">需要开启毛玻璃壁纸。</string>
+    <string name="setup_frost_transparency">壁纸透明度</string>
+    <string name="setup_frost_transparency_hint">壁纸透出的程度。</string>
+    <string name="setup_frost_card_transparency">卡片透明度</string>
+    <string name="setup_frost_card_transparency_hint">卡片透出壁纸的程度。</string>
+    <string name="setup_low_storage_warning">存储空间不足时提醒</string>
+    <string name="setup_low_storage_warning_hint">可用空间不足 10 GB 时，启动 Steam 前先询问。</string>
+    <string name="setup_discord_presence">在 Discord 上显示我的游戏</string>
+    <string name="setup_discord_presence_hint">你的 Discord 状态会显示你在会话中正在玩的游戏。需要在此设备上安装并登录 Discord 应用。</string>
+    <string name="discord_presence_steam">在 Steam 中</string>
+    <string name="discord_presence_desktop">在桌面上</string>
     <string name="ctrl_layout">布局</string>
     <string name="ctrl_layout_custom">已保存自定义位置</string>
     <string name="ctrl_layout_default">已适配此屏幕</string>
@@ -1664,6 +1719,8 @@
     <string name="theme_gradient_detail">你自己选择的主色和辅色，在按钮和高亮处渐变呈现。</string>
     <string name="theme_gradient_primary">主色</string>
     <string name="theme_gradient_secondary">辅色</string>
+    <string name="theme_gradient_system">使用 Android 的颜色</string>
+    <string name="theme_gradient_system_hint">两种颜色都会跟随你的壁纸和 Android 的颜色设置。</string>
     <string name="theme_color_hue">色相</string>
     <string name="theme_color_saturation">饱和度</string>
     <string name="theme_color_brightness">亮度</string>
@@ -1951,6 +2008,35 @@
     <string name="bottom_guides_continue">继续阅读</string>
     <string name="bottom_guides_empty">此游戏还没有 Steam 指南。</string>
     <string name="bottom_guides_failed">无法加载 Steam 指南。请在联网后重试。</string>
+    <string name="bottom_page_companion">伴侣页</string>
+    <string name="bottom_companion_stardew_missing">安装 Stardew Valley 的 SMAPI 双屏模组，即可在这里查看你的农场。</string>
+    <string name="bottom_companion_title_screen">载入存档后，这里会显示你的农场。</string>
+    <string name="bottom_companion_energy">体力</string>
+    <string name="bottom_companion_health">生命值</string>
+    <string name="bottom_companion_birthdays">本周生日</string>
+    <string name="bottom_companion_quests">任务</string>
+    <string name="bottom_companion_skyrim_missing">安装 SKSE 插件 SkyrimWebSocket，即可在这里查看你的角色。</string>
+    <string name="bottom_companion_pipboy_missing">安装 F4SE 插件 Thor Pip-Boy，即可在这里查看你的 Pip-Boy。</string>
+    <string name="bottom_companion_level">等级 %1$d</string>
+    <string name="bottom_companion_magicka">法力</string>
+    <string name="bottom_companion_stamina">耐力</string>
+    <string name="bottom_companion_action_points">行动点数</string>
+    <string name="bottom_companion_caps">瓶盖</string>
+    <string name="bottom_companion_rads">辐射</string>
+    <string name="bottom_companion_favorites">收藏</string>
+    <string name="companion_packages">软件包</string>
+    <string name="companion_for_game">适用于此游戏</string>
+    <string name="companion_none_for_game">此游戏还没有伴侣包</string>
+    <string name="companion_import">导入</string>
+    <string name="companion_import_empty">将 .ddcompanion 文件放在这里即可导入</string>
+    <string name="companion_import_action">导入</string>
+    <string name="companion_imported">已导入 %1$s %2$s</string>
+    <string name="companion_installed">已安装</string>
+    <string name="companion_remove">移除</string>
+    <string name="companion_game_files">游戏文件</string>
+    <string name="companion_restart_game">重新启动游戏以应用其启动更改</string>
+    <string name="companion_port_busy">另一个应用正在使用端口 %1$d，因此游戏无法访问此页面</string>
+    <string name="companion_page_stopped">配套页面已停止。</string>
     <string name="bottom_page_mirror">镜像</string>
     <string name="bottom_mirror_pick">拖动框选要在这里显示的游戏区域，例如小地图。</string>
     <string name="bottom_mirror_save">保存区域</string>
@@ -1988,6 +2074,13 @@
     <string name="bottom_mirror_region">区域</string>
     <string name="bottom_mirror_top">上屏</string>
     <string name="bottom_mirror_scaling">缩放</string>
+    <string name="bottom_companion_today">今天</string>
+    <string name="bottom_companion_gold">金币</string>
+    <string name="bottom_companion_hotbar">快捷栏</string>
+    <string name="bottom_companion_in_days">%1$d 天后</string>
+    <string name="bottom_companion_character">角色</string>
+    <string name="bottom_companion_weight">负重</string>
+    <string name="bottom_companion_radio">收音机</string>
     <string name="bottom_qam_title">快速访问</string>
     <string name="bottom_qam_layout">布局：%1$s</string>
     <string name="bottom_qam_layout_full">全宽</string>
@@ -2480,6 +2573,7 @@
     <string name="library_display_smaller">较小卡片</string>
     <string name="library_display_title">显示标题</string>
     <string name="library_display_size">显示大小</string>
+    <string name="library_display_ratings">显示评分</string>
     <string name="stores_sort_last_played">最近游玩</string>
     <string name="stores_sort_recently_installed">最近安装</string>
     <string name="stores_sort_title_asc">标题 A–Z</string>
@@ -2487,6 +2581,8 @@
     <string name="stores_sort_size_desc">大小: 从大到小</string>
     <string name="stores_sort_size_asc">大小: 从小到大</string>
     <string name="stores_sort_release_date">发行日期</string>
+    <string name="stores_sort_metacritic">Metacritic 评分</string>
+    <string name="stores_sort_steam_rating">Steam 评价</string>
     <string name="stores_view_list">列表视图</string>
     <string name="stores_view_cards">卡片视图</string>
     <string name="stores_view_capsules">封面视图</string>
@@ -3250,6 +3346,7 @@
     <string name="glasses_resolution_auto">自动</string>
     <string name="glasses_resolution_inherit">与 2D / 3D 相同</string>
     <string name="glasses_resolution_hint">单眼输出分辨率</string>
+    <string name="glasses_resolution_3d_hint">完整的左右并排信号，每只眼睛显示其中一半。</string>
     <string name="glasses_refresh_30_hint">启用智能眼镜游戏功能，选择显示器的原生 30 Hz 模式。</string>
     <string name="glasses_3dof">3DoF 虚拟屏幕</string>
     <string name="glasses_3dof_hint">将平面游戏固定在您面前，以便您可以环顾四周。无需切换到 3D 模式即可启用智能眼镜游戏功能。</string>
@@ -3540,7 +3637,10 @@
     <string name="tracking_recovery_look">在光线充足的房间内缓慢环顾四周。\n不要遮挡追踪摄像头，并面向家具等有明显细节的物体。</string>
     <string name="spatial_print_job">DroidDeck ChArUco 30 mm</string>
     <string name="session_end_steam_sigill">Steam 因非法指令（SIGILL）停止。这可能是 CPU 指令兼容问题，也可能是客户端崩溃。请分享日志并附上设备信息。</string>
+    <string name="session_end_bridge_low_memory">设备内存不足，Android 关闭了游戏。请关闭其他应用，或调低游戏的纹理质量或分辨率，然后再试。</string>
+    <string name="session_end_bridge_killed">游戏运行时 Android 停止了 MaliBridge 的图形服务，所以游戏关闭了。如果反复出现，请点按“%1$s”。</string>
     <string name="session_end_steam_try_x64">可尝试“Steam 设置 → Steam 客户端 → x86-64（实验）”。此选项需要额外下载，运行速度也可能更慢。</string>
+    <string name="session_end_fex_kernel">x86 程序和 x86-64 Steam 客户端通过 FEX 运行，而 FEX 无法在此设备的 Linux 内核（%1$s）上运行。</string>
     <string name="session_end_vulkan_device">Linux 图形驱动未找到可用的 Vulkan 设备。请确认所选 Linux GPU 驱动支持这颗 GPU。</string>
     <string name="session_end_gpu_unsupported">当前配置缺少兼容这颗 GPU 的 Linux Vulkan 驱动，会话无法启动。Adreno Turnip 驱动不能为联发科／Mali GPU 增加支持。</string>
     <string name="setup_group_memory">内存</string>
@@ -3589,6 +3689,7 @@
     <string name="stores_owned_in_library">游戏库中已拥有的游戏</string>
     <string name="library_filter_added">已添加</string>
     <string name="library_filter">筛选</string>
+    <string name="library_random">随机选择游戏</string>
     <string name="library_filter_installed">仅已安装</string>
     <string name="library_filter_all_owned">所有已拥有的游戏</string>
     <string name="library_no_installed_matches">没有符合这些筛选条件的已安装游戏。</string>
@@ -3728,6 +3829,7 @@
     <string name="gog_repair_action">修复文件</string>
     <string name="gog_refresh_action">刷新安装</string>
     <string name="gog_select_patch">选择</string>
+    <!-- Agent / Lab builds：上游 2026-11-12 新增 -->
     <string name="bnet_name">战网</string>
     <string name="bottom_desktop_direct_touch">直接触摸。点按切换为触控板</string>
     <string name="bottom_desktop_ended">桌面已关闭。</string>
@@ -3864,13 +3966,13 @@
     <string name="comp_mode_manual_detail">自己挑选并安装构建</string>
     <string name="comp_mode_title">构建如何选择</string>
     <string name="wow_chat_ask">每次询问</string>
-    <string name="wow_chat_listening">正在听…</string>
+    <string name="wow_chat_listening">正在聆听…</string>
     <string name="wow_chat_mic_denied">语音输入需要麦克风权限。</string>
-    <string name="wow_chat_remember">记住这次选择</string>
+    <string name="wow_chat_remember">记住此选择</string>
     <string name="wow_chat_send">发送</string>
     <string name="wow_chat_title">聊天输入</string>
     <string name="wow_chat_voice">语音输入</string>
-    <string name="wow_chat_voice_unavailable">这台设备不支持语音输入。</string>
+    <string name="wow_chat_voice_unavailable">此设备不支持语音输入。</string>
     <string name="setup_speed">下载源测速</string>
     <string name="setup_speed_hint">真实拉一小段文件来测，只会返回 200 的站点会被滤掉</string>
     <string name="setup_speed_run">测速</string>
@@ -3879,16 +3981,16 @@
     <string name="setup_speed_ms">%1$d ms</string>
     <string name="setup_speed_unavailable">不可用</string>
     <string name="setup_speed_current">当前：%1$s</string>
-    <string name="addons_category_all">全部类别</string>
+    <string name="addons_category_all">所有类别</string>
     <string name="addons_download">下载插件…</string>
-    <string name="addons_no_file">此游戏版本没有对应的文件</string>
-    <string name="addons_none_found">没有找到插件</string>
-    <string name="addons_sort_downloads">按下载量</string>
-    <string name="addons_sort_name">按名称</string>
+    <string name="addons_no_file">没有适用于此游戏版本的文件</string>
+    <string name="addons_none_found">未找到插件</string>
+    <string name="addons_sort_downloads">下载最多</string>
+    <string name="addons_sort_name">名称</string>
     <string name="addons_source_curse">CurseForge</string>
     <string name="addons_source_wowi">WoWInterface</string>
     <string name="addons_curse_busy">请先关闭 CurseForge</string>
-    <string name="addons_unreachable">无法连接 %1$s</string>
+    <string name="addons_unreachable">无法连接到 %1$s</string>
     <string name="comp_auto_install_failed">无法安装 %1$s。</string>
     <string name="ctrl_tint_gray">灰色</string>
     <string name="drivers_mali_bridge_auto">没有开源驱动能覆盖这颗 Mali，已启用 Mali bridge。</string>
@@ -3899,8 +4001,8 @@
     <string name="input_paste_failed">没能把文本放进剪贴板，这次没有粘贴</string>
     <string name="input_show_label">显示标签</string>
     <string name="setup_android_text_field_keyboard">文本框使用的 Android 键盘</string>
-    <string name="setup_low_storage_warning">存储空间不足时提醒</string>
-    <string name="setup_low_storage_warning_hint">可用空间低于 10 GB 时，启动 Steam 前先询问。</string>
+    
+    
     <string name="storage_low_never">不再提醒</string>
     <string name="gpuinfo_bridge">通过 Mali 桥接运行，使用手机自身的 Vulkan 驱动</string>
     <string name="gpuinfo_bridge_off">关闭 Mali 桥接时不支持：Turnip 需要 Adreno（骁龙）GPU</string>
@@ -3951,25 +4053,25 @@
     <string name="stores_gamejolt_browse_failed">无法从 Game Jolt 加载游戏</string>
     <string name="stores_gamejolt_build_open">在 Game Jolt 上打开</string>
     <string name="stores_gamejolt_download_failed">Game Jolt 返回 HTTP %1$d</string>
-    <string name="stores_gamejolt_download_no_link">Game Jolt 没有给出下载链接</string>
-    <string name="stores_gamejolt_download_unreachable">无法连接 Game Jolt</string>
-    <string name="stores_gamejolt_extract_failed">无法解压下载内容（退出码 %1$d）</string>
+    <string name="stores_gamejolt_download_no_link">Game Jolt 未提供下载链接</string>
+    <string name="stores_gamejolt_download_unreachable">无法连接到 Game Jolt</string>
+    <string name="stores_gamejolt_extract_failed">无法解压下载内容（代码 %1$d）</string>
     <string name="stores_gamejolt_filter_browser">浏览器</string>
-    <string name="stores_gamejolt_filter_maturity">分级</string>
-    <string name="stores_gamejolt_filter_partners">合作方</string>
+    <string name="stores_gamejolt_filter_maturity">内容分级</string>
+    <string name="stores_gamejolt_filter_partners">合作伙伴</string>
     <string name="stores_gamejolt_filter_status">状态</string>
-    <string name="stores_gamejolt_followed">关注的游戏</string>
+    <string name="stores_gamejolt_followed">已关注的游戏</string>
     <string name="stores_gamejolt_maturity_adult">成人</string>
     <string name="stores_gamejolt_maturity_everyone">全年龄</string>
     <string name="stores_gamejolt_maturity_teen">青少年</string>
-    <string name="stores_gamejolt_no_build">此游戏没有 Windows 版本可下载</string>
-    <string name="stores_gamejolt_no_exe">下载内容里没有找到 Windows 游戏</string>
-    <string name="stores_gamejolt_no_game">在 Game Jolt 上找不到此游戏</string>
+    <string name="stores_gamejolt_no_build">这个游戏没有 Windows 下载</string>
+    <string name="stores_gamejolt_no_exe">下载内容中未找到 Windows 游戏</string>
+    <string name="stores_gamejolt_no_game">在 Game Jolt 上找不到这款游戏</string>
     <string name="stores_gamejolt_not_owned">不在你的 Game Jolt 库中</string>
     <string name="stores_gamejolt_os_other">其他</string>
-    <string name="stores_gamejolt_partners">合作方游戏</string>
-    <string name="stores_gamejolt_pick_failed">无法从 Game Jolt 加载下载项</string>
-    <string name="stores_gamejolt_price_under_30">30 美元以内</string>
+    <string name="stores_gamejolt_partners">合作伙伴游戏</string>
+    <string name="stores_gamejolt_pick_failed">无法从 Game Jolt 加载下载内容</string>
+    <string name="stores_gamejolt_price_under_30">30 美元以下</string>
     <string name="stores_gamejolt_section_best">最佳</string>
     <string name="stores_gamejolt_section_featured">精选</string>
     <string name="stores_gamejolt_section_hot">热门</string>
@@ -3990,7 +4092,7 @@
     <string name="wincomp_retry">重试更新</string>
     <string name="display_position_left">左侧</string>
     <string name="display_position_right">右侧</string>
-    <string name="theme_white_red">赤雪</string>
+    <string name="theme_white_red">猩红之雪</string>
     <string name="theme_white_red_detail">白色界面配红色点缀。</string>
     <string name="runtime_import_success">导入完成</string>
     <string name="runtime_import_failed">导入失败：%1$s</string>
@@ -4010,8 +4112,6 @@
     <string name="steam_logout_hint">下次启动 Steam 时清除登录凭证</string>
     <string name="steam_logout_action">退出</string>
     <string name="download_source_github">GitHub 直连</string>
-
-    <!-- Agent / Lab builds：上游 2026-11-12 新增 -->
     <string name="agent_action_install">安装</string>
     <string name="agent_action_pair">配对</string>
     <string name="agent_action_prepare">预编译</string>
@@ -4183,18 +4283,40 @@
     <string name="setup_hide_home_from_recents_hint">仅当 DroidDeck 是默认主屏幕应用且没有正在运行的会话时生效。</string>
     <string name="setup_soundtracks_ingame">在游戏中启用</string>
     <string name="setup_soundtracks_ingame_hint">游戏运行时继续播放原声音乐</string>
+    <string name="stores_humble_not_owned">不在你的 Humble 库中</string>
+    <string name="stores_humble_no_build">此游戏没有 Windows 或 Linux 下载</string>
+    <string name="stores_humble_no_exe">下载内容中未找到 Windows 游戏</string>
+    <string name="stores_humble_no_linux_exe">下载内容中未找到 x86 Linux 程序</string>
+    <string name="stores_humble_no_link">Humble 未提供下载链接</string>
+    <string name="stores_humble_download_failed">Humble 返回了 HTTP %1$d</string>
+    <string name="stores_humble_checksum">下载内容与 Humble 的校验和不符。请重试。</string>
+    <string name="epic_third_party_managed">通过 %1$s 安装</string>
+    <string name="soundtracks_options">播放选项</string>
+    <string name="soundtracks_favorites">收藏</string>
+    <string name="soundtracks_collections">合集</string>
+    <string name="soundtracks_collections_empty">还没有合集。点按书签图标即可创建。</string>
+    <string name="soundtracks_saved">已保存</string>
+    <string name="soundtracks_create_collection">创建合集</string>
+    <string name="soundtracks_organise">整理你的收藏</string>
+    <string name="soundtracks_new">新建</string>
+    <string name="soundtracks_create">创建</string>
+    <string name="soundtracks_collection_name">合集名称</string>
+    <string name="soundtracks_name_invalid">请输入未被其他合集使用的名称</string>
+    <string name="soundtracks_manage">管理</string>
+    <string name="soundtracks_rename">重命名</string>
+    <string name="soundtracks_add_tracks">添加曲目</string>
     <string name="soundtracks_add_count">添加（%1$d）</string>
     <string name="soundtracks_add_empty">该文件夹中没有音频文件</string>
     <string name="soundtracks_add_favorites">添加到收藏</string>
     <string name="soundtracks_add_title">添加原声音乐文件夹</string>
     <string name="soundtracks_add_to_collection">添加到合集</string>
-    <string name="soundtracks_add_tracks">添加曲目</string>
+    
     <string name="soundtracks_bass">低音增强</string>
-    <string name="soundtracks_collection_name">合集名称</string>
-    <string name="soundtracks_collections">合集</string>
-    <string name="soundtracks_collections_empty">还没有合集。点按书签图标即可创建。</string>
-    <string name="soundtracks_create">创建</string>
-    <string name="soundtracks_create_collection">创建合集</string>
+    
+    
+    
+    
+    
     <string name="soundtracks_delete_body">曲目仍保留在你的设备上，只会删除合集。</string>
     <string name="soundtracks_delete_collection">删除合集</string>
     <string name="soundtracks_delete_title">删除 %1$s？</string>
@@ -4203,27 +4325,27 @@
     <string name="soundtracks_empty">尚未安装任何原声音乐。</string>
     <string name="soundtracks_eq_unavailable">此设备不支持均衡器</string>
     <string name="soundtracks_equalizer">均衡器</string>
-    <string name="soundtracks_favorites">收藏</string>
+    
     <string name="soundtracks_length_value">%1$d 首曲目 / %2$s</string>
-    <string name="soundtracks_manage">管理</string>
-    <string name="soundtracks_name_invalid">请输入未被其他合集使用的名称</string>
-    <string name="soundtracks_new">新建</string>
+    
+    
+    
     <string name="soundtracks_next">下一首</string>
     <string name="soundtracks_no_tracks">此原声音乐中没有音频文件</string>
-    <string name="soundtracks_options">播放选项</string>
-    <string name="soundtracks_organise">整理你的收藏</string>
+    
+    
     <string name="soundtracks_pause">暂停</string>
     <string name="soundtracks_pitch">音调</string>
     <string name="soundtracks_play">播放</string>
     <string name="soundtracks_previous">上一首</string>
     <string name="soundtracks_remove_from_collection">从合集中移除</string>
     <string name="soundtracks_remove_tracks">移除曲目</string>
-    <string name="soundtracks_rename">重命名</string>
+    
     <string name="soundtracks_repeat_all">全部重复</string>
     <string name="soundtracks_repeat_off">关闭重复</string>
     <string name="soundtracks_repeat_one">单曲重复</string>
     <string name="soundtracks_reset">重置</string>
-    <string name="soundtracks_saved">已保存</string>
+    
     <string name="soundtracks_search">搜索原声音乐</string>
     <string name="soundtracks_search_tracks">搜索曲目</string>
     <string name="soundtracks_select">选择</string>
@@ -4323,7 +4445,7 @@
         <item quantity="one">%d 步</item>
         <item quantity="other">%d 步</item>
     </plurals>
-    <string name="epic_third_party_managed">通过 %1$s 安装</string>
+    
     <string name="mode_pen">手写笔</string>
     <string name="mode_pen_button">侧键</string>
     <string name="mode_pen_mouse">鼠标</string>
@@ -4609,16 +4731,16 @@
     <string name="perf_desktop_as_user">桌面以普通用户运行</string>
     <string name="perf_desktop_as_user_hint">桌面及其应用和终端以普通用户 deck 而非 root 运行，适用于拒绝以 root 运行的应用。sudo 仍可使用。下次启动桌面时生效。</string>
     <string name="perf_desktop_as_user_needs_native">需要开启“不使用 proot 运行”。</string>
-    <string name="setup_frosted_background">毛玻璃</string>
-    <string name="setup_frosted_background_hint">在启动器后方显示模糊的壁纸。耗电更多。</string>
-    <string name="setup_frosted_wallpaper">毛玻璃壁纸</string>
-    <string name="setup_frosted_cards">毛玻璃卡片</string>
-    <string name="setup_frosted_cards_hint">卡片和分组会透出少许壁纸。菜单和对话框保持不透明。</string>
-    <string name="setup_frosted_cards_needs_wallpaper">需要开启毛玻璃壁纸。</string>
-    <string name="setup_frost_transparency">壁纸透明度</string>
-    <string name="setup_frost_transparency_hint">壁纸透出的程度。</string>
-    <string name="setup_frost_card_transparency">卡片透明度</string>
-    <string name="setup_frost_card_transparency_hint">卡片透出壁纸的程度。</string>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <string name="phantom_title_uncounted">子进程限制由 DroidDeck 处理</string>
     <string name="phantom_instructions_uncounted">DroidDeck 在 Android 不计数的进程中运行大部分会话程序，使会话远低于上限，因此开发者选项可以保持关闭。Steam 及其部分辅助进程仍会被计数。</string>
     <string name="glasses_shortcut_group">游戏内快捷方式</string>
@@ -4695,16 +4817,16 @@
     <string name="display_filter_default_profile">Using Default profile: %1$s</string>
     <string name="display_filter_game_profile">Using %1$s profile: %2$s</string>
     <string name="drawer_page_power">Power</string>
-    <string name="drawer_save_quit">Freeze and quit</string>
+    
     <string name="frame_gen_engine">Engine</string>
     <string name="frame_gen_use_global">Use global setting</string>
-    <string name="frozen_busy">Stop the running session to thaw this.</string>
-    <string name="frozen_detail">Frozen %1$s · %2$s</string>
-    <string name="frozen_discard">Discard</string>
-    <string name="frozen_empty">Nothing is frozen. Freeze a session from its menu and it waits here until you thaw or discard it. An app update discards frozen sessions.</string>
-    <string name="frozen_session">Frozen</string>
-    <string name="frozen_thaw">Thaw</string>
-    <string name="frozen_thaw_game">Thaw %1$s</string>
+    
+    
+    
+    
+    
+    
+    
     <string name="game_zoom_value">%1$d%%</string>
     <string name="games_files_android">Open in Android Files</string>
     <string name="games_files_android_unavailable">Could not open this folder in Android Files.</string>
@@ -4715,12 +4837,12 @@
         <item quantity="one">%d kept build</item>
         <item quantity="other">%d kept builds</item>
     </plurals>
-    <string name="lsfg_npu_checking">Checking the NPU</string>
-    <string name="lsfg_npu_dll">This version of Lossless Scaling doesn\'t work with the NPU</string>
-    <string name="lsfg_npu_failed">The NPU engine didn\'t start</string>
-    <string name="lsfg_npu_hint">Moves LSFG\'s motion work from the GPU to the NPU. Adds one frame of delay.</string>
-    <string name="lsfg_npu_title">Use the NPU</string>
-    <string name="lsfg_npu_unavailable">Apps can\'t use this device\'s NPU</string>
+    
+    
+    
+    
+    
+    
     <string name="perf_steam_download_pause">Pause downloads while you use the controls</string>
     <string name="perf_steam_download_pause_hint">Steam downloads pause when you press a button and continue 30 seconds after your last press, so Big Picture keeps up. Not while the Downloads page is open. Auto does this where Steam draws without the GPU. Applies when Steam starts.</string>
     <string name="perf_steam_ui">Steam interface</string>
@@ -5019,8 +5141,8 @@
     <string name="power_use_root">Use root</string>
     <string name="power_use_root_hint">Only if you choose it. DroidDeck never asks for root on its own.</string>
     <string name="rail_ports">Recomps</string>
-    <string name="session_snapshots">Save to storage</string>
-    <string name="session_snapshots_hint">Adds Freeze and quit to the session menu. The whole session, game included, waits in Frozen until you thaw it, even after a restart. Takes effect at the next start.</string>
+    
+    
     <string name="settings_search_history">Search history</string>
     <string name="settings_search_history_clear">Clear search history</string>
     <string name="setup_agent_commands_hint">Allow command-line control of DroidDeck sessions, input, and logs.</string>
@@ -5051,14 +5173,14 @@
     <string name="shader_prep_manual">Prepare manually</string>
     <string name="shader_prep_preparing">Preparing shaders</string>
     <string name="shader_prep_running">%1$s · %2$s / %3$s</string>
-    <string name="shader_prep_start">Prepare</string>
+    <string name="shader_prep_start">准备</string>
     <string name="shader_prep_title">Prepare shaders</string>
     <string name="shader_prep_waiting">Waiting</string>
-    <string name="snapshot_freezing">Freezing…</string>
-    <string name="snapshot_frozen">Frozen</string>
-    <string name="snapshot_save_failed">The session could not be saved: %1$s</string>
-    <string name="snapshot_saving">Freezing…</string>
-    <string name="snapshot_thawing">Thawing…</string>
+    
+    
+    
+    
+    
     <string name="steam_install_library_needs_registration">Open and close Steam to register these libraries before installing here.</string>
     <string name="stores_done_copied">Copied</string>
     <string name="stores_done_downloaded">Downloaded</string>
@@ -5070,4 +5192,107 @@
     <string name="theme_custom_rgb_hint">Cycle the primary and signal colors through the rainbow.</string>
     <string name="theme_custom_rgb_locked">Controlled by RGB mode while enabled.</string>
     <string name="upd_published_on">Published %1$s · %2$s</string>
+    
+    
+    
+    <string name="display_upscale_order">放大顺序</string>
+    <string name="display_upscale_order_before">帧生成前</string>
+    <string name="display_upscale_order_after">帧生成后</string>
+    <string name="display_upscale_order_auto_after">“自动”当前在帧生成后放大（游戏画面为 HDR 时改为在帧生成前）。</string>
+    <string name="display_upscale_order_auto_before">“自动”当前在帧生成前放大。</string>
+    <string name="display_upscale_order_rule_after">使用默认的滤镜和帧生成时，“自动”会在帧生成后放大；开启屏幕效果、游戏画面为 HDR，或画面以 VR、左右分屏 3D 或虚拟屏幕方式显示时，则在帧生成前放大。</string>
+    <string name="display_upscale_order_rule_before">使用默认的滤镜和帧生成时，“自动”会在帧生成前放大。</string>
+    <string name="display_upscale_order_note">“帧生成前”会在帧生成之前将每个游戏帧放大一次。“帧生成后”会以游戏分辨率运行帧生成，再放大每个输出帧。后处理屏幕效果生效、游戏画面为 HDR，或画面以 VR、左右分屏 3D 或虚拟屏幕方式显示时，此设置会被忽略。</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="apps_add_to_steam">Add to Steam</string>
+    <string name="apps_remove_from_steam">Remove from Steam</string>
+    <string name="apps_steam_pairing_required">Pair Wireless debugging in DroidDeck Settings → Performance → Memory, then restart Steam.</string>
+    <string name="apps_steam_restart">Restart Steam in DroidDeck to apply this change.</string>
+    <string name="frozen_build_warning">Save states only work on the build that created them. Load them and save in-game before switching builds.</string>
+    <string name="game_upscaler_auto">Auto</string>
+    <string name="game_upscaler_engine">Upscaler</string>
+    <string name="game_upscaler_engine_basic">Basic temporal</string>
+    <string name="game_upscaler_engine_fsr4_full">FSR 4</string>
+    <string name="game_upscaler_engine_fsr4_lite">FSR 4 Lite</string>
+    <string name="game_upscaler_engine_fsr4_lite_npu">FSR 4 Lite on NPU</string>
+    <string name="game_upscaler_engine_fsr4_npu">FSR 4 on NPU</string>
+    <string name="game_upscaler_engine_sgsr2">Snapdragon GSR 2</string>
+    <string name="game_upscaler_engine_xess">XeSS 3</string>
+    <string name="game_upscaler_files">Upscaler files</string>
+    <string name="game_upscaler_files_downloading">Downloading %1$d%%</string>
+    <string name="game_upscaler_files_failed">Failed: %1$s</string>
+    <string name="game_upscaler_files_missing">Not downloaded</string>
+    <string name="game_upscaler_files_ready">Ready</string>
+    <string name="game_upscaler_mode">Mode</string>
+    <string name="game_upscaler_mode_dlss">DLSS games</string>
+    <string name="game_upscaler_mode_fsr">FSR and XeSS games</string>
+    <string name="game_upscaler_mode_native">Native FSR 4</string>
+    <string name="game_upscaler_npu_prep">Prepare NPU</string>
+    <string name="game_upscaler_npu_prep_button_ready">Ready · %1$d%%</string>
+    <string name="game_upscaler_npu_prep_failed">NPU preparation failed</string>
+    <string name="game_upscaler_npu_prep_progress">Preparing… %1$d%%</string>
+    <string name="game_upscaler_npu_prep_ready">NPU ready</string>
+    <string name="game_upscaler_npu_prep_running">Preparing NPU: %1$s…</string>
+    <string name="game_upscaler_npu_sync">NPU sync</string>
+    <string name="game_upscaler_off">Off</string>
+    <string name="game_upscaler_sharpness">Sharpness</string>
+    <string name="game_upscaler_sharpness_value">%1$d%%</string>
+    <string name="game_upscaler_sigfix">DLSS signature fix</string>
+    <string name="game_upscaler_title">In-game upscaler</string>
+    <string name="game_upscaler_waiting">Waiting for the game</string>
+    <string name="hud_metric_upscale">In-game upscaler</string>
+    <string name="ports_check_files_busy_move">Moving your game files</string>
+    <string name="ports_how">Copy or move</string>
+    <string name="ports_how_copy">Copy</string>
+    <string name="ports_how_copy_detail">The installed game stays as it is</string>
+    <string name="ports_how_move">Move</string>
+    <string name="ports_how_move_folder">Takes the files out of the chosen folder, so they don\'t take space twice</string>
+    <string name="ports_how_move_store">Takes the files out of the installed game, so they don\'t take space twice, then uninstalls what is left of it from %1$s</string>
+    <string name="ports_job_move">%1$s game files (move)</string>
+    <string name="ports_move">Move game files</string>
+    <string name="ports_move_again">Move again</string>
+    <string name="ports_move_close_steam">Close Steam first: the game is moved out of its Steam library.</string>
+    <string name="ports_move_failed">The move failed: %1$s. Files already moved are in the new folder; move again to finish.</string>
+    <string name="ports_move_size">Move game files (%1$s)</string>
+    <string name="ports_move_store_busy">%1$s is downloading or updating. Move it once that finishes.</string>
+    <string name="reservations_activity">Last check-in %1$d s ago  ·  Waiting agents %2$d</string>
+    <string name="reservations_allow">Allow agent reservations</string>
+    <string name="reservations_available">Reserve for yourself</string>
+    <string name="reservations_blocked">Agent reservations are off</string>
+    <string name="reservations_busy">Reserved by an agent</string>
+    <string name="reservations_cancel">Cancel request</string>
+    <string name="reservations_error">Couldn’t update the reservation. Check the current task and try again.</string>
+    <string name="reservations_extend">Add 30 min</string>
+    <string name="reservations_forever">Until released</string>
+    <string name="reservations_hide">Hide watermark for 5 min</string>
+    <string name="reservations_hint">Reserve this device for yourself or take it back from a task.</string>
+    <string name="reservations_indicator">Show reservation on the build watermark</string>
+    <string name="reservations_keep">Keep until released</string>
+    <string name="reservations_manage">Manage</string>
+    <string name="reservations_mine">Reserved for you</string>
+    <string name="reservations_minutes">%1$d min</string>
+    <string name="reservations_notifications">Enable takeover notifications</string>
+    <string name="reservations_pending">You’re next</string>
+    <string name="reservations_queue">Waiting agents %1$d</string>
+    <string name="reservations_release">Release device</string>
+    <string name="reservations_request">Request when finished</string>
+    <string name="reservations_show">Restore watermark</string>
+    <string name="reservations_take">Take back now</string>
+    <string name="reservations_take_hint">Request the device after this task or take it back now. Commands already running may finish.</string>
+    <string name="reservations_title">Device reservations</string>
+    <string name="reservations_wait_hint">The current task can finish. You’ll have the device until you release it.</string>
+    <string name="upd_save_states_install">Install anyway</string>
+    <string name="upd_save_states_title">Save states may be lost</string>
+    <plurals name="upd_save_states_warning">
+        <item quantity="one">This install can discard %d save state. To keep your progress, cancel, load the state and save in-game. Regular in-game saves are not affected.</item>
+        <item quantity="other">This install can discard %d save states. To keep your progress, cancel, load each state and save in-game. Regular in-game saves are not affected.</item>
+    </plurals>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="flow_touch_droiddeck" translatable="false">DroidDeck</string>
+    <string name="frame_gen_zerofg">ZeroFG %1$d×</string>
+    <string name="input_adaptive_capture">Adaptive touch area</string>
+    <string name="input_library_recovery_saved">Previous controller settings were saved in a recovery copy. You can keep editing your current profiles.</string>
+    <string name="input_quick_mix_parts">Mix profile parts</string>
 </resources>

@@ -176,12 +176,13 @@ def main():
 
     if args.fill_zh:
         # 缺口按落地后的英文资源算，不看本轮新增了多少：英文侧上一轮已经补过、
-        # 中文侧还没跟上的情况同样要补，否则自检照样红。
-        en_path = os.path.join(root, "app/src/main/res/values/strings.xml")
-        text = open(en_path, encoding="utf-8").read()
+        # 中文侧还没跟上的情况同样要补，否则自检照样红。分文件里的 key 也算进来，
+        # 否则 values/input_*.xml 这类文件里新增的条目永远没人补，界面上一直是英文。
         local_entries = {}
-        for m in ENTRY_RE.finditer(text):
-            local_entries.setdefault(m.group(2), m.group(0))
+        for path in sorted(glob.glob(os.path.join(root, "app/src/main/res/values/*.xml"))):
+            text = open(path, encoding="utf-8").read()
+            for m in ENTRY_RE.finditer(text):
+                local_entries.setdefault(m.group(2), m.group(0))
         zh_gap = sorted(set(local_entries) - zh_keys(root))
         filled, skipped = fill_zh(root, local_entries, zh_gap)
         print(f"补入 {len(filled)} 个中文缺口（英文原文 + 待译标记）")
