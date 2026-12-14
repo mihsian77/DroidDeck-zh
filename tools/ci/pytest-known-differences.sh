@@ -15,6 +15,18 @@ cd "$(dirname "$0")/../.."
 # 改（没有 workflows 推送权限），在这里补同一个开关。
 export PYTHON_TEST_NATIVE_HOOKS="${PYTHON_TEST_NATIVE_HOOKS:-1}"
 
+# LSE 模拟用例（tools/tests/test_lse_emu.py）要一套 aarch64 交叉工具链才能跑：
+# aarch64-linux-gnu-gcc、libc6-dev-arm64-cross 提供的 /usr/aarch64-linux-gnu、
+# qemu-aarch64。上游在 build.yml 的依赖步骤里一并装，本 fork 的 workflow 还是旧版，
+# 没有 workflows 推送权限改不了那一步，跑测试前在这里补。CI 变量没设就不装，
+# 用例自己会 SkipTest。
+if [ "${CI:-}" = "true" ] &&
+  { ! command -v aarch64-linux-gnu-gcc >/dev/null || ! command -v qemu-aarch64 >/dev/null || [ ! -d /usr/aarch64-linux-gnu ]; }; then
+  bash tools/ci/install-ubuntu-packages.sh \
+    gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-user ||
+    echo "::error::装不上 aarch64 交叉工具链，test_lse_emu 会红"
+fi
+
 # --list 只打印当前口径，给 tools/pre_pr.sh 用。
 if [ "${1:-}" = "--list" ]; then
   exec python3 tools/ci/classify-known-differences.py --list
