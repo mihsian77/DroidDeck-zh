@@ -9,6 +9,12 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 
+# native hook 的两个模块要求真 aarch64 环境（binfmt 注册且带 glibc loader）。
+# 本 fork 没有上游那条 ARM64 原生 job，x86 runner 上是半配置状态，跑起来必挂。
+# 上游在 build.yml 里给 python 检查步骤设这个变量跳过它们，我们的 workflow 不便
+# 改（没有 workflows 推送权限），在这里补同一个开关。
+export PYTHON_TEST_NATIVE_HOOKS="${PYTHON_TEST_NATIVE_HOOKS:-1}"
+
 # --list 只打印当前口径，给 tools/pre_pr.sh 用。
 if [ "${1:-}" = "--list" ]; then
   exec python3 tools/ci/classify-known-differences.py --list
