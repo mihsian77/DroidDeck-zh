@@ -14,6 +14,11 @@ def pythonExecutable = project.findProperty('pythonExecutable')
     ?: localBuildOptions.getProperty('droiddeck.python', 'python3')
 def vitureSdkDir = project.hasProperty('vitureSdkDir') ? project.property('vitureSdkDir') : localBuildOptions.getProperty('droiddeck.vitureSdk', '')
 def uvcDir = project.hasProperty('uvcDir') ? project.property('uvcDir') : localBuildOptions.getProperty('droiddeck.uvcDir', '')
+def velaNpuDir = providers.gradleProperty('DROIDDECK_VELA_NPU_DIR')
+    .orElse(providers.environmentVariable('DROIDDECK_VELA_NPU_DIR'))
+    .orElse(localBuildOptions.getProperty('droiddeck.velaNpuDir', '')).get()
+def qairtJniLibs = localBuildOptions.getProperty('droiddeck.qairtJniLibs',
+    localBuildOptions.getProperty('droiddeck.qairtJniDir', ''))
 if (uvcDir) {
     ['arm64-v8a/libusb.so', 'arm64-v8a/libuvc.a', 'include/libusb.h', 'include/libuvc/libuvc.h',
      'licenses/libusb-COPYING', 'licenses/libuvc-LICENSE.txt'].each { required ->
@@ -159,14 +164,15 @@ android {
         applicationId "com.droiddeck.launcher"
         minSdkVersion 26
         targetSdkVersion 28
-        versionCode 43
-        versionName "0.7.11-zh.20"
+        versionCode 45
+        versionName "0.8.0085-zh.22"
         buildConfigField "String", "BUILD_LABEL", "\"${escapedBuildLabel}\""
         buildConfigField "String", "SOURCE_COMMIT", "\"${sourceCommit}\""
         buildConfigField "int", "PR_NUMBER", "${prNumber}"
         buildConfigField "String", "PR_TITLE", "\"${escapeJava(prTitle)}\""
         buildConfigField "String", "BUILD_BRANCH", "\"${escapeJava(buildBranch)}\""
         buildConfigField "boolean", "CI_BUILD", "${ciBuild}"
+        buildConfigField "boolean", "VELA_NPU_BRIDGE", "${!velaNpuDir.isEmpty()}"
         buildConfigField "String", "RELEASE_SIGNER", "\"${releaseSigner}\""
         buildConfigField "long", "COMMIT_TIME", "${commitTime}L * 1000L"
         buildConfigField "String", "UPDATE_CATALOG_BRANCH", "\"${(System.getenv("DROIDDECK_UPDATE_CATALOG_BRANCH") ?: "main").with { it ==~ /[A-Za-z0-9._-]+/ ? it : "main" }}\""
@@ -180,6 +186,11 @@ android {
             buildConfigField "String", "PACK_${name.toUpperCase()}_SHA256", "\"${pack.sha256}\""
             buildConfigField "long", "PACK_${name.toUpperCase()}_SIZE", "${pack.size}L"
         }
+        // 上游 AddonPack.kt 直接读 UPSCALE 这两个字段，本仓没有 upscale 的打包
+        // 配方，放进 addonPacks 会在 ciBuild 下抛「pack is missing」。单独给空值：
+        // sha 为空时 AddonPack.available 返回 false，包不下载、入口不暴露。
+        buildConfigField "String", "PACK_UPSCALE_SHA256", '""'
+        buildConfigField "long", "PACK_UPSCALE_SIZE", "0L"
 
         ndk {
             abiFilters 'arm64-v8a'
@@ -189,6 +200,7 @@ android {
                 arguments '-DANDROID_STL=c++_shared'
                 arguments "-DDROIDDECK_VITURE_SDK_DIR=${vitureSdkDir.toString().replace('\\', '/')}"
                 arguments "-DDROIDDECK_UVC_DIR=${uvcDir.toString().replace('\\', '/')}"
+                if (velaNpuDir) arguments "-DDROIDDECK_VELA_NPU_DIR=${rootProject.file(velaNpuDir).path.replace('\\', '/')}"
             }
         }
     }
@@ -233,9 +245,11 @@ android {
         disable 'ExpiredTargetSdkVersion'
     }
 
+    if (velaNpuDir && qairtJniLibs) sourceSets.main.jniLibs.srcDir(rootProject.file(qairtJniLibs))
+
     androidResources {
         // aapt's default ignore list, plus the trees shipped as add-on packs (tools/packs).
-        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:<dir>droiddeck-xbox:<dir>droiddeck-comet:<dir>droiddeck-ubisoft:<dir>directaudio'
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:<dir>droiddeck-xbox:<dir>droiddeck-comet:<dir>droiddeck-ubisoft:<dir>droiddeck-rockstar:<dir>droiddeck-dirt:<dir>droiddeck-epic:<dir>droiddeck-upscale:<dir>directaudio:<dir>hybris'
     }
 
     packagingOptions {
@@ -244,6 +258,7 @@ android {
         }
         jniLibs {
             useLegacyPackaging = true
+            keepDebugSymbols += ['**/libdroiddeck_tegra_*.so']
             pickFirsts += ['**/libtermux.so']
             // Shipped in the proot and tracking packs (tools/packs) and run or loaded from there.
             excludes += ['**/libproot.so', '**/libproot-loader.so', '**/libopencv_java4.so', '**/libmediapipe_tasks_jni.so']
@@ -423,6 +438,7 @@ if (maliBridgeAvailable) {
 }
 
 dependencies {
+    implementation project(':xr-core')
     implementation "org.opencv:opencv:${trackingPack.OPENCV_VERSION}"
     implementation 'org.khronos.openxr:openxr_loader_for_android:1.1.49'
     implementation 'com.github.luben:zstd-jni:1.5.7-4@aar'

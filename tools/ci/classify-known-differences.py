@@ -50,8 +50,13 @@ PLATFORM_CASES = {
 }
 
 # unittest 的失败块：一行 "ERROR: case (dotted)" 或 "FAIL: ..."，到下一个块头为止。
-BLOCK_RE = re.compile(r"^(ERROR|FAIL): (\S+) \((\S+)\)$", re.M)
+# 参数化用例的块头末尾还带一个 (workflow='build.yml')，不剥掉就匹配不上，
+# 整块会被并进前一条，按块判原因时读到别的用例的错误。
+BLOCK_RE = re.compile(r"^(ERROR|FAIL): (\S+) \((\S+)\)(?:\s+\(.*\))?$", re.M)
 KEYERROR_RE = re.compile(r"""KeyError: ['"]([^'"]+)['"]""")
+# 上游的用例会读本 fork 不建的 workflow，文件不在就 FileNotFoundError。
+ABSENT_WORKFLOWS = {"unit-tests.yml"}
+FILENOTFOUND_RE = re.compile(r"""FileNotFoundError: .*[/\\]([^/\\'"\s]+\.ya?ml)""")
 # CI 下载的日志每行前面带 ISO 时间戳，先剥掉再解析，不然行首锚点全落空。
 LOG_PREFIX_RE = re.compile(r"^\d{4}-\d\d-\d\dT[0-9:.]+Z ", re.M)
 
@@ -108,6 +113,10 @@ def classify(log, jobs):
         missing = KEYERROR_RE.search(body)
         if missing and "jobs" in body and missing.group(1) in ABSENT_JOBS:
             excused.append((name, f"结构差异：缺 job '{missing.group(1)}'（本 fork 不建这条链）"))
+            continue
+        gone = FILENOTFOUND_RE.search(body)
+        if gone and gone.group(1) in ABSENT_WORKFLOWS:
+            excused.append((name, f"结构差异：缺 workflow '{gone.group(1)}'（本 fork 不建这条链）"))
             continue
         unexpected.append((name, (missing.group(1) if missing else "断言失败")))
     return excused, unexpected
