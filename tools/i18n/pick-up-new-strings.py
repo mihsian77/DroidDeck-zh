@@ -14,7 +14,9 @@ values/ 下的 gestures、input_strings 这些分文件不在白名单，同步�
 用法：
     python3 tools/i18n/pick-up-new-strings.py [--ref upstream/main] [--root .]
 
-只读上游文件、只追加不删除，本地已有的 key 一律不动。
+只读上游文件。新增的 key 追加进来；上游把 key 从 strings.xml 挪进分文件后
+留在白名单那份里的旧条目要删掉，否则同一个 key 在合并树上定义两处，aapt 报
+duplicate。删除只针对「分文件里已经有同名 key」的条目，其余本地 key 不动。
 """
 
 import argparse
@@ -71,6 +73,55 @@ def append_entries(path, entries):
     open(path, "w", encoding="utf-8").write(head + block + "</resources>\n")
 
 
+def purge_migrated(path, siblings):
+    """删掉已经迁到分文件里的 key，返回被删的 key 列表。
+
+    上游从 12 月起陆续把词条从 strings.xml 拆进 input_library.xml、
+    zerofg_framegen.xml 这类分文件。分文件不在白名单，同步时整份跟着上游走；
+    strings.xml 在白名单里、我们这侧的旧条目还留着，合并树上同一个 key 就有了
+    两处定义，aapt 在 merge 阶段直接报 duplicate。同步流水线 12-13、12-14
+    连续两次红都是这个原因。
+
+    以分文件为准：key 现在该待的地方是分文件，同名条目从 strings.xml 删掉。
+    只有分文件里确实存在同名 key 时才删，本地独有的条目不碰。
+    """
+    if not os.path.exists(path):
+        return []
+    in_siblings = set()
+    for other in siblings:
+        in_siblings |= set(re.findall(r'name="([^"]+)"', open(other, encoding="utf-8").read()))
+    if not in_siblings:
+        return []
+
+    text = open(path, encoding="utf-8").read()
+    kept, last, removed = [], 0, []
+    for m in ENTRY_RE.finditer(text):
+        if m.group(2) not in in_siblings:
+            continue
+        # 整行删，避免留下缩进和空行
+        start = text.rfind("\n", 0, m.start()) + 1
+        end = text.find("\n", m.end())
+        end = len(text) if end == -1 else end + 1
+        kept.append(text[last:start])
+        last = end
+        removed.append(m.group(2))
+    if not removed:
+        return []
+
+    kept.append(text[last:])
+    new = re.sub(r"\n{3,}", "\n\n", "".join(kept))
+    open(path, "w", encoding="utf-8").write(new)
+    return removed
+
+
+def split_files(root, values_dir, skip):
+    """同一资源目录下除 strings.xml 之外的所有 xml。"""
+    return [
+        p for p in sorted(glob.glob(os.path.join(root, "app/src/main/res", values_dir, "*.xml")))
+        if os.path.basename(p) != skip
+    ]
+
+
 def zh_report(root):
     """列出英文源里有、zh-rCN 里没有的条目，带英文原文和建议落到的文件。
 
@@ -122,11 +173,15 @@ def fill_zh(root, entries, new_keys):
     zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN/strings.xml")
     if not os.path.exists(zh_path):
         raise SystemExit(f"{zh_path} 不存在")
+
+    siblings = split_files(root, "values-zh-rCN", "strings.xml")
+    stale = purge_migrated(zh_path, siblings)
+    if stale:
+        print(f"清理 {len(stale)} 个已迁到中文分文件的残留 key：{', '.join(sorted(stale))}")
+
     have = set(re.findall(r'name="([^"]+)"', open(zh_path, encoding="utf-8").read()))
     other = set()
-    for path in glob.glob(os.path.join(root, "app/src/main/res/values-zh-rCN/*.xml")):
-        if os.path.basename(path) == "strings.xml":
-            continue
+    for path in siblings:
         other |= set(re.findall(r'name="([^"]+)"', open(path, encoding="utf-8").read()))
     to_add = [k for k in new_keys if k not in have and k not in other]
     skipped = [k for k in new_keys if k in other]
@@ -163,6 +218,15 @@ def main():
     entries = {}
     for m in ENTRY_RE.finditer(upstream):
         entries.setdefault(m.group(2), m.group(0))
+
+    # 英文侧同理：上游把 key 挪进 values/ 下的分文件后，strings.xml 那份旧条目
+    # 留着就是重复定义。分文件不在白名单，内容以它为准。
+    en_stale = purge_migrated(
+        os.path.join(root, "app/src/main/res/values/strings.xml"),
+        split_files(root, "values", "strings.xml"),
+    )
+    if en_stale:
+        print(f"清理 {len(en_stale)} 个已迁到英文分文件的残留 key：{', '.join(sorted(en_stale))}")
 
     have = local_keys(root)
     missing = sorted(k for k in entries if k not in have)
