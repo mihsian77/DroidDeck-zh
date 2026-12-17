@@ -17,6 +17,9 @@ values/ 下的 gestures、input_strings 这些分文件不在白名单，同步�
 只读上游文件。新增的 key 追加进来；上游把 key 从 strings.xml 挪进分文件后
 留在白名单那份里的旧条目要删掉，否则同一个 key 在合并树上定义两处，aapt 报
 duplicate。删除只针对「分文件里已经有同名 key」的条目，其余本地 key 不动。
+
+zh-rTW / zh-rHK 不在白名单，整份合入上游；本地早前手工补过的译文和上游新加的
+同一条可能落在不同位置，合并后同一文件里留下两份同名定义，也在这里按文件去重。
 """
 
 import argparse
@@ -120,6 +123,63 @@ def split_files(root, values_dir, skip):
         p for p in sorted(glob.glob(os.path.join(root, "app/src/main/res", values_dir, "*.xml")))
         if os.path.basename(p) != skip
     ]
+
+
+def dedupe_same_file(path):
+    """同一个资源文件里同名 key 出现多次时只留第一条，返回被删的 key 列表。
+
+    zh-rTW、zh-rHK 不在白名单里，整份跟着上游合入。我们早前手工补过的译文
+    如果上游后来也加了同一条，两边新增的位置不同，Git 自动合并会把两条都
+    留下，aapt 与 check-strings 都报「定义了 2 次」。
+    """
+    if not os.path.exists(path):
+        return []
+    text = open(path, encoding="utf-8").read()
+    seen, removed, spans = set(), [], []
+    for m in ENTRY_RE.finditer(text):
+        key = m.group(2)
+        if key in seen:
+            start = text.rfind("\n", 0, m.start()) + 1
+            end = text.find("\n", m.end())
+            end = len(text) if end == -1 else end + 1
+            spans.append((start, end))
+            removed.append(key)
+        else:
+            seen.add(key)
+    if not removed:
+        return []
+    kept, last = [], 0
+    for start, end in spans:
+        kept.append(text[last:start])
+        last = end
+    kept.append(text[last:])
+    new = re.sub(r"\n{3,}", "\n\n", "".join(kept))
+    open(path, "w", encoding="utf-8").write(new)
+    return removed
+
+
+def purge_other_zh(root):
+    """清理除 zh-rCN 以外中文 locale 的重复定义。
+
+    zh-rTW / zh-rHK 不在白名单里，内容以合入后的上游文件为准：同一文件内
+    重复的只留第一条，已迁到同目录分文件的旧条目从 strings.xml 删掉。
+    """
+    removed = []
+    for values_dir in sorted(glob.glob(os.path.join(root, "app/src/main/res/values-zh-*"))):
+        locale = os.path.basename(values_dir)
+        if locale == "values-zh-rCN":
+            continue
+        for path in sorted(glob.glob(os.path.join(values_dir, "*.xml"))):
+            dupes = dedupe_same_file(path)
+            if dupes:
+                print(f"清理 {locale}/{os.path.basename(path)} 里重复定义的 key：{', '.join(sorted(set(dupes)))}")
+                removed += dupes
+        strings = os.path.join(values_dir, "strings.xml")
+        stale = purge_migrated(strings, split_files(root, locale, "strings.xml"))
+        if stale:
+            print(f"清理 {locale}/strings.xml 里已迁到分文件的残留 key：{', '.join(sorted(set(stale)))}")
+            removed += stale
+    return removed
 
 
 def zh_report(root):
@@ -227,6 +287,8 @@ def main():
     )
     if en_stale:
         print(f"清理 {len(en_stale)} 个已迁到英文分文件的残留 key：{', '.join(sorted(en_stale))}")
+
+    purge_other_zh(root)
 
     have = local_keys(root)
     missing = sorted(k for k in entries if k not in have)
