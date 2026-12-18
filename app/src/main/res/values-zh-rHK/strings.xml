@@ -4397,7 +4397,6 @@
     <string name="loading_first_run">首次啟動還會下載 Proton Experimental（約 400 MB）並設定 Steam。此後啟動會快很多。</string>
     <string name="osc_rear_buttons">背部按鍵</string>
     <string name="osc_trackpads">觸控板</string>
-    <string name="mode_valve_proton_on_demand">僅在需要時使用 Valve Proton</string>
     <string name="drawer_manage_pages">整理頁面</string>
     <string name="drawer_page_more">更多</string>
     <string name="drawer_page_performance">效能</string>
