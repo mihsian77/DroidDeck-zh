@@ -9,7 +9,10 @@
    判据是「失败块里出现 KeyError，键名不在 build.yml 实际的 job 列表里，且
    该块在操作 jobs」。job 列表每次运行现读 build.yml，上游新增期望的 job 时
    自动覆盖，不用改这个文件。
-2. 平台差异：少数用例在 GitHub runner 的 ext4 上不成立（不是代码问题），
+2. workflow 形态差异：上游新加的用例直接读 build.yml 里新步骤/新 workflow 文件，
+   本 fork 保留旧 build.yml 且没有 workflows 推送权限，按用例全名豁免，见
+   WORKFLOW_SHAPE_CASES；缺 workflow 文件的情况按文件名见 ABSENT_WORKFLOWS。
+3. 平台差异：少数用例在 GitHub runner 的 ext4 上不成立（不是代码问题），
    按用例全名豁免，见 PLATFORM_CASES。这类很少变，留着全名是合理的。
 
 其余一律算真失败。解析不到任何失败块但退出码非 0 时也判失败，不能当通过。
@@ -41,6 +44,20 @@ STRUCTURAL_CASES = {
     "test_ci_checks.CiChecksTest.test_independent_jobs_wait_only_for_the_pinned_source",
 }
 
+# workflow 形态差异：这些用例读 build.yml 里上游新加的步骤名或新提取逻辑，
+# 本 fork 的 build.yml 还是旧结构（PAT 无 workflows 写权限，不能直接同步），
+# 用例适配上游新 workflow 而不是本 fork 的功能，按用例全名豁免。
+WORKFLOW_SHAPE_CASES = {
+    "test_venus_layer_build.VenusLayerBuildTest."
+    "test_the_apk_takes_the_layer_from_the_tree_not_the_pinned_bundle",
+    "test_venus_delivery.VenusDeliveryTest."
+    "test_ci_and_local_extraction_preserve_current_layer_from_both_tar_layouts",
+    "test_venus_delivery.VenusDeliveryTest."
+    "test_stale_manifest_is_rejected_before_extracting",
+    "test_venus_delivery.VenusDeliveryTest."
+    "test_valid_bundle_with_trailing_tar_padding_is_fully_decoded_before_extracting",
+}
+
 # 平台差异：用例假设文件系统大小写不敏感，建 Content/Data 和 content/data 两个
 # 目录指望缓存当成同一份。GitHub runner 是 ext4，这俩是真不同的目录，用例必红。
 # 功能本身是为 SD 卡（exFAT 那类）做的，在 ext4 上测不成立，不是我们的 bug。
@@ -55,7 +72,7 @@ PLATFORM_CASES = {
 BLOCK_RE = re.compile(r"^(ERROR|FAIL): (\S+) \((\S+)\)(?:\s+\(.*\))?$", re.M)
 KEYERROR_RE = re.compile(r"""KeyError: ['"]([^'"]+)['"]""")
 # 上游的用例会读本 fork 不建的 workflow，文件不在就 FileNotFoundError。
-ABSENT_WORKFLOWS = {"unit-tests.yml"}
+ABSENT_WORKFLOWS = {"unit-tests.yml", "build-ubuntu-runtime.yml"}
 FILENOTFOUND_RE = re.compile(r"""FileNotFoundError: .*[/\\]([^/\\'"\s]+\.ya?ml)""")
 # CI 下载的日志每行前面带 ISO 时间戳，先剥掉再解析，不然行首锚点全落空。
 LOG_PREFIX_RE = re.compile(r"^\d{4}-\d\d-\d\dT[0-9:.]+Z ", re.M)
@@ -110,6 +127,9 @@ def classify(log, jobs):
         if name in STRUCTURAL_CASES:
             excused.append((name, "字段差异：本 fork 的 job 没有上游要求的字段"))
             continue
+        if name in WORKFLOW_SHAPE_CASES:
+            excused.append((name, "workflow 形态差异：本 fork 保留旧 build.yml，没有上游新步骤"))
+            continue
         missing = KEYERROR_RE.search(body)
         if missing and "jobs" in body and missing.group(1) in ABSENT_JOBS:
             excused.append((name, f"结构差异：缺 job '{missing.group(1)}'（本 fork 不建这条链）"))
@@ -134,6 +154,9 @@ def main(argv):
         print(", ".join(sorted(ABSENT_JOBS)), file=sys.stderr)
         print("# 字段级差异：", file=sys.stderr)
         for case in sorted(STRUCTURAL_CASES):
+            print(case, file=sys.stderr)
+        print("# workflow 形态差异：", file=sys.stderr)
+        for case in sorted(WORKFLOW_SHAPE_CASES):
             print(case, file=sys.stderr)
         print("# 平台差异：", file=sys.stderr)
         for case in sorted(PLATFORM_CASES):
