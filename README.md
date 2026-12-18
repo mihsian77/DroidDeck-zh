@@ -10,7 +10,7 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 <p align="center"><b>100% open source. No ads. No Subscriptions. No telemetry. No proprietary components. No source withheld.</b></p>
 
 <p align="center">
-  <a href="https://github.com/Droid-Deck/DroidDeck/releases/download/0.8.0/DroidDeck-0.8.0.apk"><img src="https://img.shields.io/badge/Download-DroidDeck%200.8.0%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download DroidDeck 0.8.0"></a>
+  <a href="https://github.com/Droid-Deck/DroidDeck/releases/download/0.8.0085/DroidDeck-0.8.0085.apk"><img src="https://img.shields.io/badge/Download-DroidDeck%200.8.0085%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download DroidDeck 0.8.0085"></a>
   <a href="https://discord.gg/JRGAvawjsm"><img src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the DroidDeck Discord"></a>
 </p>
 
@@ -27,24 +27,6 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 
 > The official website is [droid-deck.dev](https://droid-deck.dev). Only download DroidDeck from this repository's [Releases](https://github.com/Droid-Deck/DroidDeck/releases).
 
-## 中文优化版（本仓库）
-
-本仓库是 [Droid-Deck/DroidDeck](https://github.com/Droid-Deck/DroidDeck) 的中文优化 fork，跟上游滚动同步，上游功能原样保留。额外做了这些：
-
-| 改动 | 说明 |
-|---|---|
-| 中文精翻 | 界面、设置项、错误提示全量中文化，术语按 Wine/Proton 习惯统一 |
-| 中文字体 | 运行环境里装文泉驿微米黑并加 fontconfig 兜底，Steam 中文不乱码 |
-| 自维护分发 | APK、add-on pack、更新目录都发在本仓库，不依赖上游 CI；应用内更新读自己的 `catalog.json` |
-| 下载加速 | MirrorHub 按实测延迟选节点；数据包支持本地导入，离线也能装 |
-| GPU 兼容层 | MaliBridge、Venus、Xclipse 三条链路已编入并随包分发 |
-| Steam 区域预设 | 首次启动把下载区域设为 China - Shanghai，只写一次，不动已有配置 |
-| 中文输入 | 游戏会话里可以直接输入中文。桌面面板走合成器的 text-input 协议，其余入口走剪贴板加粘贴键（桌面模式 `Shift+Insert`，游戏模式 `Ctrl+V`），两条路径手感不同 |
-
-签名用的是本仓库自己的 release key，和上游 testkey 签的包不能互相覆盖安装，换过来之前先卸载。
-
-**验证状态**：构建与 CI 全流程通过。GPU 兼容层与 add-on pack 只验证到「文件在包里 + sha 匹配 + ELF 架构正确 + ICD json 指向有效」这一层；Vulkan 设备枚举、与 Turnip 共存、实际帧率、Ubisoft launcher 能不能起来，都没有逐机型真机验证。遇到问题请附日志开 issue。
-
 <p align="center">
   <img src="docs/releases/media/0.6.7/library.gif" width="49%" alt="The Library switching source chips, changing the card size and opening the Filter menu">
   <img src="docs/releases/media/0.3.0/in-game.gif" width="49%" alt="A Windows game running through Proton with the on-screen controls">
@@ -56,7 +38,7 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 
 1. Android 9 or newer on Adreno 730 or newer, or any 8xx. Adreno 6xx, Mali, Xclipse and PowerVR are experimental. Adreno 710 is currently unsupported. No root needed.
 2. About 3 GB free for the runtime, plus 1.1 GB for the desktop and emulators.
-3. Install the [APK](https://github.com/Droid-Deck/DroidDeck/releases/download/0.8.0/DroidDeck-0.8.0.apk), install the Linux runtime, press **Play** and sign in to Steam.
+3. Install the [APK](https://github.com/Droid-Deck/DroidDeck/releases/download/0.8.0085/DroidDeck-0.8.0085.apk), install the Linux runtime, press **Play** and sign in to Steam.
 4. On Android 14 and newer, turn on **Disable child process restrictions** in Developer options. On Android 12 and 13, Steam's first launch shows a **Fix it for me** button that walks you through it.
 
 Smart glasses setup is in the [support matrix](docs/smart-glasses-support.md). Release notes are in [docs/releases](docs/releases).
@@ -90,6 +72,7 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 - Anti-cheat support under FEX is the work of [StonkGuy](https://github.com/StonkGuy): the x86-64 ptrace, seccomp and `/proc` emulation from his [FEX fork](https://github.com/StonkGuy/FEX) (`eac-2611` branch, MIT) is carried as build patch 0021 with his authorship, patches 0022 to 0029 build on it, and his `eac-tests` regression suite verifies them.
 - x86-64 programs on Wayland reach the GPU through FEX's Wayland client, wayland-egl and EGL thunks. The guest `wl_list` and `wl_array` helpers follow [libwayland](https://gitlab.freedesktop.org/wayland/wayland)'s `src/wayland-util.c` (MIT). The EGL extension table comes from the [Khronos EGL registry](https://github.com/KhronosGroup/EGL-Registry) (Apache-2.0) and Mesa's `egl_other.xml` (MIT).
 - The same FEX build patches also make Proton's ARM64EC and WOW64 FEX: patches 0033 to 0046 come from [DroidDeck-Proton](https://github.com/Droid-Deck/DroidDeck-Proton)'s `patches/fex` with their authors kept, among them [Dmage22](https://github.com/Dmage22)'s FEX-D2 fixes for Blizzard's protected loaders, [K11MCH1](https://github.com/K11MCH1)'s translated-code load fixes and Utkarsh Dalal's non-image view export.
+- The [DXVK](https://github.com/doitsujin/dxvk) (zlib) and [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) (LGPL-2.1) patch series in `tools/dxvk/patches` and `tools/vkd3d-proton/patches` come from [DroidDeck-Proton](https://github.com/Droid-Deck/DroidDeck-Proton) with their authors kept, among them [GloriousEggroll](https://github.com/GloriousEggroll)'s GE-Proton fullscreen and HDR patches, Thaylor Santos's layered overlay alpha and Kurt Himebauch's feature level 12_0 report without tiled resources. `tools/dxvk/patches/gplasync` is [Ph42oN](https://gitlab.com/Ph42oN/dxvk-gplasync)'s gplasync patch as [@The412Banner](https://github.com/The412Banner)'s [Nightlies](https://github.com/The412Banner/Nightlies) carries it for current DXVK, and the earlier DXVK, VKD3D-Proton and FEX packages Auto and the component lists offer are Nightlies builds mirrored in DroidDeck-Components.
 - x86 AppImages, and arm64 ones whose runtime can't unpack on Android, are unpacked with [uruntime](https://github.com/VHSgunzo/uruntime) by VHSgunzo (MIT), shipped unmodified with its licence.
 - DwarFS AppImages are unpacked without proot by `dwarfsextract` from [DwarFS](https://github.com/mhx/dwarfs) by Marcus Holland-Moritz (MIT), the release binary uruntime embeds, taken out of its self-extracting wrapper and shipped with its licence.
 - x86 programs linking OpenSSL 3 use the copy in the [Steam Linux Runtime 4.0](https://gitlab.steamos.cloud/steamrt/steamrt). x86 Linux games get the `/etc/asound.conf` that [pressure-vessel](https://gitlab.steamos.cloud/steamrt/steam-runtime-tools) writes.
@@ -138,7 +121,7 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 - The DroidDeck HUD is [@The412Banner](https://github.com/The412Banner)'s [FusionHUD](https://github.com/The412Banner/FusionHUD) (GPL-3.0 with an attribution term). Its readings match Valve's [MangoHud](https://github.com/flightlessmango/MangoHud) build (MIT), with frame times from gamescope patch 0125.
 - The HUD's CPU, GPU load, thermal and battery readers come from [@xXJSONDeruloXx](https://github.com/xXJSONDeruloXx)'s work.
 - LSFG frame generation comes from Camille LaVey and the [Eden](https://eden-emu.dev) project, following [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk), ported by [@maxjivi05](https://github.com/maxjivi05). It requires [Lossless Scaling](https://store.steampowered.com/app/993090/) installed through Steam and ships none of its shaders.
-- DD-FG frame generation is [@The412Banner](https://github.com/The412Banner)'s [win-fg](https://github.com/The412Banner/win-fg) (MIT), vendored under `app/src/main/cpp/framegen/ddfg`. Its optical flow shaders adapt AMD's [FidelityFX SDK](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) FSR3 Optical Flow (MIT) to subgroup-free Vulkan 1.1 GLSL; `NOTICE_FIDELITYFX_OPTICALFLOW.md` next to the sources lists each adapted pass.
+- LSFG NPU HUD hold uses the BacterIA neural HUD-hold model by [@hy300leosquizz-ctrl](https://github.com/hy300leosquizz-ctrl) (ZeroFG, MIT), quantized to Hexagon HVX in [lsfg-hexagon](https://github.com/daniel-h-0/lsfg-hexagon). See [docs/third-party/bacteria](docs/third-party/bacteria/README.md).
 - Black frame insertion follows the design of [@artzox](https://github.com/artzox)'s [BFI Presenter](https://github.com/artzox/BFI-Presenter) (GPL-3.0): the strobe runs on the display's refresh clock and the game is paced to the lit refresh. Both build on [Blur Busters](https://blurbusters.com)' research on MPRT and motion blur. No BFI Presenter code is used.
 - Remote Play decodes through Android's MediaCodec or the [FFmpeg](https://ffmpeg.org) (LGPL-2.1-or-later) in Steam's runtime. Qualcomm low latency settings follow [Moonlight](https://github.com/moonlight-stream/moonlight-android) (GPL-3.0).
 - [PipeWire](https://gitlab.freedesktop.org/pipewire/pipewire) (MIT) sockets use the settings in its `module-access.c`, and [WirePlumber](https://gitlab.freedesktop.org/pipewire/wireplumber) (MIT) keeps those clients at full permissions.
