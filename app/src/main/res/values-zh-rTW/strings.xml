@@ -4543,7 +4543,7 @@
     <string name="adbpair_reply_action">輸入配對碼</string>
     <string name="adbpair_keypad_entered">已輸入 %1$d/6 位</string>
     <string name="adbpair_keypad_delete">刪除末位數字</string>
-    <string name="game_zoom_hint">在 100% 到 300% 之間調整遊戲放大倍數</string>
+    <string name="game_zoom_hint" formatted="false">在 100% 到 300% 之間調整遊戲放大倍數</string>
     <string name="game_zoom_title">遊戲縮放</string>
     <string name="game_zoom_value">%1$d%%</string>
     <string name="frame_gen_engine">引擎</string>

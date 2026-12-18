@@ -4611,7 +4611,7 @@
     <string name="adbpair_reply_action">Ingresar código</string>
     <string name="adbpair_keypad_entered">Ingresaste %1$d de 6 dígitos</string>
     <string name="adbpair_keypad_delete">Eliminar el último dígito</string>
-    <string name="game_zoom_hint">Ajusta la ampliación del juego del 100 % al 300 %</string>
+    <string name="game_zoom_hint" formatted="false">Ajusta la ampliación del juego del 100 % al 300 %</string>
     <string name="game_zoom_title">Zoom del juego</string>
     <string name="game_zoom_value">%1$d%%</string>
     <string name="frame_gen_engine">Motor</string>

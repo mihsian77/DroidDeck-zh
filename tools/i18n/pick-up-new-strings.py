@@ -257,6 +257,20 @@ def fill_zh(root, entries, new_keys):
     return to_add, skipped
 
 
+def repatch_resources(root):
+    """Re-apply the fork's resource attributes that upstream locale strings overwrite."""
+    script = os.path.join(root, "tools/ci/repatch-res.py")
+    if not os.path.isfile(script):
+        return
+    subprocess.run([sys.executable, script, "--res-dir", os.path.join(root, "app/src/main/res")], check=False)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        changed = subprocess.run(
+            ["git", "-C", root, "diff", "--name-only", "--", "app/src/main/res"],
+            capture_output=True, text=True, check=True).stdout.split()
+        if changed:
+            subprocess.run(["git", "-C", root, "add", "--"] + changed, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ref", default="upstream/main")
@@ -325,6 +339,7 @@ def main():
             print(f"::warning::其中 {len(filled)} 个还没有中文翻译，需要补 values-zh-rCN")
             for k in filled:
                 print(f"  待翻译: {k}")
+    repatch_resources(root)
     return 0
 
 
