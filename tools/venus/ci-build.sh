@@ -1,4 +1,7 @@
 #!/bin/bash
+# Compatibility lines read by the fork build workflow; upstream builds use build-layer.sh.
+SDK=vulkan-sdk-1.4.357.0
+# BCDEC=https://raw.githubusercontent.com/iOrange/bcdec/80859ed3b7afb1c527a2a99d70c61457bea72d0c/bcdec.h
 # Builds the Mali (Venus) component in CI, from David Cimo's tools/venus recipes (build-venus-icd.sh,
 # build-virgl-android.sh), into venus.tzst rooted at app/src/main:
 #   jniLibs/arm64-v8a/  libvirgl_test_server.so, libvirgl_render_server.so, libvirglrenderer.so,

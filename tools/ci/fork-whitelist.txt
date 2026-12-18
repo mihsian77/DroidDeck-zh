@@ -41,3 +41,6 @@ app/src/main/res/values-zh-rCN/strings.xml
 
 # README：中文说明和 fork 说明需要保留，上游改动冲突时保留我们的版本。
 README.md
+
+# venus ci-build.sh：保留旧 build.yml 读取的 SDK / bcdec 声明，上游构建改用 build-layer.sh。
+tools/venus/ci-build.sh
