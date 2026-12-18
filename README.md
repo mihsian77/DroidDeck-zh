@@ -27,6 +27,24 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 
 > The official website is [droid-deck.dev](https://droid-deck.dev). Only download DroidDeck from this repository's [Releases](https://github.com/Droid-Deck/DroidDeck/releases).
 
+## 中文优化版（本仓库）
+
+本仓库是 [Droid-Deck/DroidDeck](https://github.com/Droid-Deck/DroidDeck) 的中文优化 fork，跟上游滚动同步，上游功能原样保留。额外做了这些：
+
+| 改动 | 说明 |
+|---|---|
+| 中文精翻 | 界面、设置项、错误提示全量中文化，术语按 Wine/Proton 习惯统一 |
+| 中文字体 | 运行环境里装文泉驿微米黑并加 fontconfig 兜底，Steam 中文不乱码 |
+| 自维护分发 | APK、add-on pack、更新目录都发在本仓库，不依赖上游 CI；应用内更新读自己的 `catalog.json` |
+| 下载加速 | MirrorHub 按实测延迟选节点；数据包支持本地导入，离线也能装 |
+| GPU 兼容层 | MaliBridge、Venus、Xclipse 三条链路已编入并随包分发 |
+| Steam 区域预设 | 首次启动把下载区域设为 China - Shanghai，只写一次，不动已有配置 |
+| 中文输入 | 游戏会话里可以直接输入中文。桌面面板走合成器的 text-input 协议，其余入口走剪贴板加粘贴键（桌面模式 `Shift+Insert`，游戏模式 `Ctrl+V`），两条路径手感不同 |
+
+签名用的是本仓库自己的 release key，和上游 testkey 签的包不能互相覆盖安装，换过来之前先卸载。
+
+**验证状态**：构建与 CI 全流程通过。GPU 兼容层与 add-on pack 只验证到「文件在包里 + sha 匹配 + ELF 架构正确 + ICD json 指向有效」这一层；Vulkan 设备枚举、与 Turnip 共存、实际帧率、Ubisoft launcher 能不能起来，都没有逐机型真机验证。遇到问题请附日志开 issue。
+
 <p align="center">
   <img src="docs/releases/media/0.6.7/library.gif" width="49%" alt="The Library switching source chips, changing the card size and opening the Filter menu">
   <img src="docs/releases/media/0.3.0/in-game.gif" width="49%" alt="A Windows game running through Proton with the on-screen controls">
@@ -121,6 +139,7 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 - The DroidDeck HUD is [@The412Banner](https://github.com/The412Banner)'s [FusionHUD](https://github.com/The412Banner/FusionHUD) (GPL-3.0 with an attribution term). Its readings match Valve's [MangoHud](https://github.com/flightlessmango/MangoHud) build (MIT), with frame times from gamescope patch 0125.
 - The HUD's CPU, GPU load, thermal and battery readers come from [@xXJSONDeruloXx](https://github.com/xXJSONDeruloXx)'s work.
 - LSFG frame generation comes from Camille LaVey and the [Eden](https://eden-emu.dev) project, following [lsfg-vk](https://github.com/PancakeTAS/lsfg-vk), ported by [@maxjivi05](https://github.com/maxjivi05). It requires [Lossless Scaling](https://store.steampowered.com/app/993090/) installed through Steam and ships none of its shaders.
+- DD-FG frame generation is [@The412Banner](https://github.com/The412Banner)'s [win-fg](https://github.com/The412Banner/win-fg) (MIT), vendored under `app/src/main/cpp/framegen/ddfg`. Its optical flow shaders adapt AMD's [FidelityFX SDK](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) FSR3 Optical Flow (MIT) to subgroup-free Vulkan 1.1 GLSL; `NOTICE_FIDELITYFX_OPTICALFLOW.md` next to the sources lists each adapted pass.
 - LSFG NPU HUD hold uses the BacterIA neural HUD-hold model by [@hy300leosquizz-ctrl](https://github.com/hy300leosquizz-ctrl) (ZeroFG, MIT), quantized to Hexagon HVX in [lsfg-hexagon](https://github.com/daniel-h-0/lsfg-hexagon). See [docs/third-party/bacteria](docs/third-party/bacteria/README.md).
 - Black frame insertion follows the design of [@artzox](https://github.com/artzox)'s [BFI Presenter](https://github.com/artzox/BFI-Presenter) (GPL-3.0): the strobe runs on the display's refresh clock and the game is paced to the lit refresh. Both build on [Blur Busters](https://blurbusters.com)' research on MPRT and motion blur. No BFI Presenter code is used.
 - Remote Play decodes through Android's MediaCodec or the [FFmpeg](https://ffmpeg.org) (LGPL-2.1-or-later) in Steam's runtime. Qualcomm low latency settings follow [Moonlight](https://github.com/moonlight-stream/moonlight-android) (GPL-3.0).
