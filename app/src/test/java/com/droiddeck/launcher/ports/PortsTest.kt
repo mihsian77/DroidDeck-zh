@@ -23,12 +23,15 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.io.StringReader
 import java.util.zip.ZipFile
 
+// targetSdk 28 时 Robolectric 默认跑 API 28，旧 AtomicFile 不写 .new 临时文件；本类按上游的 API 34 行为跑。
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class PortsTest {
     @get:Rule val tmp = TemporaryFolder()
 
