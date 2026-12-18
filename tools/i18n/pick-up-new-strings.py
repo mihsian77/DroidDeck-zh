@@ -164,7 +164,7 @@ def purge_other_zh(root):
     zh-rTW / zh-rHK 不在白名单里，内容以合入后的上游文件为准：同一文件内
     重复的只留第一条，已迁到同目录分文件的旧条目从 strings.xml 删掉。
     """
-    removed = []
+    removed, touched = [], []
     for values_dir in sorted(glob.glob(os.path.join(root, "app/src/main/res/values-zh-*"))):
         locale = os.path.basename(values_dir)
         if locale == "values-zh-rCN":
@@ -174,11 +174,18 @@ def purge_other_zh(root):
             if dupes:
                 print(f"清理 {locale}/{os.path.basename(path)} 里重复定义的 key：{', '.join(sorted(set(dupes)))}")
                 removed += dupes
+                touched.append(path)
         strings = os.path.join(values_dir, "strings.xml")
         stale = purge_migrated(strings, split_files(root, locale, "strings.xml"))
         if stale:
             print(f"清理 {locale}/strings.xml 里已迁到分文件的残留 key：{', '.join(sorted(set(stale)))}")
             removed += stale
+            touched.append(strings)
+    # sync-upstream 的 git add 只点名英文与 zh-rCN 两个 strings.xml，这里改的是
+    # 非白名单 locale，不自己 stage 会留在工作区，下一步 checkout main 直接失败。
+    if touched and os.environ.get("GITHUB_ACTIONS") == "true":
+        rel = [os.path.relpath(p, root) for p in dict.fromkeys(touched)]
+        subprocess.run(["git", "-C", root, "add", "--"] + rel, check=True)
     return removed
 
 
