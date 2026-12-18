@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-fed28b5",
-    "title": "测试包 fed28b5",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main'\n\n版本：0.8.0085-zh.22（fed28b5）\n文件名带 -test.fed28b5，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "fed28b580d8b4a47bfea41c122cd97482a628459",
+    "tag": "test-462cc9b",
+    "title": "测试包 462cc9b",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main'\n\n版本：0.8.0085-zh.22（462cc9b）\n文件名带 -test.462cc9b，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "462cc9bb4bb234452cbaa59af9be8928d536e988",
     "pr": 0,
     "version": "0.8.0085-zh.22",
     "versionCode": 45,
-    "publishedAt": 1797557838000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-fed28b5",
+    "publishedAt": 1797563428000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-462cc9b",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.8.0085-zh.22-test.fed28b5.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-fed28b5/DroidDeck-0.8.0085-zh.22-test.fed28b5.apk",
-        "size": 109476399,
-        "sha256": "16719e2db9ee32478c2566b42c85bd0d72b17a4e5de690b10c24ee9be9a63d56",
+        "name": "DroidDeck-0.8.0085-zh.22-test.462cc9b.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-462cc9b/DroidDeck-0.8.0085-zh.22-test.462cc9b.apk",
+        "size": 112045160,
+        "sha256": "f8c9c6fff03681b34fb2bce262434ead53805dc74fbad8620ac4c1fad5b4cffa",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 45,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-462cc9b",
+      "title": "测试包 462cc9b",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main'\n\n版本：0.8.0085-zh.22（462cc9b）\n文件名带 -test.462cc9b，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "462cc9bb4bb234452cbaa59af9be8928d536e988",
+      "pr": 0,
+      "version": "0.8.0085-zh.22",
+      "versionCode": 45,
+      "publishedAt": 1797563428000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-462cc9b",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.8.0085-zh.22-test.462cc9b.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-462cc9b/DroidDeck-0.8.0085-zh.22-test.462cc9b.apk",
+          "size": 112045160,
+          "sha256": "f8c9c6fff03681b34fb2bce262434ead53805dc74fbad8620ac4c1fad5b4cffa",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 45,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-fed28b5",
       "title": "测试包 fed28b5",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-fed28b5/DroidDeck-0.8.0085-zh.22-test.fed28b5.apk",
           "size": 109476399,
           "sha256": "16719e2db9ee32478c2566b42c85bd0d72b17a4e5de690b10c24ee9be9a63d56",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 45,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-9ca1204",
-      "title": "测试包 9ca1204",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main' into fix/zh-migrate-cleanup\n\n版本：0.8.0085-zh.22（9ca1204）\n文件名带 -test.9ca1204，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "9ca120417f1b95e98f1cb3eef50dfb5340d65634",
-      "pr": 0,
-      "version": "0.8.0085-zh.22",
-      "versionCode": 45,
-      "publishedAt": 1797529249000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-9ca1204",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.8.0085-zh.22-test.9ca1204.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-9ca1204/DroidDeck-0.8.0085-zh.22-test.9ca1204.apk",
-          "size": 109476399,
-          "sha256": "ca3e2030d6d6b74ea6f0f4ebe8f9bb33084d460d8290ca65c3dad16bfeb72f8e",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 45,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
