@@ -5512,4 +5512,9 @@
     <string name="session_end_bridge_exit_status">exit status %1$d</string>
     <string name="stores_login_in_browser">Browser</string>
     <string name="upd_link_missing">Build %1$s is no longer published</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="companions_install_game_first">Install the game in Steam before turning on this companion</string>
+    <string name="companions_install_package">Install companion</string>
+    <string name="companions_view_on_steam">View on Steam</string>
 </resources>
