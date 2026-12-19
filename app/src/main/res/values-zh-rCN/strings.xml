@@ -5320,6 +5320,8 @@
     <string name="companions_filter_yours">你的游戏</string>
     <string name="companions_game_missing">未安装</string>
     <string name="companions_game_uses">使用 %1$s</string>
+    <string name="companions_install_game_first">先在 Steam 中安装游戏，再开启此伴侣</string>
+    <string name="companions_install_package">安装伴侣</string>
     <string name="companions_none_here">没有匹配的伴侣</string>
     <string name="companions_pick">从任意文件夹选择 .ddcompanion 文件</string>
     <string name="companions_search">搜索伴侣</string>
@@ -5328,6 +5330,7 @@
     <string name="companions_steam_app">Steam 应用 %1$d</string>
     <string name="companions_turn_off">关闭</string>
     <string name="companions_turn_on">开启</string>
+    <string name="companions_view_on_steam">在 Steam 上查看</string>
     <string name="companions_when_on">开启时</string>
     <string name="epic_copy_code">长按 authorizationCode 后面的字母和数字，复制后回到这里</string>
     <string name="game_upscaler_bionic_failed" translatable="false">DroidDeck-Bionic: %1$s</string>
@@ -5483,9 +5486,4 @@
     <string name="session_end_bridge_exit_status">退出状态 %1$d</string>
     <string name="stores_login_in_browser">浏览器</string>
     <string name="upd_link_missing">版本 %1$s 已不再发布</string>
-
-    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
-    <string name="companions_install_game_first">Install the game in Steam before turning on this companion</string>
-    <string name="companions_install_package">Install companion</string>
-    <string name="companions_view_on_steam">View on Steam</string>
 </resources>
