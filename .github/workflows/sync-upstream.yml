@@ -499,35 +499,12 @@ jobs:
           # 覆盖回上游的旧版本号。
           echo " | 上游发了 \`${UPSTREAM_TAG}\`，版本号不在这里改，发版时手动递增 |" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check fork drift after merge
+      - name: Check native code after merge
         if: steps.check.outputs.has_updates == 'true'
         run: |
           set -euo pipefail
-          # 上游 workflow 的改动。以前注释里写着"靠 fork-drift.yml 每周提醒"，
-          # 但那个文件从来没建过，等于这块一直没人看。这里每天同步时顺手查一遍。
-          drift=""
-          while IFS= read -r f; do
-            [ -n "$f" ] || continue
-            if git diff --quiet "$MERGE_BASE" upstream/main -- ".github/workflows/$f"; then
-              continue
-            fi
-            if git cat-file -e "$MERGE_BASE:.github/workflows/$f" 2>/dev/null; then
-              drift="$drift $f(改动)"
-            else
-              drift="$drift $f(上游新增)"
-            fi
-          done < <(git ls-tree --name-only upstream/main .github/workflows/ | sed 's|^\.github/workflows/||')
-          if [ -n "$drift" ]; then
-            echo "::warning::上游 workflow 有变动（我们保留 fork 版）：$drift"
-            {
-              echo "### 上游 workflow 变动（fork 保留自家版本，需判断是否移植）"
-              echo ""
-              for d in $drift; do echo "- \`$d\`"; done
-            } >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "上游 workflow 没动"
-          fi
-
+          # workflow 的差异统一由上一步 Report upstream workflow changes 报一条 issue，
+          # 这里不再拿整棵 workflow 树和上游 diff，避免每天重复刷 warning。
           # 编译预检只编 Kotlin。nativeguest / fex / proot 这类 C 代码编不到，
           # 合进来之后只能等 build.yml 全量构建。这里列出来，让风险可见。
           natives=$(git diff --name-only "$MERGE_BASE" HEAD \
@@ -574,4 +551,17 @@ jobs:
           else
             gh issue create --repo "${{ github.repository }}" \
               --title "上游同步失败" --body "$body"
+          fi
+
+      - name: Close stale sync failure issue after success
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --repo "${{ github.repository }}" --state open \
+            --search "in:title 上游同步失败" --json number --jq '.[0].number // empty' || true)
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" --repo "${{ github.repository }}" \
+              --comment "本次同步运行成功，自动关闭这条失败记录。"
           fi
