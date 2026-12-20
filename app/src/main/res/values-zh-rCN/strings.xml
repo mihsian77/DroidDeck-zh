@@ -5486,4 +5486,8 @@
     <string name="session_end_bridge_exit_status">退出状态 %1$d</string>
     <string name="stores_login_in_browser">浏览器</string>
     <string name="upd_link_missing">版本 %1$s 已不再发布</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="slayspire2_startup_workaround">Try startup workaround</string>
+    <string name="slayspire2_startup_workaround_hint">If the game closes at startup, try launching without its screen reader support. Review and save the launch option to apply it.</string>
 </resources>
