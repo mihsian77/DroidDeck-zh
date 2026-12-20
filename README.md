@@ -1,35 +1,22 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="artwork/droiddeck-banner-dark.svg">
-    <img alt="DroidDeck" src="artwork/droiddeck-banner-light.svg" width="100%">
+    <img alt="DroidDeck-zh" src="artwork/droiddeck-banner-light.svg" width="100%">
   </picture>
 </p>
 
-DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linux desktop, integration with GOG, Epic Games, Xbox, and other storefronts, Steam VR, and more!
+# DroidDeck-zh 中文优化版
 
-<p align="center"><b>100% open source. No ads. No Subscriptions. No telemetry. No proprietary components. No source withheld.</b></p>
-
-<p align="center">
-  <a href="https://github.com/Droid-Deck/DroidDeck/releases/download/0.8.0085/DroidDeck-0.8.0085.apk"><img src="https://img.shields.io/badge/Download-DroidDeck%200.8.0085%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download DroidDeck 0.8.0085"></a>
-  <a href="https://discord.gg/JRGAvawjsm"><img src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the DroidDeck Discord"></a>
-</p>
+本仓库是 [Droid-Deck/DroidDeck](https://github.com/Droid-Deck/DroidDeck) 的中文优化 fork，跟上游滚动同步，保留 Steam Gaming Mode、Linux 桌面和商店集成等上游功能，并补齐中文界面、字体、输入和国内分发链路。上游原项目见 [Droid-Deck/DroidDeck](https://github.com/Droid-Deck/DroidDeck)。
 
 <p align="center">
-  <a href="https://www.star-history.com/droid-deck/droiddeck"><img src="https://api.star-history.com/badge?repo=Droid-Deck/DroidDeck&type=rank&theme=dark" alt="Star History Rank"></a>
+  <a href="https://github.com/mihsian77/DroidDeck-zh/releases"><img src="https://img.shields.io/badge/Download-DroidDeck--zh%20Releases-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download DroidDeck-zh"></a>
+  <a href="https://github.com/mihsian77/DroidDeck-zh/releases"><img src="https://img.shields.io/badge/Releases-Changelog-4A90E2?style=for-the-badge" alt="DroidDeck-zh Releases"></a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/267852"><img src="https://trendshift.io/api/badge/trendshift/repositories/267852/daily?language=C" alt="Droid-Deck%2FDroidDeck | Trendshift" width="250" height="55"></a>
-  <a href="https://trendshift.io/repositories/267852"><img src="https://trendshift.io/api/badge/trendshift/repositories/267852/daily?language=Kotlin" alt="Droid-Deck%2FDroidDeck | Trendshift" width="250" height="55"></a>
-</p>
+> 发布包只从本仓库的 [Releases](https://github.com/mihsian77/DroidDeck-zh/releases) 获取。这里是独立维护的中文构建，不跟随上游下载按钮。
 
-<p align="center"><a href="https://www.youtube.com/watch?v=ruaTSm_7a2c"><img src="docs/media/droiddeck-showcase.gif" width="60%" alt="A table of handhelds and phones all running DroidDeck, one waking to the Steam menu, the AYN Thor's bottom screen used as a touchpad, and scrolling around Steam on a phone before swiping to the home screen. Footage from Cyber Dopamine's video, linked."></a></p>
-
-> The official website is [droid-deck.dev](https://droid-deck.dev). Only download DroidDeck from this repository's [Releases](https://github.com/Droid-Deck/DroidDeck/releases).
-
-## 中文优化版（本仓库）
-
-本仓库是 [Droid-Deck/DroidDeck](https://github.com/Droid-Deck/DroidDeck) 的中文优化 fork，跟上游滚动同步，上游功能原样保留。额外做了这些：
+## 本仓库的改动
 
 | 改动 | 说明 |
 |---|---|
@@ -41,29 +28,23 @@ DroidDeck brings the SteamOS experience to Android: Steam Gaming Mode, full Linu
 | Steam 区域预设 | 首次启动把下载区域设为 China - Shanghai，只写一次，不动已有配置 |
 | 中文输入 | 游戏会话里可以直接输入中文。桌面面板走合成器的 text-input 协议，其余入口走剪贴板加粘贴键（桌面模式 `Shift+Insert`，游戏模式 `Ctrl+V`），两条路径手感不同 |
 
-签名用的是本仓库自己的 release key，和上游 testkey 签的包不能互相覆盖安装，换过来之前先卸载。
+签名说明：APK 最终由本仓的 release key 签名，并带有从 AOSP 公共 testkey 起头、到本仓 release key 的 APK Signature Scheme v3 轮换链。Android 9+ 看到的是本仓 release key，Android 8 走旧 testkey 兼容路径；上游原版和本仓旧版可以直接覆盖升级。少数识别不了轮换链的设备若覆盖失败，再卸载后重装。
 
-**验证状态**：构建与 CI 全流程通过。GPU 兼容层与 add-on pack 只验证到「文件在包里 + sha 匹配 + ELF 架构正确 + ICD json 指向有效」这一层；Vulkan 设备枚举、与 Turnip 共存、实际帧率、Ubisoft launcher 能不能起来，都没有逐机型真机验证。遇到问题请附日志开 issue。
+**验证状态**：构建、资源校验和 CI 流程已通过；当前没有可用真机环境，安装升级、中文界面、Steam 会话、GPU 兼容层与 add-on pack 尚未做逐机型真机验证。静态检查覆盖文件在包内、sha 匹配、ELF 架构和 ICD 配置；Vulkan 设备枚举、与 Turnip 共存、实际帧率、Ubisoft launcher 能否启动均未真机确认。遇到问题请附日志开 issue。
 
-<p align="center">
-  <img src="docs/releases/media/0.6.7/library.gif" width="49%" alt="The Library switching source chips, changing the card size and opening the Filter menu">
-  <img src="docs/releases/media/0.3.0/in-game.gif" width="49%" alt="A Windows game running through Proton with the on-screen controls">
-  <img src="docs/releases/media/0.4.0/multi-controller.gif" width="49%" alt="Two controllers playing split screen on one handheld">
-  <img src="docs/releases/media/0.6.7/ubuntu-desktop-discover.jpg" width="49%" alt="The Kubuntu desktop with Discover open">
-</p>
+## 安装
 
-## Install
+1. Android 8 或更高版本；GPU 以 Adreno 730 / 8xx 为主，Adreno 6xx、Mali、Xclipse 和 PowerVR 为实验性支持，Adreno 710 暂不支持。无需 root。
+2. 预留约 3 GB 安装 Linux 运行时，另留约 1.1 GB 给桌面和模拟器。
+3. 从 [本仓 Releases](https://github.com/mihsian77/DroidDeck-zh/releases) 下载 APK 安装，安装 Linux 运行时，按界面提示启动并登录 Steam。数据包可在应用内下载、同步或从本地导入。
+4. Android 14 及以上在开发者选项打开「停用子进程限制」；Android 12/13 首次启动 Steam 时按提示完成修复。
+5. 从上游原版或本仓旧版覆盖安装失败时，先卸载旧版再安装。
 
-1. Android 8 or newer on Adreno 730 or newer, or any 8xx. Adreno 6xx, Mali, Xclipse and PowerVR are experimental. Adreno 710 is currently unsupported. No root needed.
-2. About 3 GB free for the runtime, plus 1.1 GB for the desktop and emulators.
-3. Install the [APK](https://github.com/Droid-Deck/DroidDeck/releases/download/0.8.0085/DroidDeck-0.8.0085.apk), install the Linux runtime, press **Play** and sign in to Steam.
-4. On Android 14 and newer, turn on **Disable child process restrictions** in Developer options. On Android 12 and 13, Steam's first launch shows a **Fix it for me** button that walks you through it.
+智能眼镜支持矩阵见 [docs/smart-glasses-support.md](docs/smart-glasses-support.md)，版本说明见 [docs/releases](docs/releases)。
 
-Smart glasses setup is in the [support matrix](docs/smart-glasses-support.md). Release notes are in [docs/releases](docs/releases).
+问题反馈请到本仓库 [Issues](https://github.com/mihsian77/DroidDeck-zh/issues) 并附应用内导出的日志。
 
-Help, Preview builds and device reports are on [Discord](https://discord.gg/JRGAvawjsm). For bugs, post in **#bug-reports** with the zip from **Share logs**.
-
-## Build
+## 构建
 
 Needs Docker, Java 17, the Android SDK and NDK, Rust via rustup, Go, a host C compiler, the x86_64 and i686 MinGW-w64 compilers (i686 with DWARF-2 exceptions, as Debian and Ubuntu ship it; SJLJ builds such as Homebrew's cannot link Rust's `i686-pc-windows-gnu`), GitHub CLI, Python 3 and `zstd`. On x86_64 Linux, Docker also needs an arm64 binfmt handler (`docker run --privileged --rm tonistiigi/binfmt --install arm64`).
 
@@ -193,9 +174,9 @@ DroidDeck is [GPL-3.0](LICENSE). Steam and Proton belong to Valve Corporation. V
 
 ## Star history
 
-<a href="https://www.star-history.com/#Droid-Deck/DroidDeck&Date">
+<a href="https://www.star-history.com/#mihsian77/DroidDeck-zh&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Droid-Deck/DroidDeck&type=Date&theme=dark">
-    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=Droid-Deck/DroidDeck&type=Date" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=mihsian77/DroidDeck-zh&type=Date&theme=dark">
+    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=mihsian77/DroidDeck-zh&type=Date" width="100%">
   </picture>
 </a>
