@@ -39,9 +39,9 @@ jobs:
         id: upstream
         run: |
           set -euo pipefail
-          curl -sL "https://raw.githubusercontent.com/The412Banner/winlator-contents/main/linuxfs.json" -o /tmp/linuxfs.json
-          curl -sL "https://raw.githubusercontent.com/The412Banner/winlator-contents/main/desktop.json" -o /tmp/desktop.json
-          curl -sL "https://raw.githubusercontent.com/The412Banner/winlator-contents/main/steam-seed.json" -o /tmp/steam-seed.json
+          curl -sL "https://raw.githubusercontent.com/Droid-Deck/DroidDeck-Components/main/linuxfs.json" -o /tmp/linuxfs.json
+          curl -sL "https://raw.githubusercontent.com/Droid-Deck/DroidDeck-Components/main/desktop.json" -o /tmp/desktop.json
+          curl -sL "https://raw.githubusercontent.com/Droid-Deck/DroidDeck-Components/main/steam-seed.json" -o /tmp/steam-seed.json
           LF_VERSION=$(python3 -c "import json; print(json.load(open('/tmp/linuxfs.json'))['version'])")
           LF_URL=$(python3 -c "import json; print(json.load(open('/tmp/linuxfs.json'))['url'])")
           LF_SHA256=$(python3 -c "import json; print(json.load(open('/tmp/linuxfs.json'))['sha256'])")
@@ -60,7 +60,7 @@ jobs:
           echo "desktop_url=$DT_URL" >> "$GITHUB_OUTPUT"
           echo "desktop_sha256=$DT_SHA256" >> "$GITHUB_OUTPUT"
           echo "desktop_size=$DT_SIZE" >> "$GITHUB_OUTPUT"
-          # The Proton seed: Valve's Experimental ARM64 build, mirrored by winlator-contents.
+          # The Proton seed: Valve's Experimental ARM64 build published in DroidDeck-Components.
           # It is a standalone asset (not part of the bundle zip) - Proton is a Steam-account
           # component and users import it from the Proton page when the download is slow.
           PR_VERSION=$(python3 -c "import json; d=json.load(open('/tmp/steam-seed.json')); p=next(x for x in d['packages'] if x['id']=='proton-arm64'); print(p.get('version',''))")
