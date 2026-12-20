@@ -5,7 +5,7 @@
   "stable": {
     "tag": "0.7.11-zh.20",
     "title": "0.7.11-zh.20 (stable)",
-    "summary": "## 0.7.11-zh.20 (stable)\n\nSync upstream to f761e5f1d, with Chinese strings and CI fixes.\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装\n- GPU 兼容层与 a…",
+    "summary": "## 0.7.11-zh.20 (stable)\n\nSync upstream to f761e5f1d, with Chinese strings and CI fixes.\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名由本仓 release key 完成，并带从 AOSP 公共 testkey 起头的 v3 轮换链；…",
     "commit": "73ae28292d3560f6f60dbc6de10abb04d620a52e",
     "pr": 0,
     "version": "0.7.11-zh.20",
@@ -64,28 +64,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-ece4dd9/DroidDeck-0.8.0085-zh.22-test.ece4dd9.apk",
           "size": 112102409,
           "sha256": "2f7783799127a4a66c626711d0bb04112e47b64a819eb12fdbc9698a1bb60541",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 45,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-f42f0ee",
-      "title": "测试包 f42f0ee",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：Merge remote-tracking branch 'origin/main'\n\n版本：0.8.0085-zh.22（f42f0ee）\n文件名带 -test.f42f0ee，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "f42f0ee0f778dfa9a1d0624e2e3df745145100e9",
-      "pr": 0,
-      "version": "0.8.0085-zh.22",
-      "versionCode": 45,
-      "publishedAt": 1797680777000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-f42f0ee",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.8.0085-zh.22-test.f42f0ee.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-f42f0ee/DroidDeck-0.8.0085-zh.22-test.f42f0ee.apk",
-          "size": 112094217,
-          "sha256": "740d1a7ab15c898c4da2408c71762599f03fcf1e12313aa058732f702221ff88",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 45,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
