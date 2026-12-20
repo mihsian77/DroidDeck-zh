@@ -31,8 +31,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Stable releases are built from the newest green main build: download its signed APK
-      # (signed with the public testkey inside build.yml, same key as the original app).
+      # Stable releases are built from the newest green main build and signed by build.yml
+      # with this fork's release key, chaining from the AOSP testkey for upgrade compatibility.
       - name: Find newest successful main build
         id: find
         env:
@@ -132,7 +132,7 @@ jobs:
           - 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）
 
           ### 注意
-          - 签名用的是 AOSP 公共 testkey，和上游原版同一个，可以直接覆盖安装
+          - 签名由本仓 release key 完成，并带从 AOSP 公共 testkey 起头的 v3 轮换链；上游原版和本仓旧版可直接覆盖升级
           - GPU 兼容层与 add-on pack 未逐机型真机验证，详见 README「中文优化版」一节
           - 此为稳定版，安装前建议先备份旧版本"
           # Remove an older stable with the same tag if any, then publish as non-prerelease.
