@@ -228,7 +228,7 @@ jobs:
               "sha256": "${{ steps.upstream.outputs.proton_sha256 }}",
               "size": ${{ steps.upstream.outputs.proton_size }}
             },
-            "source": "The412Banner/winlator-contents"
+            "source": "Droid-Deck/DroidDeck-Components"
           }
           EOF
 
@@ -287,7 +287,7 @@ jobs:
               echo '- `proton.tar.zst`：Proton 兼容层，在 Proton 版本页导入'
               echo '- `data-packages.json`：上面几个包的版本和 sha256，给脚本用'
               echo
-              echo '> 数据包来自 The412Banner/winlator-contents，只做镜像分发，每天自动跟上游同步一次。'
+              echo '> 数据包来自 Droid-Deck/DroidDeck-Components，只做镜像分发，每天自动跟上游同步一次。'
               echo '> Steam 客户端不在里面，那个得 Valve 自己下，没法再分发。'
             } > /tmp/body.md
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file /tmp/body.md
