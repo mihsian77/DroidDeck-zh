@@ -3,23 +3,23 @@
   "sourceRepo": "mihsian77/DroidDeck-zh",
   "ciRepo": "mihsian77/DroidDeck-zh",
   "stable": {
-    "tag": "0.7.11-zh.20",
-    "title": "0.7.11-zh.20 (stable)",
-    "summary": "## 0.7.11-zh.20 (stable)\n\nSync upstream to f761e5f1d, with Chinese strings and CI fixes.\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名由本仓 release key 完成，并带从 AOSP 公共 testkey 起头的 v3 轮换链；…",
-    "commit": "73ae28292d3560f6f60dbc6de10abb04d620a52e",
+    "tag": "0.8.0085-zh.22",
+    "title": "0.8.0085-zh.22 (stable)",
+    "summary": "## 0.8.0085-zh.22 (stable)\n\n同步上游 0.8.0085（versionCode 22）并完成中文优化 0.8.0085-zh.22：补全启动兼容文案、重写中文优化版说明、修正签名说明、补编译 droiddeck-log-writer、更新上游同步自动化、数据包索引切换到官方 DroidDeck-Components。\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安…",
+    "commit": "11526adef2991c3ade307068e07c269f6cdb8258",
     "pr": 0,
-    "version": "0.7.11-zh.20",
-    "versionCode": 43,
-    "publishedAt": 1796356382000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.7.11-zh.20",
+    "version": "0.8.0085-zh.22",
+    "versionCode": 45,
+    "publishedAt": 1797800392000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.8.0085-zh.22",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.7.11-zh.20.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.7.11-zh.20/DroidDeck-0.7.11-zh.20.apk",
-        "size": 140527412,
-        "sha256": "51bb00a265b12b7d55fe768ca7c07dd95ffb4403dc748649ff78bed8db8bcf4a",
+        "name": "DroidDeck-0.8.0085-zh.22.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.8.0085-zh.22/DroidDeck-0.8.0085-zh.22.apk",
+        "size": 112102504,
+        "sha256": "458da317eb331d7daf6e443be2e16e4ee5edeaf3b3052e1c18c7d3ae07a252e7",
         "packageName": "com.droiddeck.launcher",
-        "versionCode": 43,
+        "versionCode": 45,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
       }
     }
