@@ -5555,4 +5555,9 @@
     <string name="companions_install_game_first">Install the game in Steam before turning on this companion</string>
     <string name="companions_install_package">Install companion</string>
     <string name="companions_view_on_steam">View on Steam</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="perf_graphics_memory_gb">%1$d GB</string>
+    <string name="perf_graphics_memory_limit">Graphics memory limit</string>
+    <string name="perf_graphics_memory_limit_hint">Every game in the session sees at most this much video memory, so games that size their textures by it use less RAM. Games can still use more if they need it. Applies from the next session.</string>
 </resources>
