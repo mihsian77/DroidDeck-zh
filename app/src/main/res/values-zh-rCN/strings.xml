@@ -5539,4 +5539,9 @@
 
     <string name="slayspire2_startup_workaround">尝试启动兼容方案</string>
     <string name="slayspire2_startup_workaround_hint">如果游戏在启动时退出，可尝试关闭屏幕阅读器支持后再启动。请检查并保存启动选项以使其生效。</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="perf_graphics_memory_gb">%1$d GB</string>
+    <string name="perf_graphics_memory_limit">Graphics memory limit</string>
+    <string name="perf_graphics_memory_limit_hint">Every game in the session sees at most this much video memory, so games that size their textures by it use less RAM. Games can still use more if they need it. Applies from the next session.</string>
 </resources>
