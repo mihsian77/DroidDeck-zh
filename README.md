@@ -27,6 +27,7 @@
 | GPU 兼容层 | MaliBridge、Venus、Xclipse 三条链路已编入并随包分发 |
 | Steam 区域预设 | 首次启动把下载区域设为 China - Shanghai，只写一次，不动已有配置 |
 | 中文输入 | 游戏会话里可以直接输入中文。桌面面板走合成器的 text-input 协议，其余入口走剪贴板加粘贴键（桌面模式 `Shift+Insert`，游戏模式 `Ctrl+V`），两条路径手感不同 |
+| 装机修复 | 设置页「修复」页签提供设备体检、一键安全清理和分步修复向导，并标出会阻断会话启动的项 |
 
 签名说明：APK 最终由本仓的 release key 签名，并带有从 AOSP 公共 testkey 起头、到本仓 release key 的 APK Signature Scheme v3 轮换链。Android 9+ 看到的是本仓 release key，Android 8 走旧 testkey 兼容路径；上游原版和本仓旧版可以直接覆盖升级。少数识别不了轮换链的设备若覆盖失败，再卸载后重装。
 
