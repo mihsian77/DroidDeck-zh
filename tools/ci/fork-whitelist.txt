@@ -29,9 +29,6 @@ app/src/main/java/com/droiddeck/launcher/session/SteamLogout.kt
 tools/linuxfs/overlay/etc/fonts/conf.d/99-zh-fallback.conf
 tools/linuxfs/overlay/usr/share/fonts/truetype/wqy/wqy-microhei.ttc
 
-# Proton 种子
-proton-seed.json
-
 # 英文词条基线（上游新增 key 由 pick-up-new-strings.py 单独补进来）
 app/src/main/res/values/strings.xml
 
