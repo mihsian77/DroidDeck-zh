@@ -29,7 +29,7 @@ import java.io.File
 import java.io.StringReader
 import java.util.zip.ZipFile
 
-// targetSdk 28 时 Robolectric 默认跑 API 28，旧 AtomicFile 不写 .new 临时文件；本类按上游的 API 34 行为跑。
+// 本仓已与上游一致升到 targetSdk 34，这里按 API 34 的 AtomicFile 行为验证。
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class PortsTest {

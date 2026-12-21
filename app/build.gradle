@@ -166,7 +166,7 @@ android {
     defaultConfig {
         applicationId "com.droiddeck.launcher"
         minSdkVersion 26
-        targetSdkVersion 28
+        targetSdkVersion 34
         versionCode 45
         versionName "0.8.0085-zh.22"
         buildConfigField "String", "BUILD_LABEL", "\"${escapedBuildLabel}\""
@@ -248,10 +248,6 @@ android {
             minifyEnabled false
             // No signing config here; signed in CI by sign.yml step.
         }
-    }
-
-    lint {
-        disable 'ExpiredTargetSdkVersion'
     }
 
     if (velaNpuDir && qairtJniLibs) sourceSets.main.jniLibs.srcDir(rootProject.file(qairtJniLibs))
