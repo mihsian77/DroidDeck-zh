@@ -95,6 +95,7 @@ import com.droiddeck.launcher.R
 internal enum class CheckState { OK, WARN, BUSY }
 
 private val OVERVIEW_TAB = SettingsSection.OVERVIEW.ordinal
+private val REPAIR_TAB = SettingsSection.REPAIR.ordinal
 private val PERFORMANCE_TAB = SettingsSection.PERFORMANCE.ordinal
 private val CONTROLLER_TAB = SettingsSection.CONTROLLER.ordinal
 private val GLASSES_TAB = SettingsSection.GLASSES.ordinal
@@ -452,6 +453,7 @@ internal fun SetupPanel(
                         SettingsGroup(stringResource(R.string.setup_runtime)) { runtimeCheck(false) }
                         SteamIntegrationGroup(s.integration, s.integrationFocus, a.onIntegration, a.onIntegrationAppInfo, a.onIntegrationLocation, collapsible = true)
                     }
+                    REPAIR_TAB -> RepairCenterPanel(s, a)
                     PERFORMANCE_TAB -> {
                         a.performancePanel { MemoryGroup(s, a, host, onPairWirelessDebugging) }
                     }

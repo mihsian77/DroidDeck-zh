@@ -8,6 +8,7 @@ import com.droiddeck.launcher.R
 
 internal enum class SettingsSection(val key: String, @StringRes val title: Int) {
     OVERVIEW("overview", R.string.setup_tab_overview),
+    REPAIR("repair", R.string.setup_tab_repair),
     PERFORMANCE("performance", R.string.setup_tab_performance),
     CONTROLLER("controller", R.string.setup_tab_controller),
     GLASSES("glasses", R.string.setup_tab_glasses),
@@ -77,6 +78,7 @@ internal object SettingsIndex {
         s(SettingsSection.OVERVIEW, R.string.setup_runtime, "ubuntu", "linux", "repair", "update"),
         s(SettingsSection.OVERVIEW, R.string.setup_limit, "phantom", "process", "killed", "background"),
         s(SettingsSection.OVERVIEW, R.string.setup_account, "steam", "login", "sign in"),
+        s(SettingsSection.REPAIR, R.string.repair_center_title, "repair", "health", "cache", "storage", "clean", "logs", "体检", "修复", "清理"),
 
         s(SettingsSection.PERFORMANCE, R.string.perf_override, "steam client cores", "cpu"),
         s(SettingsSection.PERFORMANCE, R.string.perf_game_cores, "cpu", "pin", "cores", "affinity"),
