@@ -5574,4 +5574,17 @@
     <string name="perf_graphics_memory_gb">%1$d GB</string>
     <string name="perf_graphics_memory_limit">Graphics memory limit</string>
     <string name="perf_graphics_memory_limit_hint">Every game in the session sees at most this much video memory, so games that size their textures by it use less RAM. Games can still use more if they need it. Applies from the next session.</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="bnet_dl_folder_access">Blizzard could not access the game folder (error 703). Check its permissions or choose a different folder.</string>
+    <string name="game_steam_offline_uncached">Steam is in offline mode and has not loaded %1$s yet. Go online in Steam once to play it.</string>
+    <string name="lsfg_npu_lower_flow">Not enough memory to start NPU frame generation. Try lowering the flow scale to %1$d%%. This may not reduce memory requirements.</string>
+    <string name="lsfg_npu_lower_resolution">Not enough memory to start NPU frame generation. Try lowering the game resolution.</string>
+    <string name="mode_suspend_never_confirm">Use Never</string>
+    <string name="mode_suspend_never_downloads">To finish a download, choose Native and turn on Keep downloads running instead.</string>
+    <string name="mode_suspend_never_warning">Games keep running with the screen off, even after you press power, so the device stays warm and the battery drains.</string>
+    <string name="session_end_inet_blocked">Android is blocking DroidDeck\'s network access, which also stops Steam\'s internal local connections. Allow network or mobile data access for DroidDeck in App info, then try again.</string>
+    <string name="setup_android_app_display">Android app screen</string>
+    <string name="setup_android_app_display_ask">Ask</string>
+    <string name="setup_android_app_display_hint">Uses the primary screen if no secondary screen is available.</string>
 </resources>
