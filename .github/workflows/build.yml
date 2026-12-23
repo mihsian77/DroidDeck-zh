@@ -760,9 +760,12 @@ jobs:
           set -o pipefail
           # python3 tools/release/runtime_inputs.py record  # skipped: x86 preloads not built
           ./gradlew assembleRelease --console=plain -PndkVersion="$NDK_VERSION" 2>&1 | tee /tmp/build.log
-          python3 tools/ci/check-apk-assets.py app/build/outputs/apk/release/app-release.apk
-          python3 tools/release/check_session_assets.py app/build/outputs/apk/release/app-release.apk
-          # python3 tools/release/runtime_inputs.py apk app/build/outputs/apk/release/app-release.apk  # skipped: x86 preloads not built
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
+          test -n "$APK" || { echo "::error::release APK not found"; exit 1; }
+          echo "Checking $APK"
+          python3 tools/ci/check-apk-assets.py "$APK"
+          python3 tools/release/check_session_assets.py "$APK"
+          # python3 tools/release/runtime_inputs.py apk "$APK"  # skipped: x86 preloads not built
 
       - name: Check the store engines' library
         run: |
