@@ -39,3 +39,14 @@ app/src/main/res/values-zh-rCN/strings.xml||简体中文资源
 # 我们对上游资源文件唯一的改动：game_zoom_hint 带 formatted="false"。
 # 上游写的是字面百分号，不标这个 aapt2 会判 non-positional format 直接失败；sync 会把它冲掉。
 app/src/main/res/values-ko/strings.xml|game_zoom_hint" formatted="false"|game_zoom_hint 的 formatted 属性（ko 是最先报错的语言）
+
+# 中文输入走剪贴板粘贴（拼音/汉字 evdev 表达不了）
+app/src/main/java/com/droiddeck/launcher/SessionActivity.kt|pasteViaGuestClipboard|主屏中文输入回退剪贴板粘贴
+app/src/main/java/com/droiddeck/launcher/input/PasteCoalescer.kt||粘贴批处理实现
+app/src/main/java/com/droiddeck/launcher/input/SessionClipboard.kt|fun offerToGuest|剪贴板发布接口
+app/src/main/java/com/droiddeck/launcher/ui/BottomDesktopPanel.kt|onUnmappableText = { text -> textFallback?.invoke(text) }|底部面板中文输入回退剪贴板
+app/src/main/java/com/droiddeck/launcher/ui/SecondScreenPresentation.kt|pasteViaGuestClipboard|副屏中文输入回退剪贴板
+
+# 所有会话共享子进程限制判断；Steam 会话按应用语言设 locale
+app/src/main/java/com/droiddeck/launcher/core/PhantomProcessLimit.kt|fun blocksSession(status: PhantomProcessStatus): Boolean|全会话子进程限制判断
+app/src/main/java/com/droiddeck/launcher/session/SessionService.kt|SessionState.mode == MODE_DESKTOP || SessionState.mode == MODE_STEAM|Steam 与桌面会话按应用语言设 locale
