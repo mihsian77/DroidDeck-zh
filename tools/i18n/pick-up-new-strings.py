@@ -327,14 +327,16 @@ def fill_zh(root, entries, new_keys, upstream_zh=None):
     for k in to_add:
         up_entry = (upstream_zh or {}).get(k)
         en_entry = entries[k]
+        translatable = not re.search(r'translatable\s*=\s*["\']false["\']', en_entry)
         up_inner = entry_inner(up_entry) if up_entry else None
         en_inner = entry_inner(en_entry)
-        if (up_entry and up_inner and en_inner is not None
+        if (translatable and up_entry and up_inner and en_inner is not None
                 and up_inner.strip() and up_inner.strip() != en_inner.strip()):
             chosen.append(up_entry)
         else:
             chosen.append(en_entry)
-            untranslated.append(k)
+            if translatable:
+                untranslated.append(k)
     if chosen:
         append_entries(zh_path, chosen)
     return to_add, skipped, untranslated
