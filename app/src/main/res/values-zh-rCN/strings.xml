@@ -5545,24 +5545,23 @@
     <string name="perf_graphics_memory_limit">显存上限</string>
     <string name="perf_graphics_memory_limit_hint">会话中的每个游戏最多只能看到这么多显存，按显存决定纹理的游戏会因此少占内存。游戏在需要时仍可使用更多。从下一次会话开始生效。</string>
 
-    <!-- 同步时补入的上游 key；mode_suspend_never_* 上游暂无中文，暂用英文 -->
     <string name="bnet_dl_folder_access">暴雪无法访问游戏文件夹（错误 703）。请检查其权限或选择其他文件夹。</string>
     <string name="game_steam_offline_uncached">Steam 处于离线模式，尚未加载 %1$s。请在 Steam 中联网一次后再玩。</string>
     <string name="lsfg_npu_lower_flow">NPU 补帧启动时内存不足。可尝试将光流比例降至 %1$d%%，但所需内存可能不会减少。</string>
     <string name="lsfg_npu_lower_resolution">可用内存不足，NPU 补帧未启动。建议尝试降低游戏分辨率。</string>
-    <string name="mode_suspend_never_confirm">Use Never</string>
-    <string name="mode_suspend_never_downloads">To finish a download, choose Native and turn on Keep downloads running instead.</string>
-    <string name="mode_suspend_never_warning">Games keep running with the screen off, even after you press power, so the device stays warm and the battery drains.</string>
+    <string name="mode_suspend_never_confirm">改用“从不”</string>
+    <string name="mode_suspend_never_downloads">要完成下载，请改选“原生”并开启“保持下载运行”。</string>
+    <string name="mode_suspend_never_warning">即使按下电源键，游戏仍会在关屏后继续运行，设备会保持发热并耗电。</string>
     <string name="session_end_inet_blocked">Android 正在阻止 DroidDeck 访问网络，这也会阻断 Steam 的内部本地连接。请在“应用信息”中允许 DroidDeck 使用网络或移动数据，然后重试。</string>
     <string name="setup_android_app_display">Android 应用屏幕</string>
     <string name="setup_android_app_display_ask">询问</string>
     <string name="setup_android_app_display_hint">没有可用的副屏幕时使用主屏幕。</string>
 
     <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
-    <string name="apps_move">Move</string>
-    <string name="apps_move_done">Done</string>
-    <string name="apps_move_hint">Drag tiles, or A to pick one up and the D-pad to move it</string>
-    <string name="apps_sort_custom">Custom</string>
+    <string name="apps_move">移动</string>
+    <string name="apps_move_done">完成</string>
+    <string name="apps_move_hint">拖动磁贴，或按 A 拾取后用方向键移动</string>
+    <string name="apps_sort_custom">自定义</string>
     <string name="cmgr_recovery_mismatch">无法确认此下载内容与所选软件包一致。请先清除该游戏的单独设置或还原原始组件，再下载替换文件。</string>
     <string name="cmgr_saved_session">即时存档可能仍在使用这些文件。请载入每个即时存档，在游戏内存档后退出会话，然后重试。</string>
     <string name="ctrl_rumble_left_max">左马达最大值</string>
@@ -5584,7 +5583,7 @@
     <string name="drawer_crt_guest">Guest Advanced</string>
     <string name="drawer_crt_hyllian">Hyllian</string>
     <string name="drawer_crt_lcd">掌机 LCD</string>
-    <string name="drawer_crt_lottes">Lottes Mask</string>
+    <string name="drawer_crt_lottes">Lottes 遮罩</string>
     <string name="drawer_crt_new_pixie">New Pixie</string>
     <string name="drawer_crt_pvm">Sony PVM</string>
     <string name="drawer_desktop_keyboard">桌面文本框默认打开</string>
