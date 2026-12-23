@@ -24,7 +24,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Fan off on DroidDeck's menus | Settings › Performance (`droiddeck://settings/performance`) | fan, noise, redmagic, game space, cooling |
 | Lighter Steam interface | Settings › Performance (`droiddeck://settings/performance`) | blur, animations, big picture, slow, mali |
 | Pause downloads while you use the controls | Settings › Performance (`droiddeck://settings/performance`) | downloads, big picture, slow, lag |
-| Compile shaders | Settings › Performance (`droiddeck://settings/performance`) | shader, compile, precompile, pre-compile, prepare, fossilize, cache, stutter |
+| Prepare shaders | Settings › Performance (`droiddeck://settings/performance`) | shader, compile, precompile, pre-compile, prepare, fossilize, cache, stutter |
 | Clear cached apps before a session | Settings › Performance (`droiddeck://settings/performance`) | memory, ram, crash, sleep, killed |
 | Background apps during a session | Settings › Performance (`droiddeck://settings/performance`) | memory, ram, background apps |
 | Turnip: sysmem rendering | Settings › Performance (`droiddeck://settings/performance`) |  |
