@@ -118,6 +118,10 @@ object PhantomProcessLimit {
         status != PhantomProcessStatus.NOT_APPLICABLE && status != PhantomProcessStatus.DISABLED &&
             status != PhantomProcessStatus.UNCOUNTED
 
+    /** 旧调用名，保留给上游文件和旧测试。 */
+    @Suppress("DEPRECATION")
+    fun blocksSteam(status: PhantomProcessStatus): Boolean = blocksSession(status)
+
     fun title(context: Context, status: PhantomProcessStatus): String = context.getString(when (status) {
         PhantomProcessStatus.ENABLED -> R.string.phantom_title_on
         PhantomProcessStatus.UNSET -> R.string.phantom_title_unset
