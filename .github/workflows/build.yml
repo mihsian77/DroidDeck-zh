@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  PRELOAD_CACHE_VERSION: v8
+  PRELOAD_CACHE_VERSION: v9
 
 jobs:
   xbox:
@@ -267,38 +267,18 @@ jobs:
         uses: actions/cache@v4
         with:
           path: app/src/main/assets/linuxfs
-          key: preloads-${{ env.PRELOAD_CACHE_VERSION }}-${{ hashFiles('app/src/main/cpp/fakeinput_steam.cpp', 'app/src/main/cpp/adrenotools/src/hook/kgsl.h', 'tools/quest/*', 'tools/linuxfs/preload/*.c', 'tools/linuxfs/build-x86-preloads.sh', 'tools/linuxfs/fex/*', 'tools/linuxfs/clipboard/*.c', 'tools/linuxfs/log-writer/*.c', 'tools/linuxfs/ssbs/*.c', 'tools/proot/fastpath/*.c', 'tools/linuxfs/overlay/usr/local/bin/*', 'tools/linuxfs/overlay/usr/bin/**', 'tools/linuxfs/overlay/usr/share/fonts/**', 'tools/linuxfs/overlay/etc/fonts/**', 'tools/linuxfs/overlay/usr/lib/locale/**', 'tools/linuxfs/desktop/*', 'tools/gamescope/release.env', 'tools/wlroots/release.env', 'tools/linuxfs/uruntime.env', 'tools/linuxfs/licenses/*', 'tools/mangoapp/*', 'tools/msitools/**', 'tools/comet/**', 'tools/xbox/**', 'tools/linuxfs/debian-image.env', 'tools/vr/**') }}
+          key: preloads-${{ env.PRELOAD_CACHE_VERSION }}-${{ hashFiles('app/src/main/cpp/fakeinput_steam.cpp', 'app/src/main/cpp/adrenotools/src/hook/kgsl.h', 'tools/quest/*', 'tools/linuxfs/preload/*.c', 'tools/linuxfs/build-x86-preloads.sh', 'tools/linuxfs/fex/*', 'tools/linuxfs/clipboard/*.c', 'tools/linuxfs/log-writer/*.c', 'tools/linuxfs/ssbs/*.c', 'tools/proot/fastpath/*.c', 'tools/components/build-arm64-preloads.sh', 'tools/nativeguest/**', 'tools/linuxfs/overlay/usr/local/bin/*', 'tools/linuxfs/overlay/usr/bin/**', 'tools/linuxfs/overlay/usr/share/fonts/**', 'tools/linuxfs/overlay/etc/fonts/**', 'tools/linuxfs/overlay/usr/lib/locale/**', 'tools/linuxfs/overlay/usr/share/drirc.d/*', 'tools/linuxfs/desktop/*', 'tools/ime/**', 'tools/gamescope/release.env', 'tools/wlroots/release.env', 'tools/linuxfs/uruntime.env', 'tools/linuxfs/licenses/*', 'tools/mangoapp/*', 'tools/msitools/**', 'tools/comet/**', 'tools/xbox/**', 'tools/linuxfs/debian-image.env', 'tools/vr/**') }}
 
-      - name: Build libfakeinput.so and libblsession.so (glibc aarch64)
+      - name: Build the ARM64 preloads and session helpers (glibc aarch64)
         if: steps.preloads.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
           sudo apt-get -o Dir::Etc::sourcelist=sources.list.d/ubuntu.sources \
             -o Dir::Etc::sourceparts=- -o Acquire::Retries=3 update -qq
-          sudo apt-get install -y -qq gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libvulkan1 mesa-vulkan-drivers >/dev/null
+          sudo apt-get install -y -qq gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libvulkan1 mesa-vulkan-drivers rpm2cpio cpio >/dev/null
           D=app/src/main/assets/linuxfs
           mkdir -p "$D"
-          aarch64-linux-gnu-g++ -shared -fPIC -O2 -Wall -Wno-attributes -Wno-nonnull-compare \
-            -pthread -std=c++17 -static-libstdc++ -static-libgcc -Wl,--exclude-libs,ALL \
-            -o "$D/libfakeinput.so" app/src/main/cpp/fakeinput_steam.cpp -ldl
-          aarch64-linux-gnu-strip --strip-unneeded "$D/libfakeinput.so"
-          aarch64-linux-gnu-gcc -shared -fPIC -O2 -Wall -pthread \
-            -o "$D/libblsession.so" tools/linuxfs/preload/*.c -ldl
-          aarch64-linux-gnu-strip --strip-unneeded "$D/libblsession.so"
-          aarch64-linux-gnu-gcc -shared -fPIC -O2 -Wall -pthread \
-            -o "$D/libblfastpath.so" tools/proot/fastpath/fastpath.c -ldl
-          aarch64-linux-gnu-strip --strip-unneeded "$D/libblfastpath.so"
-          aarch64-linux-gnu-gcc -shared -fPIC -O2 -Wall -nostdlib -ffreestanding -fno-stack-protector \
-            -fno-tree-loop-distribute-patterns -Wl,-z,defs -o "$D/libblaudit.so" tools/proot/fastpath/audit.c
-          aarch64-linux-gnu-strip --strip-unneeded "$D/libblaudit.so"
-          aarch64-linux-gnu-gcc -shared -fPIC -O2 -Wall -pthread \
-            -o "$D/libssbs.so" tools/linuxfs/ssbs/ssbs_adapter.c -ldl
-          aarch64-linux-gnu-strip --strip-unneeded "$D/libssbs.so"
-          mkdir -p "$D/usr/local/bin"
-          aarch64-linux-gnu-gcc -O2 -Wall -Wextra -o "$D/usr/local/bin/droiddeck-clipboard" tools/linuxfs/clipboard/clipboard.c -ldl
-          aarch64-linux-gnu-strip --strip-unneeded "$D/usr/local/bin/droiddeck-clipboard"
-          aarch64-linux-gnu-gcc -O2 -Wall -Wextra -o "$D/usr/local/bin/droiddeck-log-writer" tools/linuxfs/log-writer/log_writer.c
-          aarch64-linux-gnu-strip --strip-unneeded "$D/usr/local/bin/droiddeck-log-writer"
+          bash tools/components/build-arm64-preloads.sh "$D"
           VK_INCLUDE=$(ls -d "${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:-$ANDROID_NDK_ROOT}}"/toolchains/llvm/prebuilt/*/sysroot/usr/include | head -1) \
             tools/vr/build.sh --native "$D/usr/local/lib/droiddeck-vr"
           for script in tools/linuxfs/overlay/usr/local/bin/droiddeck-* tools/linuxfs/overlay/usr/local/bin/steam-compatibility; do
@@ -307,10 +287,15 @@ jobs:
           for f in tools/linuxfs/overlay/usr/bin/* tools/linuxfs/overlay/usr/bin/steamos-polkit-helpers/*; do
             [ -f "$f" ] && install -Dm644 "$f" "$D/${f#tools/linuxfs/overlay/}"
           done
+          for f in tools/linuxfs/overlay/usr/share/drirc.d/*; do
+            [ -f "$f" ] && install -Dm644 "$f" "$D/usr/share/drirc.d/$(basename "$f")"
+          done
           # CJK font, fontconfig fallback and zh_CN locale (zh overlay); base images ship none.
           for f in $(cd tools/linuxfs/overlay && find usr/share/fonts etc/fonts usr/lib/locale -type f 2>/dev/null); do
             install -Dm644 "tools/linuxfs/overlay/$f" "$D/$f"
           done
+          mkdir -p app/build/ime-packages
+          python3 tools/ime/prepare.py --packages app/build/ime-packages --download --output "$D"
           if [ -f tools/gamescope/release.env ]; then
             . tools/gamescope/release.env
             curl -fsSL --retry 3 -o gamescope.tzst "https://github.com/${GAMESCOPE_REPO:-${GITHUB_REPOSITORY}}/releases/download/${GAMESCOPE_TAG}/gamescope.tzst"
@@ -775,7 +760,8 @@ jobs:
           set -o pipefail
           # python3 tools/release/runtime_inputs.py record  # skipped: x86 preloads not built
           ./gradlew assembleRelease --console=plain -PndkVersion="$NDK_VERSION" 2>&1 | tee /tmp/build.log
-          # python3 tools/release/check_session_assets.py app/build/outputs/apk/release/app-release.apk  # skipped: unsigned APK
+          python3 tools/ci/check-apk-assets.py app/build/outputs/apk/release/app-release.apk
+          python3 tools/release/check_session_assets.py app/build/outputs/apk/release/app-release.apk
           # python3 tools/release/runtime_inputs.py apk app/build/outputs/apk/release/app-release.apk  # skipped: x86 preloads not built
 
       - name: Check the store engines' library

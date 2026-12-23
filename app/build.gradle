@@ -265,8 +265,9 @@ android {
             useLegacyPackaging = true
             keepDebugSymbols += ['**/libdroiddeck_tegra_*.so']
             pickFirsts += ['**/libtermux.so']
-            // Shipped in the proot and tracking packs (tools/packs) and run or loaded from there.
-            excludes += ['**/libproot.so', '**/libproot-loader.so', '**/libopencv_java4.so', '**/libmediapipe_tasks_jni.so']
+            // The proot binary ships in its pack; the loader must stay in the APK: targetSdk 29+
+            // only allows executing app libraries, not files copied into app data.
+            excludes += ['**/libproot.so', '**/libopencv_java4.so', '**/libmediapipe_tasks_jni.so']
         }
     }
 
@@ -327,23 +328,26 @@ if (vitureSdkDir) {
     tasks.named('preBuild').configure { dependsOn(stageVitureNotices) }
 }
 
-def stageSessionScripts = tasks.register('stageSessionScripts', Copy) {
-    from(rootProject.file('tools/linuxfs/overlay')) {
-        include 'usr/local/bin/droiddeck-*', 'usr/local/bin/steam-compatibility', 'usr/bin/**',
-                'usr/share/fonts/**', 'etc/fonts/**', 'usr/lib/locale/**'
-    }
-    into(layout.projectDirectory.dir('src/main/assets/linuxfs'))
+def stageSessionScripts = tasks.register('stageSessionScripts', Exec) {
+    workingDir rootProject.projectDir
+    commandLine pythonExecutable, 'tools/release/check_session_assets.py', '--stage'
 }
 tasks.named('preBuild').configure { dependsOn(stageSessionScripts) }
 
+def maliXwaylandPin = new groovy.json.JsonSlurper().parse(rootProject.file('tools/mali-xwayland/release.json')).sha256
+def maliXwaylandZip = rootProject.layout.buildDirectory.file("mali-xwayland/${maliXwaylandPin}/mali-xwayland-arm64.zip")
 def runtimeAssetsDir = layout.buildDirectory.dir('runtimeAssets')
 def stageRuntimeAssets = tasks.register('stageRuntimeAssets', Sync) {
     dependsOn(stageSessionScripts)
     from(layout.projectDirectory.dir('src/main/assets')) { exclude 'pulseaudio.tzst' }
     from(rootProject.file('tools/linuxfs/innoextract'))
-    from(rootProject.file('tools')) { include 'droiddeckctl', 'adb_device.py', 'proot_profile.py'; into('agent/ctl') }
+    from(rootProject.file('tools')) { include 'droiddeckctl', 'droiddeck-scenario', 'adb_device.py', 'device_reservation.py', 'proot_profile.py'; into('agent/ctl') }
+    from(rootProject.file('tools/agent/AGENTS.md')) { into('agent/ctl') }
     from(rootProject.file('docs/agent-control.md')) { into('agent/ctl') }
+    from(rootProject.file('tools/agent/skills')) { into('agent/skills') }
     from(layout.buildDirectory.dir('prepared-assets'))
+    // stageSessionScripts downloads and verifies the archive before this sync.
+    from(zipTree(maliXwaylandZip))
     into(runtimeAssetsDir)
 }
 android.sourceSets.main.assets.setSrcDirs([runtimeAssetsDir])
