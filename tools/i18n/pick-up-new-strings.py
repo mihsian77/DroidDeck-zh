@@ -304,8 +304,9 @@ def fill_zh(root, entries, new_keys, upstream_zh=None):
     补入并标记待译。只补英文侧不动中文侧的话，check-strings 会一直报
     「英文有、中文没有」，同步流水线就卡死在这一步。
 
-    返回 (已补, 已在其他分文件跳过, 暂用英文的 key)。其他分文件里已有的 key
-    不能再写进 strings.xml，同名资源跨文件重复定义 aapt 会直接报 duplicate。
+    返回 (已补, 已在其他分文件跳过, 暂用英文的 key, 采用上游中文的 key)。
+    其他分文件里已有的 key 不能再写进 strings.xml，同名资源跨文件重复定义
+    aapt 会直接报 duplicate。
     """
     zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN/strings.xml")
     if not os.path.exists(zh_path):
@@ -323,6 +324,7 @@ def fill_zh(root, entries, new_keys, upstream_zh=None):
     to_add = [k for k in new_keys if k not in have and k not in other]
     skipped = [k for k in new_keys if k in other]
     untranslated = []
+    adopted = []
     chosen = []
     for k in to_add:
         up_entry = (upstream_zh or {}).get(k)
@@ -333,13 +335,14 @@ def fill_zh(root, entries, new_keys, upstream_zh=None):
         if (translatable and up_entry and up_inner and en_inner is not None
                 and up_inner.strip() and up_inner.strip() != en_inner.strip()):
             chosen.append(up_entry)
+            adopted.append(k)
         else:
             chosen.append(en_entry)
             if translatable:
                 untranslated.append(k)
     if chosen:
         append_entries(zh_path, chosen)
-    return to_add, skipped, untranslated
+    return to_add, skipped, untranslated, adopted
 
 
 def repatch_resources(root):
@@ -417,9 +420,9 @@ def main():
                 local_entries.setdefault(m.group(2), m.group(0))
         upstream_zh = upstream_zh_entries(args.ref)
         zh_gap = sorted(set(local_entries) - zh_keys(root))
-        filled, skipped, untranslated = fill_zh(root, local_entries, zh_gap, upstream_zh)
-        translated = len(filled) - len(untranslated)
-        print(f"补入 {len(filled)} 个中文缺口（{translated} 条采用上游中文，{len(untranslated)} 条暂用英文原文）")
+        filled, skipped, untranslated, adopted = fill_zh(root, local_entries, zh_gap, upstream_zh)
+        print(f"补入 {len(filled)} 个中文缺口（{len(adopted)} 条采用上游中文，"
+              f"{len(untranslated)} 条待译，{len(filled) - len(adopted) - len(untranslated)} 条不可翻译）")
         if skipped:
             print(f"已在其他中文分文件、跳过不补：{', '.join(sorted(skipped))}")
         synced = sync_existing_zh(root, local_entries, upstream_zh)
