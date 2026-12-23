@@ -4167,7 +4167,7 @@
     <string name="agent_action_prepare">预编译</string>
     <string name="agent_action_sign_in">登录</string>
     <string name="agent_attach">添加附件</string>
-    <string name="agent_channel_name">Agent</string>
+    <string name="agent_channel_name">智能体</string>
     <string name="agent_connection_off">无线调试连不上，点“配对”会打开它</string>
     <string name="agent_empty">可以问它游戏为什么起不来、让它解释日志，或者让它改 DroidDeck 并在这台设备上直接试。</string>
     <string name="agent_exited">%1$s 已结束（退出码 %2$d）</string>
@@ -4199,7 +4199,7 @@
     <string name="agent_plan_hint">只给方案，不动任何东西</string>
     <string name="agent_plan_short">方案</string>
     <string name="agent_prepare_progress">编译中 · %1$d%% · 还剩约 %2$s</string>
-    <string name="agent_process_agent">AGENT</string>
+    <string name="agent_process_agent">智能体</string>
     <string name="agent_process_stop">停止</string>
     <string name="agent_processes">进程</string>
     <string name="agent_processes_empty">Linux 里没有正在运行的进程</string>
@@ -5540,21 +5540,21 @@
     <string name="slayspire2_startup_workaround">尝试启动兼容方案</string>
     <string name="slayspire2_startup_workaround_hint">如果游戏在启动时退出，可尝试关闭屏幕阅读器支持后再启动。请检查并保存启动选项以使其生效。</string>
 
-    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <!-- 同步时补入的上游 key；中文采用上游 zh-rCN 译文 -->
     <string name="perf_graphics_memory_gb">%1$d GB</string>
-    <string name="perf_graphics_memory_limit">Graphics memory limit</string>
-    <string name="perf_graphics_memory_limit_hint">Every game in the session sees at most this much video memory, so games that size their textures by it use less RAM. Games can still use more if they need it. Applies from the next session.</string>
+    <string name="perf_graphics_memory_limit">显存上限</string>
+    <string name="perf_graphics_memory_limit_hint">会话中的每个游戏最多只能看到这么多显存，按显存决定纹理的游戏会因此少占内存。游戏在需要时仍可使用更多。从下一次会话开始生效。</string>
 
-    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
-    <string name="bnet_dl_folder_access">Blizzard could not access the game folder (error 703). Check its permissions or choose a different folder.</string>
-    <string name="game_steam_offline_uncached">Steam is in offline mode and has not loaded %1$s yet. Go online in Steam once to play it.</string>
-    <string name="lsfg_npu_lower_flow">Not enough memory to start NPU frame generation. Try lowering the flow scale to %1$d%%. This may not reduce memory requirements.</string>
-    <string name="lsfg_npu_lower_resolution">Not enough memory to start NPU frame generation. Try lowering the game resolution.</string>
+    <!-- 同步时补入的上游 key；mode_suspend_never_* 上游暂无中文，暂用英文 -->
+    <string name="bnet_dl_folder_access">暴雪无法访问游戏文件夹（错误 703）。请检查其权限或选择其他文件夹。</string>
+    <string name="game_steam_offline_uncached">Steam 处于离线模式，尚未加载 %1$s。请在 Steam 中联网一次后再玩。</string>
+    <string name="lsfg_npu_lower_flow">NPU 补帧启动时内存不足。可尝试将光流比例降至 %1$d%%，但所需内存可能不会减少。</string>
+    <string name="lsfg_npu_lower_resolution">可用内存不足，NPU 补帧未启动。建议尝试降低游戏分辨率。</string>
     <string name="mode_suspend_never_confirm">Use Never</string>
     <string name="mode_suspend_never_downloads">To finish a download, choose Native and turn on Keep downloads running instead.</string>
     <string name="mode_suspend_never_warning">Games keep running with the screen off, even after you press power, so the device stays warm and the battery drains.</string>
-    <string name="session_end_inet_blocked">Android is blocking DroidDeck\'s network access, which also stops Steam\'s internal local connections. Allow network or mobile data access for DroidDeck in App info, then try again.</string>
-    <string name="setup_android_app_display">Android app screen</string>
-    <string name="setup_android_app_display_ask">Ask</string>
-    <string name="setup_android_app_display_hint">Uses the primary screen if no secondary screen is available.</string>
+    <string name="session_end_inet_blocked">Android 正在阻止 DroidDeck 访问网络，这也会阻断 Steam 的内部本地连接。请在“应用信息”中允许 DroidDeck 使用网络或移动数据，然后重试。</string>
+    <string name="setup_android_app_display">Android 应用屏幕</string>
+    <string name="setup_android_app_display_ask">询问</string>
+    <string name="setup_android_app_display_hint">没有可用的副屏幕时使用主屏幕。</string>
 </resources>

@@ -40,6 +40,77 @@ def git_show(ref, path):
     return subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
 
 
+def upstream_zh_entries(ref):
+    """Collect upstream zh-rCN string entries across strings.xml and split files."""
+    names = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", ref, "app/src/main/res/values-zh-rCN"],
+        text=True,
+    ).splitlines()
+    entries = {}
+    for name in names:
+        if not name.endswith(".xml"):
+            continue
+        for m in ENTRY_RE.finditer(git_show(ref, name)):
+            entries.setdefault(m.group(2), m.group(0))
+    return entries
+
+
+def entry_inner(entry):
+    """Return the XML body between the resource tags, or None for self-closing tags."""
+    m = re.match(r'<(string|plurals)\s+name="([^"]+)"[^>]*?(/>|>(.*?)</\1\s*>)\s*$', entry.strip(), re.S)
+    if not m:
+        return None
+    return m.group(4) if not m.group(3).endswith('/>') else ''
+
+
+def replace_entry_body(text, key, new_inner):
+    for m in ENTRY_RE.finditer(text):
+        if m.group(2) != key:
+            continue
+        entry = m.group(0)
+        if entry.rstrip().endswith('/>'):
+            continue
+        open_end = entry.find('>') + 1
+        close_start = entry.rfind('</')
+        updated = entry[:open_end] + new_inner + entry[close_start:]
+        return text[:m.start()] + updated + text[m.end():], True
+    return text, False
+
+
+def sync_existing_zh(root, local_entries, upstream_zh):
+    """Replace existing English placeholders with upstream's Chinese translation.
+
+    Brand names and placeholders legitimately stay identical in both locales, so only
+    touch a local zh entry when it equals the English source and upstream zh actually
+    differs from the English source.
+    """
+    zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN/strings.xml")
+    if not os.path.exists(zh_path):
+        return []
+    text = open(zh_path, encoding="utf-8").read()
+    local_zh = {}
+    for m in ENTRY_RE.finditer(text):
+        local_zh.setdefault(m.group(2), m.group(0))
+    replaced = []
+    for key, zh_entry in local_zh.items():
+        en_entry = local_entries.get(key)
+        up_entry = upstream_zh.get(key)
+        if not en_entry or not up_entry:
+            continue
+        zh_inner, en_inner, up_inner = entry_inner(zh_entry), entry_inner(en_entry), entry_inner(up_entry)
+        if zh_inner is None or en_inner is None or up_inner is None:
+            continue
+        if (not up_inner.strip() or zh_inner.strip() != en_inner.strip()
+                or up_inner.strip() == en_inner.strip()):
+            continue
+        text, changed = replace_entry_body(text, key, up_inner)
+        if changed:
+            replaced.append(key)
+    if replaced:
+        open(zh_path, "w", encoding="utf-8").write(text)
+    return replaced
+
+
 def local_keys(root):
     keys = set()
     for path in glob.glob(os.path.join(root, "app/src/main/res/values/*.xml")):
@@ -226,16 +297,15 @@ def zh_report(root):
     return gaps, elsewhere
 
 
-def fill_zh(root, entries, new_keys):
-    """把缺口按英文原文补进 values-zh-rCN/strings.xml。
+def fill_zh(root, entries, new_keys, upstream_zh=None):
+    """补全 values-zh-rCN/strings.xml 的缺口。
 
-    只补英文侧不动中文侧的话，check-strings 会一直报「英文有、中文没有」，
-    同步流水线就卡死在这一步。补英文原文不算翻译，条目带标记注释，配合
-    --zh-report 的清单后续精翻；补进来的是同一条 entry 原文，占位符集合
-    自然一致，运行时 String.format 不会因为少参数崩。
+    上游维护了 zh-rCN 译文时直接采用上游中文条目；上游也没翻的才按英文原文
+    补入并标记待译。只补英文侧不动中文侧的话，check-strings 会一直报
+    「英文有、中文没有」，同步流水线就卡死在这一步。
 
-    返回 (已补, 已在其他分文件跳过)。其他分文件里已有的 key 不能再写进
-    strings.xml，同名资源跨文件重复定义 aapt 会直接报 duplicate。
+    返回 (已补, 已在其他分文件跳过, 暂用英文的 key)。其他分文件里已有的 key
+    不能再写进 strings.xml，同名资源跨文件重复定义 aapt 会直接报 duplicate。
     """
     zh_path = os.path.join(root, "app/src/main/res/values-zh-rCN/strings.xml")
     if not os.path.exists(zh_path):
@@ -252,9 +322,22 @@ def fill_zh(root, entries, new_keys):
         other |= set(re.findall(r'name="([^"]+)"', open(path, encoding="utf-8").read()))
     to_add = [k for k in new_keys if k not in have and k not in other]
     skipped = [k for k in new_keys if k in other]
-    if to_add:
-        append_entries(zh_path, [entries[k] for k in to_add])
-    return to_add, skipped
+    untranslated = []
+    chosen = []
+    for k in to_add:
+        up_entry = (upstream_zh or {}).get(k)
+        en_entry = entries[k]
+        up_inner = entry_inner(up_entry) if up_entry else None
+        en_inner = entry_inner(en_entry)
+        if (up_entry and up_inner and en_inner is not None
+                and up_inner.strip() and up_inner.strip() != en_inner.strip()):
+            chosen.append(up_entry)
+        else:
+            chosen.append(en_entry)
+            untranslated.append(k)
+    if chosen:
+        append_entries(zh_path, chosen)
+    return to_add, skipped, untranslated
 
 
 def repatch_resources(root):
@@ -278,7 +361,7 @@ def main():
     parser.add_argument("--zh-report", action="store_true",
                         help="只列出待翻译的条目，不改任何文件")
     parser.add_argument("--fill-zh", action="store_true",
-                        help="缺口同时按英文原文补进 values-zh-rCN/strings.xml，并输出待译清单")
+                        help="补全 values-zh-rCN/strings.xml：优先采用上游中文，缺译才用英文原文并输出待译清单")
     args = parser.parse_args()
 
     root = args.root
@@ -330,14 +413,19 @@ def main():
             text = open(path, encoding="utf-8").read()
             for m in ENTRY_RE.finditer(text):
                 local_entries.setdefault(m.group(2), m.group(0))
+        upstream_zh = upstream_zh_entries(args.ref)
         zh_gap = sorted(set(local_entries) - zh_keys(root))
-        filled, skipped = fill_zh(root, local_entries, zh_gap)
-        print(f"补入 {len(filled)} 个中文缺口（英文原文 + 待译标记）")
+        filled, skipped, untranslated = fill_zh(root, local_entries, zh_gap, upstream_zh)
+        translated = len(filled) - len(untranslated)
+        print(f"补入 {len(filled)} 个中文缺口（{translated} 条采用上游中文，{len(untranslated)} 条暂用英文原文）")
         if skipped:
             print(f"已在其他中文分文件、跳过不补：{', '.join(sorted(skipped))}")
-        if filled:
-            print(f"::warning::其中 {len(filled)} 个还没有中文翻译，需要补 values-zh-rCN")
-            for k in filled:
+        synced = sync_existing_zh(root, local_entries, upstream_zh)
+        if synced:
+            print(f"更新已有英文占位为上游中文 {len(synced)} 条：{', '.join(sorted(synced))}")
+        if untranslated:
+            print(f"::warning::其中 {len(untranslated)} 个还没有中文翻译，需要补 values-zh-rCN")
+            for k in untranslated:
                 print(f"  待翻译: {k}")
     repatch_resources(root)
     return 0
