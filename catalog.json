@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-6f4aa2b",
-    "title": "测试包 6f4aa2b",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：build: 升级到 0.8.0085-zh.23 / versionCode 46\n\n版本：0.8.0085-zh.23（6f4aa2b）\n文件名带 -test.6f4aa2b，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "6f4aa2b3482b087a15c368ee59c02eda85e6a5dc",
+    "tag": "test-456f80c",
+    "title": "测试包 456f80c",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix(session): 恢复上游 TZ 与 WINE_HOST_TZ 环境变量\n\n版本：0.8.0085-zh.23（456f80c）\n文件名带 -test.456f80c，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "456f80c656a852b43c6d8e805f817a3304a4568f",
     "pr": 0,
     "version": "0.8.0085-zh.23",
     "versionCode": 46,
-    "publishedAt": 1797824714000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-6f4aa2b",
+    "publishedAt": 1798051441000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-456f80c",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.8.0085-zh.23-test.6f4aa2b.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-6f4aa2b/DroidDeck-0.8.0085-zh.23-test.6f4aa2b.apk",
-        "size": 112250257,
-        "sha256": "4501be6a6439386fbafb7c2e85aadb021dca7c952a63adf20d69d662dcbf53a6",
+        "name": "DroidDeck-0.8.0085-zh.23-test.456f80c.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-456f80c/DroidDeck-0.8.0085-zh.23-test.456f80c.apk",
+        "size": 122523337,
+        "sha256": "7e93fbc133ccb4dcbb8357906139b4b2ade04b67ea0475a1d66b1a3fc700a221",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 46,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-456f80c",
+      "title": "测试包 456f80c",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：fix(session): 恢复上游 TZ 与 WINE_HOST_TZ 环境变量\n\n版本：0.8.0085-zh.23（456f80c）\n文件名带 -test.456f80c，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "456f80c656a852b43c6d8e805f817a3304a4568f",
+      "pr": 0,
+      "version": "0.8.0085-zh.23",
+      "versionCode": 46,
+      "publishedAt": 1798051441000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-456f80c",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.8.0085-zh.23-test.456f80c.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-456f80c/DroidDeck-0.8.0085-zh.23-test.456f80c.apk",
+          "size": 122523337,
+          "sha256": "7e93fbc133ccb4dcbb8357906139b4b2ade04b67ea0475a1d66b1a3fc700a221",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 46,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-6f4aa2b",
       "title": "测试包 6f4aa2b",
@@ -66,28 +88,6 @@
           "sha256": "4501be6a6439386fbafb7c2e85aadb021dca7c952a63adf20d69d662dcbf53a6",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 46,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-11526ad",
-      "title": "测试包 11526ad",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：ci(data): 数据包索引改用官方 Components 源\n\n版本：0.8.0085-zh.22（11526ad）\n文件名带 -test.11526ad，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "11526adef2991c3ade307068e07c269f6cdb8258",
-      "pr": 0,
-      "version": "0.8.0085-zh.22",
-      "versionCode": 45,
-      "publishedAt": 1797799810000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-11526ad",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.8.0085-zh.22-test.11526ad.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-11526ad/DroidDeck-0.8.0085-zh.22-test.11526ad.apk",
-          "size": 112102504,
-          "sha256": "458da317eb331d7daf6e443be2e16e4ee5edeaf3b3052e1c18c7d3ae07a252e7",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 45,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
         }
       }
