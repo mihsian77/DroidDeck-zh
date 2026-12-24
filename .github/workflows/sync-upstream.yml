@@ -22,8 +22,10 @@ jobs:
   sync:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # 白名单文件清单只有一份，在 tools/ci/fork-whitelist.txt。冲突处理和漂移检查
-    # 都读它，不再各维护一份。
+    # 三份清单，都在 tools/ci/ 下：
+    # - fork-whitelist.txt：冲突保留 ours（fork-only / 确认整文件保留）
+    # - fork-protected.txt：共享高风险文件，冲突时停止同步，人工三方合并
+    # - docs-allowlist.txt：docs/development 允许保留的文档
     steps:
       - uses: actions/checkout@v4
         with:
@@ -114,11 +116,31 @@ jobs:
           else
             echo "merge_status=conflict" >> "$GITHUB_OUTPUT"
             git diff --name-only --diff-filter=U > /tmp/conflict-files.txt || true
+            : > /tmp/protected-conflicts.txt
             # Auto-resolve conflicts:
-            # - Our modified feature files: keep ours (we added features upstream doesn't have)
+            # - docs/development：允许清单内取上游；清单外直接删除（文档清理守卫）
+            # - fork-protected：共享高风险文件，停止同步等人工合并
+            # - fork-whitelist：保留 ours（fork-only / 确认整文件保留）
             # - Translation files: keep ours (we have more complete Chinese)
             # - Other files: take upstream version
             while IFS= read -r file; do
+              if [[ "$file" == docs/development/* ]]; then
+                if grep -qxF "$file" tools/ci/docs-allowlist.txt 2>/dev/null; then
+                  git checkout --theirs "$file" 2>/dev/null || true
+                  echo "RESOLVED (docs allowlist - theirs): $file"
+                  git add -A -- "$file"
+                else
+                  git rm -fq --ignore-unmatch -- "$file" || true
+                  rm -f -- "$file"
+                  echo "DROPPED (docs policy): $file"
+                fi
+                continue
+              fi
+              if grep -qxF "$file" tools/ci/fork-protected.txt 2>/dev/null; then
+                echo "$file" >> /tmp/protected-conflicts.txt
+                echo "CONFLICT (needs manual merge): $file"
+                continue
+              fi
               # 白名单里的整文件保留我们的版本。名单只有 tools/ci/fork-whitelist.txt 一份。
               if grep -qxF "$file" tools/ci/fork-whitelist.txt 2>/dev/null; then
                 git checkout --ours "$file"
@@ -138,6 +160,21 @@ jobs:
               esac
               git add "$file"
             done < /tmp/conflict-files.txt
+            if [ -s /tmp/protected-conflicts.txt ]; then
+              {
+                echo "### 同步停止：共享文件冲突需要人工三方合并"
+                echo
+                echo '以下文件同时承载 fork 功能和上游改动，未自动选择 ours/theirs：'
+                echo
+                echo '```'
+                cat /tmp/protected-conflicts.txt
+                echo '```'
+                echo
+                echo '本次没有提交、没有推送 main。请按 fork 功能与上游改动做语义合并后重新触发同步。'
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::共享文件冲突，已停止自动同步，需要人工合并：$(tr '\n' ' ' < /tmp/protected-conflicts.txt)"
+              exit 1
+            fi
             git -c core.editor=true commit --no-edit -m "sync: auto-merged upstream with conflict resolution" || \
               git commit --allow-empty -m "sync: auto-merged upstream"
           fi
@@ -161,6 +198,19 @@ jobs:
           done
           git add -A .github/workflows
           git commit --no-edit -m "sync: keep fork-owned workflows" || true
+
+      - name: Enforce docs policy after merge
+        if: steps.check.outputs.has_updates == 'true'
+        run: |
+          set -euo pipefail
+          # docs/development 只保留准入清单里的技术文档；上游恢复/新增的其它文档
+          # 在这里清掉并单独提交，随后再跑一遍内容检查（内部词、本机路径）。
+          python3 tools/ci/check-docs-policy.py --prune-unlisted
+          if [ -n "$(git status --porcelain -- docs/development)" ]; then
+            git add -A -- docs/development
+            git commit -q -m "sync: apply docs allowlist"
+          fi
+          python3 tools/ci/check-docs-policy.py
 
       - name: Report whitelist drift
         if: steps.check.outputs.has_updates == 'true'
@@ -196,31 +246,44 @@ jobs:
           : > /tmp/fork-missing.txt
           while IFS='|' read -r f needle desc; do
             case "$f" in ''|'#'*) continue ;; esac
+            level=warning
+            case "$f" in
+              '!'*) level=critical; f="${f#!}" ;;
+            esac
             if [ ! -e "$f" ]; then
-              echo "$f|文件不存在（$desc）" >> /tmp/fork-missing.txt
+              echo "$level|$f|文件不存在（$desc）" >> /tmp/fork-missing.txt
               continue
             fi
             if [ -n "$needle" ] && ! grep -qF -- "$needle" "$f"; then
-              echo "$f|缺少标记 \`$needle\`（$desc）" >> /tmp/fork-missing.txt
+              echo "$level|$f|缺少标记 \`$needle\`（$desc）" >> /tmp/fork-missing.txt
             fi
           done < tools/ci/fork-assertions.txt
           if [ -s /tmp/fork-missing.txt ]; then
-            echo "::warning::有 fork 特性断言没过，编译可能仍通过但功能会消失"
             {
               echo "### fork 特性断言失败"
               echo ""
-              echo "| 文件 | 问题 |"
-              echo "|---|---|"
-              while IFS='|' read -r f what; do echo "| \`$f\` | $what |"; done < /tmp/fork-missing.txt
+              echo "| 级别 | 文件 | 问题 |"
+              echo "|---|---|---|"
+              while IFS='|' read -r level f what; do echo "| $level | \`$f\` | $what |"; done < /tmp/fork-missing.txt
             } >> "$GITHUB_STEP_SUMMARY"
-            while IFS='|' read -r f what; do echo "::warning::$f $what"; done < /tmp/fork-missing.txt
+            while IFS='|' read -r level f what; do
+              if [ "$level" = critical ]; then
+                echo "::error::$f $what"
+              else
+                echo "::warning::$f $what"
+              fi
+            done < /tmp/fork-missing.txt
+            if grep -q '^critical|' /tmp/fork-missing.txt; then
+              echo "关键 fork 断言失败，停止同步；确认是上游改名/重构还是 fork 功能丢失后再重试。" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::关键 fork 断言失败，同步已停止"
+              exit 1
+            fi
           else
             echo "fork 特性断言全部通过"
           fi
 
-      # SessionFiles.kt 走 ours，上游每次加内置工具都要在这里挂一条 usr/local/bin 映射，
-      # 撞上冲突就被整文件盖掉，构建照绿但对应功能（CurseForge、headless 之类）直接坏。
-      # 合并完数一遍上游的映射，缺哪条就报出来。
+      # SessionFiles.kt 已移入 fork-protected.txt，冲突时停下人工合并；但上游加内置工具
+      # 若被正常合并且 fork 映射丢失，仍靠这里兜底检查。
       - name: Check upstream session tools survived
         if: steps.check.outputs.has_updates == 'true'
         run: |
@@ -540,9 +603,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          body="定时同步上游失败了。跑的是 ${{ github.run_id }}，日志见 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}。
+          extra=""
+          if [ -s /tmp/protected-conflicts.txt ]; then
+            extra=$(printf '\n\n共享文件冲突，需要人工语义合并（本次未提交、未推送）：\n```\n%s\n```' "$(cat /tmp/protected-conflicts.txt)")
+          fi
+          body="定时同步上游失败了。跑的是 ${{ github.run_id }}，日志见 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}。${extra}
 
-          常见原因：上游改了白名单文件的结构让合并断了；同步脚本恢复 workflow 时没找到对应文件；或者上游本身那次提交有问题。
+          常见原因：共享高风险文件（fork-protected.txt）冲突需要人工合并；上游改了白名单文件的结构让合并断了；同步脚本恢复 workflow 时没找到对应文件；fork 断言或文档检查未通过；或者上游本身那次提交有问题。
 
           处理完之后把这条 issue 关掉。"
           existing=$(gh issue list --repo "${{ github.repository }}" --state open \
