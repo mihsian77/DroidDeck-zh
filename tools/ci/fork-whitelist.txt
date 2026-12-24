@@ -1,24 +1,14 @@
 # 同步上游时"冲突一律保留我们的版本"的文件清单。
 # workflow 直接读取本文件，作为冲突处理和漂移检查的唯一来源。
 #
-# 加进来的判据：我们在这里有长期改动，上游的改动宁可丢掉也不能盖掉我们的。
-# 不在这里的文件走正常合并，冲突时取上游版本。
-#
+# 只放 fork-only 或确认整文件保留的文件。共享功能文件放 tools/ci/fork-protected.txt，
+# 冲突时停下人工合并；不在这里也不在 protected 的文件走正常合并，冲突时取上游版本。
 # 每行一个仓库相对路径，# 开头是注释，空行忽略。
 
-# 版本号、CI 开关
-app/build.gradle
-
-# 下载源 / MirrorHub 加速
-app/src/main/java/com/droiddeck/launcher/core/DownloadSource.kt
+# 下载源 / MirrorHub 加速（MirrorHub 为 fork 自有，DownloadSource 已转 protected 三方合并）
 app/src/main/java/com/droiddeck/launcher/core/MirrorHub.java
 
-# 中文化入口与设置项
-app/src/main/java/com/droiddeck/launcher/FrontEndActivity.kt
-app/src/main/java/com/droiddeck/launcher/ui/FrontEndSetup.kt
-
-# 会话层：中文预设、退出登录、内置工具映射（SessionService 已改为正常三方合并，fork 改动靠断言守住）
-app/src/main/java/com/droiddeck/launcher/session/SessionFiles.kt
+# 会话层：退出登录为 fork 自有功能
 app/src/main/java/com/droiddeck/launcher/session/SteamLogout.kt
 
 # 中文回退字体与 fontconfig

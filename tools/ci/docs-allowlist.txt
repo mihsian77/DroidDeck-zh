@@ -1,0 +1,7 @@
+# docs/development 下允许保留的技术/开发者文档。
+# 只列路径；其余文件在同步时会被清理，CI 检查也会拦住未列入的文件。
+# 不要在这里加入过程记录、调研笔记、阶段计划或验收清单。
+docs/development/game-environment.md
+docs/development/non-steam-games.md
+docs/development/steam-controller-2015-ble.md
+docs/development/steam-webhelper-graphics.md

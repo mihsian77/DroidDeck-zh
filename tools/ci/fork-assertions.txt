@@ -5,8 +5,8 @@
 # 因此用本清单对关键路径和标识做存在性检查。
 #
 # 格式：文件路径|必须出现的字符串|说明
-#   - 字符串留空表示只检查文件是否存在
-#   - 命中失败只打 warning 并写进 run 摘要，不阻断同步（阻断会挡住正常的版本跟进）
+#   - 路径前加 ! 表示关键断言，命中失败阻断同步；其余只打 warning 写进 run 摘要
+#   - 字符串留空表示只检查文件是否存在；字符串里不要出现 |，它也是字段分隔符
 #   - 加新条目时先确认这个字符串是稳定标识，别拿会随文案变的中文句子
 #
 # 这些断言只覆盖"入口还在不在"，不保证功能逻辑正确；逻辑本身靠单测和真机。
@@ -20,32 +20,32 @@ app/src/main/java/com/droiddeck/launcher/core/MirrorHub.java|class MirrorHub|Mir
 app/src/main/java/com/droiddeck/launcher/core/DownloadSource.kt|MirrorHub|下载源接入加速
 
 # 退出登录（上游没有）
-app/src/main/java/com/droiddeck/launcher/session/SessionService.kt|SteamLogout|会话启动时处理退出登录
-app/src/main/java/com/droiddeck/launcher/session/SteamLogout.kt||退出登录实现文件
+!app/src/main/java/com/droiddeck/launcher/session/SessionService.kt|SteamLogout|会话启动时处理退出登录
+!app/src/main/java/com/droiddeck/launcher/session/SteamLogout.kt||退出登录实现文件
 
 # 中文化：locale / 中文预设 / 回退字体
-tools/linuxfs/overlay/usr/local/bin/droiddeck-session|LANG=zh_CN.UTF-8|中文 locale
-tools/linuxfs/overlay/usr/local/bin/droiddeck-session|droiddeck-zh-steam-preset|中文预设调用
+!tools/linuxfs/overlay/usr/local/bin/droiddeck-session|LANG=zh_CN.UTF-8|中文 locale
+!tools/linuxfs/overlay/usr/local/bin/droiddeck-session|droiddeck-zh-steam-preset|中文预设调用
 tools/linuxfs/overlay/etc/fonts/conf.d/99-zh-fallback.conf||中文回退 fontconfig
 tools/linuxfs/overlay/usr/share/fonts/truetype/wqy/wqy-microhei.ttc||中文字体文件
 
 # 版本号带自己的后缀，别被上游版本号盖掉
-app/build.gradle|-zh.|fork 版本号后缀
+!app/build.gradle|-zh.|fork 版本号后缀
 
 # 简体中文资源本身
-app/src/main/res/values-zh-rCN/strings.xml||简体中文资源
+!app/src/main/res/values-zh-rCN/strings.xml||简体中文资源
 
 # 我们对上游资源文件唯一的改动：game_zoom_hint 带 formatted="false"。
 # 上游写的是字面百分号，不标这个 aapt2 会判 non-positional format 直接失败；sync 会把它冲掉。
-app/src/main/res/values-ko/strings.xml|game_zoom_hint" formatted="false"|game_zoom_hint 的 formatted 属性（ko 是最先报错的语言）
+!app/src/main/res/values-ko/strings.xml|game_zoom_hint" formatted="false"|game_zoom_hint 的 formatted 属性（ko 是最先报错的语言）
 
 # 中文输入走剪贴板粘贴（拼音/汉字 evdev 表达不了）
-app/src/main/java/com/droiddeck/launcher/SessionActivity.kt|pasteViaGuestClipboard|主屏中文输入回退剪贴板粘贴
+!app/src/main/java/com/droiddeck/launcher/SessionActivity.kt|pasteViaGuestClipboard|主屏中文输入回退剪贴板粘贴
 app/src/main/java/com/droiddeck/launcher/input/PasteCoalescer.kt||粘贴批处理实现
 app/src/main/java/com/droiddeck/launcher/input/SessionClipboard.kt|fun offerToGuest|剪贴板发布接口
-app/src/main/java/com/droiddeck/launcher/ui/BottomDesktopPanel.kt|onUnmappableText = { text -> textFallback?.invoke(text) }|底部面板中文输入回退剪贴板
-app/src/main/java/com/droiddeck/launcher/ui/SecondScreenPresentation.kt|pasteViaGuestClipboard|副屏中文输入回退剪贴板
+!app/src/main/java/com/droiddeck/launcher/ui/BottomDesktopPanel.kt|onUnmappableText = { text -> textFallback?.invoke(text) }|底部面板中文输入回退剪贴板
+!app/src/main/java/com/droiddeck/launcher/ui/SecondScreenPresentation.kt|pasteViaGuestClipboard|副屏中文输入回退剪贴板
 
 # 所有会话共享子进程限制判断；Steam 会话按应用语言设 locale
-app/src/main/java/com/droiddeck/launcher/core/PhantomProcessLimit.kt|fun blocksSession(status: PhantomProcessStatus): Boolean|全会话子进程限制判断
-app/src/main/java/com/droiddeck/launcher/session/SessionService.kt|SessionState.mode == MODE_DESKTOP || SessionState.mode == MODE_STEAM|Steam 与桌面会话按应用语言设 locale
+!app/src/main/java/com/droiddeck/launcher/core/PhantomProcessLimit.kt|fun blocksSession(status: PhantomProcessStatus): Boolean|全会话子进程限制判断
+!app/src/main/java/com/droiddeck/launcher/session/SessionService.kt|DesktopLocale.lang(appLocale)|Steam 与桌面会话按应用语言设 locale
