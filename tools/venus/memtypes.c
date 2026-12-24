@@ -1,6 +1,6 @@
 // Prints the system Vulkan driver's memory types and heaps, as Android apps see them; Venus
 // rewrites them for the guest. Build in WSL and run over ADB (from Git Bash, MSYS_NO_PATHCONV=1):
-//   /home/delo/android-sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang \
+//   $ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang \
 //     -O1 -o memtypes memtypes.c -lvulkan
 //   adb push memtypes /data/local/tmp/ && adb shell "chmod 755 /data/local/tmp/memtypes && /data/local/tmp/memtypes"
 #include <stdio.h>

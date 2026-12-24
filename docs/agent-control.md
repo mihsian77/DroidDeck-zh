@@ -398,8 +398,8 @@ Phases: `IDLE`, `PREPARING`, `INSTALLING_RUNTIME`, `STARTING_COMPOSITOR`, `START
 
 A game the player can see is `focusedApp == appId` **and** `appId in focusableApps`.
 `GAMESCOPE_FOCUSABLE_WINDOWS` is what the Steam client orders the base layer from: a game missing
-there stays behind the client's loading screen however healthy its window looks
-(docs/development/steam-focus-debugging.md). `focus` returns the full snapshot, including each
+there stays behind the client's loading screen however healthy its window looks.
+`focus` returns the full snapshot, including each
 server's windows with map state, override-redirect, app id, `WM_STATE`, pid, class, opacity and
 `_NET_WM_STATE`.
 

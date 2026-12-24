@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A/B the session's keep-top guard on a rooted dual-screen device.
 
-See docs/development/memory-guard-ab.md. Needs `su` on the device and a running DroidDeck build
+Needs `su` on the device and a running DroidDeck build
 with debugging tools (tools/droiddeckctl).
 """
 

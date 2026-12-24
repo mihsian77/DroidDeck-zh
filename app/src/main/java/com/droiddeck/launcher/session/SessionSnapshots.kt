@@ -10,7 +10,7 @@ import java.nio.file.Files
 import java.util.concurrent.TimeUnit
 
 /**
- * Whole Steam sessions saved to storage (tools/snapshot, docs/development/session-snapshots.md): every
+ * Whole Steam sessions saved to storage (tools/snapshot): every
  * guest process with its memory, open files and GPU state. Each freeze of a new session gets a slot of its
  * own, kept until the user discards it; a thawed session frozen again takes the place of the slot it came
  * from.

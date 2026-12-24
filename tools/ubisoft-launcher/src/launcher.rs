@@ -1,7 +1,7 @@
 //! What Ubisoft Connect answers on its local pipes, built from the launch configuration.
 //!
 //! Field numbers follow `mg.protocol.uplaydll` and `game_starter` as embedded in Ubisoft's own
-//! `uplay_r1.dll`; see docs/development/ubisoft-launch.md.
+//! `uplay_r1.dll`.
 
 use crate::pb::{self, Msg, Value};
 use serde_json::Value as Json;
