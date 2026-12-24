@@ -5666,4 +5666,28 @@
     <string name="switch_pro_input">Swap A/B and X/Y</string>
     <string name="switch_pro_input_hint">For player 1, choose the controller that sends A from the right and X from the top. Leave off for Xbox button order.</string>
     <string name="wow_chat_game">Type in the game</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="drawer_page_tasks">Tasks</string>
+    <string name="tasks_end">End</string>
+    <string name="tasks_game">Game</string>
+    <string name="tasks_no_windows">No windows are open</string>
+    <string name="tasks_not_running">Not running</string>
+    <string name="tasks_run">Run program…</string>
+    <string name="tasks_run_title">Run program</string>
+    <string name="tasks_switch">Switch to</string>
+    <string name="tasks_switch_failed">Could not switch to that window</string>
+    <string name="tasks_windows">Windows</string>
+    <string name="trainer_add">Add trainer</string>
+    <string name="trainer_args">Arguments</string>
+    <string name="trainer_delay">Delay</string>
+    <string name="trainer_delay_value">%1$d s</string>
+    <string name="trainer_enabled">Run with the game</string>
+    <string name="trainer_move_down">Move down</string>
+    <string name="trainer_move_up">Move up</string>
+    <string name="trainer_off">Off</string>
+    <string name="trainer_program">Program</string>
+    <string name="trainer_remove">Remove trainer</string>
+    <string name="trainer_remove_confirm">Remove trainer?</string>
+    <string name="trainer_title">Trainers</string>
 </resources>
