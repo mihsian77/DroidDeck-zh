@@ -5,8 +5,7 @@ exports is listed here with the class it binds to, the JNI signature, when it is
 which thread. The GOG engine, the shared fetch core and the Steam module (`src/steam/`, see its
 `NOTICE.md`) are derived from WinNative's `wn-steam-client` crate (GPL-3.0-or-later,
 https://github.com/WinNative-Emu/WinNative). The Epic module (`src/epic/`) and the Amazon module
-(`src/amazon/`) are DroidDeck's own, each written from a functional spec (see
-`docs/development/epic-cleanroom.md` and `docs/development/amazon-cleanroom.md`); their JNI
+(`src/amazon/`) are DroidDeck's own, each written from a functional spec; their JNI
 surfaces below are new, as is the Steam one.
 
 Load it once with `System.loadLibrary("droiddeckstores")`. The library is built by Gradle
@@ -214,7 +213,7 @@ SHA-1 checks; a paused run keeps each unfinished file there as `*.part` with its
 ## `com.droiddeck.launcher.stores.amazon.AmazonNative`
 
 Everything Amazon Games runs in the Rust `amazon` module (`src/amazon/`, written from a functional
-spec, see `docs/development/amazon-cleanroom.md`): device sign-in values and registration, token
+spec): device sign-in values and registration, token
 refresh, deregistration, the entitlement library, the download lookup, manifest framing,
 decompression and parsing, the install engine, and the launch details (exe, arguments, FuelPump
 environment). Tokens are passed in per call and never stored or logged by the library; the Kotlin

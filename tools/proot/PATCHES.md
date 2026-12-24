@@ -108,7 +108,7 @@ Added by DroidDeck:
   tell sandboxed apps from host ones, so every portal request failed with "Unable to open
   /proc/<pid>/root", Sunshine's screen capture included.
 
-Prototype (inert unless `PROOT_FASTPATH` is set; see `docs/development/proot-performance.md`):
+Prototype (inert unless `PROOT_FASTPATH` is set):
 
 - `0014-fastpath-trampoline.patch` - with `PROOT_FASTPATH`, every `SECCOMP_RET_TRACE` in the filter
   is preceded by a check of the caller's address, and a syscall made from the fast path's trampoline
@@ -202,5 +202,4 @@ Development diagnostics:
 - `0018-syscall-handler-profile.patch` - `PROOT_PROFILE=1` enables per-syscall entry/exit handler
   counts, wall/CPU time, periodic cumulative JSON totals, and bounded slow-handler samples on
   stderr. `profile.h` is copied into the source tree by `build.sh`. It adds no ptrace stops;
-  handler timing excludes tracee kernel time and scheduling before handler entry. See
-  `docs/development/proot-performance.md` for the capture and library-override workflow.
+  handler timing excludes tracee kernel time and scheduling before handler entry.

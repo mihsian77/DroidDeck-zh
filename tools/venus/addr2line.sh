@@ -4,7 +4,7 @@
 # The offset is the crash pc minus the library's start in the process's maps (tools/venus/watch-maps.sh).
 LIB=${1:?library}
 shift
-B=/home/delo/android-sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/bin
+B=${ANDROID_NDK:?set ANDROID_NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin
 md5sum "$LIB"
 $B/llvm-addr2line -f -C -i -e "$LIB" "$@"
 for a in "$@"; do
