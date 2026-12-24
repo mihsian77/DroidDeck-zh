@@ -19,6 +19,7 @@ internal class AddonPack(
     private val reuseDeviceCopy: Boolean = sha256.isEmpty() && !BuildConfig.CI_BUILD,
     private val labBuild: Boolean = LabOverlay.active != null,
     private val bundle: (Context) -> java.io.InputStream = { it.assets.open("packs/$name.tar.zst") },
+    private val sources: List<String>? = null,
 ) {
     sealed interface State {
         data object Missing : State
@@ -34,15 +35,14 @@ internal class AddonPack(
     @Volatile var failure: String? = null
         private set
 
+    /** The last download was cut off and can continue, so its failure is not the pack's. */
+    @Volatile var cutOff = false
+        private set
+    @Volatile private var patient = true
+
     val available: Boolean get() = sha256.isNotEmpty()
     private val tag get() = "pack-$name-${sha256.take(16)}"
-    // tag 是按内容寻址的（pack-<name>-<sha16>），先问本仓库有没有我们自己发的包，
-    // 没有再回落到上游。两边同名 tag 的字节必须一致，不然校验会拒掉。
-    // 所有包都放在一个 packs release 里，资产名带 sha：packs/<name>-<sha16>.tar.zst。
-    // 排在前面先试；后面的老布局按内容寻址一个包一个 tag，留着兼容还没被清掉的旧包。
-    private val urls get() = listOfNotNull(
-        "https://github.com/$REPO_ZH/releases/download/packs/$name-${sha256.take(16)}.tar.zst",
-        "https://github.com/$REPO_ZH/releases/download/$tag/$name.tar.zst",
+    private val urls get() = sources ?: listOfNotNull(
         "https://github.com/$REPO/releases/download/$tag/$name.tar.zst",
         BuildConfig.PR_NUMBER.takeIf { it > 0 }?.let { "https://github.com/$PR_REPO/releases/download/pr-$it/$tag.tar.zst" },
     )
@@ -70,13 +70,20 @@ internal class AddonPack(
             .also { mutableState.value = it }
     }
 
-    fun ensure(context: Context, onReady: (Context) -> Unit = {}) {
+    fun ensure(context: Context, onReady: (Context) -> Unit = {}) = ensure(context, true, onReady)
+
+    private fun ensure(context: Context, wait: Boolean, onReady: (Context) -> Unit = {}) {
         val app = context.applicationContext
         synchronized(lock) {
             if (installed(app)) { mutableState.value = State.Ready; return }
-            if (mutableState.value is State.Downloading) return
+            if (mutableState.value is State.Downloading) {
+                if (!wait) patient = false
+                return
+            }
+            patient = wait
             mutableState.value = State.Downloading(0f)
             failure = null
+            cutOff = false
         }
         scope.launch {
             val ok = runCatching { install(app) }.onFailure {
@@ -92,6 +99,17 @@ internal class AddonPack(
     fun await(context: Context, running: () -> Boolean = { true }, onState: (State) -> Unit = {}): Boolean {
         if (installed(context)) return true
         ensure(context)
+        return follow(context, running, onState)
+    }
+
+    /** Like [await], but does not wait for a lost network: a session start goes on without the pack. */
+    fun awaitNow(context: Context, running: () -> Boolean): Boolean {
+        if (installed(context)) return true
+        ensure(context, wait = false)
+        return follow(context, running) {}
+    }
+
+    private fun follow(context: Context, running: () -> Boolean, onState: (State) -> Unit): Boolean {
         while (running()) {
             val now = state.value
             onState(now)
@@ -114,8 +132,12 @@ internal class AddonPack(
         val archive = File(root, "$sha256.tar.zst")
         val problems = mutableListOf<String>()
         val downloaded = bundled(context, archive) || urls.any { url ->
-            Downloader.downloadFile(url, archive, true, sha256) { p -> mutableState.value = State.Downloading(p.coerceIn(0f, 1f)) }
-                .also { if (!it) { archive.delete(); Downloader.lastFailure()?.let(problems::add) } }
+            Downloader.downloadFile(url, archive, true, sha256, null, { p -> mutableState.value = State.Downloading(p.coerceIn(0f, 1f)) }, { patient })
+                .also {
+                    if (it) return@also
+                    if (Downloader.canContinue(archive, size, sha256)) cutOff = true
+                    Downloader.lastFailure()?.let(problems::add)
+                }
         }
         if (!downloaded) {
             failure = problems.joinToString("; ").ifEmpty { "download failed" }
@@ -142,8 +164,10 @@ internal class AddonPack(
     }
 
     internal fun bundled(context: Context, archive: File): Boolean {
+        // Without a bundled pack the archive may be a partial download, which stays.
+        val packed = runCatching { bundle(context) }.getOrNull() ?: return false
         val copied = runCatching {
-            bundle(context).use { input -> archive.outputStream().use { input.copyTo(it) } }
+            packed.use { input -> archive.outputStream().use { input.copyTo(it) } }
         }.isSuccess
         if (copied && Hashes.sha256(archive).equals(sha256, ignoreCase = true)) return true
         if (copied) Log.w(TAG, "$name: the bundled pack does not match the pinned digest")
@@ -154,7 +178,6 @@ internal class AddonPack(
     companion object {
         private const val TAG = "AddonPack"
         private const val REPO = "Droid-Deck/DroidDeck-Components"
-        private const val REPO_ZH = "mihsian77/DroidDeck-zh"
         private const val PR_REPO = "Droid-Deck/DroidDeck-CI"
         const val COMPLETE = ".complete"
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
