@@ -5545,16 +5545,94 @@
     <string name="perf_graphics_memory_limit">显存上限</string>
     <string name="perf_graphics_memory_limit_hint">会话中的每个游戏最多只能看到这么多显存，按显存决定纹理的游戏会因此少占内存。游戏在需要时仍可使用更多。从下一次会话开始生效。</string>
 
-    <!-- 同步时补入的上游 key；mode_suspend_never_* 上游暂无中文，暂用英文 -->
     <string name="bnet_dl_folder_access">暴雪无法访问游戏文件夹（错误 703）。请检查其权限或选择其他文件夹。</string>
     <string name="game_steam_offline_uncached">Steam 处于离线模式，尚未加载 %1$s。请在 Steam 中联网一次后再玩。</string>
     <string name="lsfg_npu_lower_flow">NPU 补帧启动时内存不足。可尝试将光流比例降至 %1$d%%，但所需内存可能不会减少。</string>
     <string name="lsfg_npu_lower_resolution">可用内存不足，NPU 补帧未启动。建议尝试降低游戏分辨率。</string>
-    <string name="mode_suspend_never_confirm">Use Never</string>
-    <string name="mode_suspend_never_downloads">To finish a download, choose Native and turn on Keep downloads running instead.</string>
-    <string name="mode_suspend_never_warning">Games keep running with the screen off, even after you press power, so the device stays warm and the battery drains.</string>
+    <string name="mode_suspend_never_confirm">改用“从不”</string>
+    <string name="mode_suspend_never_downloads">要完成下载，请改选“原生”并开启“保持下载运行”。</string>
+    <string name="mode_suspend_never_warning">即使按下电源键，游戏仍会在关屏后继续运行，设备会保持发热并耗电。</string>
     <string name="session_end_inet_blocked">Android 正在阻止 DroidDeck 访问网络，这也会阻断 Steam 的内部本地连接。请在“应用信息”中允许 DroidDeck 使用网络或移动数据，然后重试。</string>
     <string name="setup_android_app_display">Android 应用屏幕</string>
     <string name="setup_android_app_display_ask">询问</string>
     <string name="setup_android_app_display_hint">没有可用的副屏幕时使用主屏幕。</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="apps_move">移动</string>
+    <string name="apps_move_done">完成</string>
+    <string name="apps_move_hint">拖动磁贴，或按 A 拾取后用方向键移动</string>
+    <string name="apps_sort_custom">自定义</string>
+    <string name="cmgr_recovery_mismatch">无法确认此下载内容与所选软件包一致。请先清除该游戏的单独设置或还原原始组件，再下载替换文件。</string>
+    <string name="cmgr_saved_session">即时存档可能仍在使用这些文件。请载入每个即时存档，在游戏内存档后退出会话，然后重试。</string>
+    <string name="ctrl_rumble_left_max">左马达最大值</string>
+    <string name="ctrl_rumble_left_min">左马达最小值</string>
+    <string name="ctrl_rumble_max_hint">限制最强震动。设为 0 可关闭此马达。</string>
+    <string name="ctrl_rumble_min_hint">增强微弱震动，使其可被感知。范围 %1$d 至 %2$d。</string>
+    <string name="ctrl_rumble_right_max">右马达最大值</string>
+    <string name="ctrl_rumble_right_min">右马达最小值</string>
+    <string name="ctrl_virtual_haptics">虚拟手柄震动</string>
+    <string name="ctrl_virtual_haptics_hint">游戏画面上的屏幕按键也会震动，力度采用布局编辑器中每个按键的设置。第二屏幕上的按键始终震动。</string>
+    <string name="display_desktop_compositor">桌面合成器</string>
+    <string name="display_software_rendering">强制软件渲染</string>
+    <string name="display_software_rendering_failed">无法更改软件渲染</string>
+    <string name="display_software_rendering_hint">开启这个选项可能改善部分设备上桌面模式黑屏/渲染错误的情况，但可能降低性能</string>
+    <string name="display_software_rendering_locked">配置冲突，无法修改</string>
+    <string name="drawer_crt_classic">经典</string>
+    <string name="drawer_crt_curvature">CRT 曲率</string>
+    <string name="drawer_crt_geom">CRT-Geom</string>
+    <string name="drawer_crt_guest">Guest Advanced</string>
+    <string name="drawer_crt_hyllian">Hyllian</string>
+    <string name="drawer_crt_lcd">掌机 LCD</string>
+    <string name="drawer_crt_lottes">Lottes 遮罩</string>
+    <string name="drawer_crt_new_pixie">New Pixie</string>
+    <string name="drawer_crt_pvm">Sony PVM</string>
+    <string name="drawer_desktop_keyboard">桌面文本框默认打开</string>
+    <string name="drawer_desktop_keyboard_none">不打开</string>
+    <string name="edit_launch_options_shortcut_hint">这些选项由 Steam 为其自己的快捷方式保存。请在 Steam 中更改。</string>
+    <string name="game_locale_title">区域</string>
+    <string name="input_haptics_crisp">清脆</string>
+    <string name="input_haptics_duration">震动时长</string>
+    <string name="input_haptics_heavy">重</string>
+    <string name="input_haptics_light">轻</string>
+    <string name="input_haptics_off">关闭</string>
+    <string name="input_haptics_reset">默认</string>
+    <string name="input_haptics_strength">震动强度</string>
+    <string name="input_haptics_strength_hint">设为 0 可关闭此按键的震动</string>
+    <string name="input_haptics_title">按键震动（默认 %1$d，%2$d 毫秒）</string>
+    <string name="library_non_steam_game">非 Steam 游戏</string>
+    <string name="library_non_steam_games">非 Steam 游戏</string>
+    <string name="mode_controller_switch_pro" translatable="false">Nintendo Switch Pro Controller</string>
+    <string name="mode_pen_palm">防误触</string>
+    <string name="phone_screen_keep_on">保持此屏幕开启</string>
+    <string name="phone_screen_off">关闭此屏幕</string>
+    <string name="redmagic_app_failed">无法读取或设置红魔的模式：%1$s</string>
+    <string name="redmagic_app_held">红魔当前为：%1$s</string>
+    <string name="redmagic_app_other">红魔自己的值（%1$s）</string>
+    <string name="redmagic_app_reading">正在读取红魔的模式…</string>
+    <string name="redmagic_live_diablo">DroidDeck 的 Diablo 模式已开启，因此模式需在红魔悬浮窗中设置。</string>
+    <string name="redmagic_live_hint_default">当前没有游戏在运行，因此这会更改所有游戏的默认值。立即生效。</string>
+    <string name="redmagic_live_hint_game">已为此游戏保存，因此其启动设置也会改变。立即生效，会话结束后恢复。</string>
+    <string name="redmagic_live_not_listed">红魔没有为 DroidDeck 列出模式，因此没有可更改的内容。</string>
+    <string name="redmagic_perf_balance" translatable="false">Balance</string>
+    <string name="redmagic_perf_default">使用默认值（%1$s）</string>
+    <string name="redmagic_perf_eco" translatable="false">Eco (60 Hz)</string>
+    <string name="redmagic_perf_hint">游戏运行时使用的红魔性能模式。会话结束后恢复。Diablo 仍在红魔悬浮窗中设置。</string>
+    <string name="redmagic_perf_leave">交给红魔</string>
+    <string name="redmagic_perf_needs_pairing">需要配对</string>
+    <string name="redmagic_perf_rise" translatable="false">Rise</string>
+    <string name="redmagic_perf_title">性能模式</string>
+    <string name="redmagic_perf_unpaired">需要先完成无线调试配对。在此之前，模式交由红魔决定。</string>
+    <string name="session_end_gpu_device_lost">图形驱动停止响应 (VK_ERROR_DEVICE_LOST)。请尝试关闭零拷贝呈现或限制帧率。</string>
+    <string name="session_end_gpu_device_lost_venus">图形驱动停止响应 (VK_ERROR_DEVICE_LOST)。请尝试在设置向导中启用 Mali (Venus)、关闭零拷贝呈现或限制帧率。</string>
+    <string name="setup_gpu_open_driver">GPU 通过开源驱动</string>
+    <string name="setup_gpu_open_driver_detail">%s 通过所选的开源 GPU 驱动</string>
+    <string name="setup_gpu_venus">GPU 通过 Mali (Venus)</string>
+    <string name="setup_gpu_venus_detail">%s 通过 Venus Vulkan 虚拟化</string>
+    <string name="source_android" translatable="false">Android</string>
+    <string name="storage_keep_game_files">保留本地游戏文件</string>
+    <string name="storage_keep_game_files_detail">跳过残留游戏前缀和着色器缓存。关闭后会将其纳入清理。</string>
+    <string name="storage_safe_hint_protected">此估算不包括受保护的残留游戏前缀；开启保护时，可在清理对话框中查看可释放的空间。</string>
+    <string name="switch_pro_input">交换 A/B 和 X/Y</string>
+    <string name="switch_pro_input_hint">仅对玩家 1 生效。系统使用任天堂布局时，选择右侧发送 A、上方发送 X 的手柄。使用 Xbox 布局时请关闭。</string>
+    <string name="wow_chat_game">在游戏内输入</string>
 </resources>

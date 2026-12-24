@@ -17,9 +17,8 @@ app/src/main/java/com/droiddeck/launcher/core/MirrorHub.java
 app/src/main/java/com/droiddeck/launcher/FrontEndActivity.kt
 app/src/main/java/com/droiddeck/launcher/ui/FrontEndSetup.kt
 
-# 会话层：中文预设、退出登录、内置工具映射
+# 会话层：中文预设、退出登录、内置工具映射（SessionService 已改为正常三方合并，fork 改动靠断言守住）
 app/src/main/java/com/droiddeck/launcher/session/SessionFiles.kt
-app/src/main/java/com/droiddeck/launcher/session/SessionService.kt
 app/src/main/java/com/droiddeck/launcher/session/SteamLogout.kt
 
 # 中文回退字体与 fontconfig
