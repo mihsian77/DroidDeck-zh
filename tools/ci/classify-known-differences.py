@@ -48,6 +48,9 @@ STRUCTURAL_CASES = {
 # 本 fork 的 build.yml 还是旧结构（PAT 无 workflows 写权限，不能直接同步），
 # 用例适配上游新 workflow 而不是本 fork 的功能，按用例全名豁免。
 WORKFLOW_SHAPE_CASES = {
+    # 本 fork 的 build.yml 以 run_id 分组且只在 PR 取消，push 本来就不会互相取消，
+    # 不需要上游针对 version bump 提交的特判。
+    "test_ci_checks.CiChecksTest.test_a_later_push_does_not_cancel_a_version_bump",
     "test_venus_layer_build.VenusLayerBuildTest."
     "test_the_apk_takes_the_layer_from_the_tree_not_the_pinned_bundle",
     "test_venus_delivery.VenusDeliveryTest."
@@ -72,7 +75,7 @@ PLATFORM_CASES = {
 BLOCK_RE = re.compile(r"^(ERROR|FAIL): (\S+) \((\S+)\)(?:\s+\(.*\))?$", re.M)
 KEYERROR_RE = re.compile(r"""KeyError: ['"]([^'"]+)['"]""")
 # 上游的用例会读本 fork 不建的 workflow，文件不在就 FileNotFoundError。
-ABSENT_WORKFLOWS = {"unit-tests.yml", "build-ubuntu-runtime.yml"}
+ABSENT_WORKFLOWS = {"unit-tests.yml", "build-ubuntu-runtime.yml", "pr-rebuild-on-version.yml"}
 FILENOTFOUND_RE = re.compile(r"""FileNotFoundError: .*[/\\]([^/\\'"\s]+\.ya?ml)""")
 # CI 下载的日志每行前面带 ISO 时间戳，先剥掉再解析，不然行首锚点全落空。
 LOG_PREFIX_RE = re.compile(r"^\d{4}-\d\d-\d\dT[0-9:.]+Z ", re.M)
