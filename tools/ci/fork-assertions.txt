@@ -19,6 +19,9 @@ app/src/main/java/com/droiddeck/launcher/FrontEndActivity.kt|pickInstallDir|运�
 app/src/main/java/com/droiddeck/launcher/core/MirrorHub.java|class MirrorHub|MirrorHub 加速实现
 app/src/main/java/com/droiddeck/launcher/core/DownloadSource.kt|MirrorHub|下载源接入加速
 
+# 自建 add-on packs 下载源，别被上游的回退列表盖掉
+!app/src/main/java/com/droiddeck/launcher/core/AddonPack.kt|https://github.com/$REPO_ZH/releases/download/packs/$name-${sha256.take(16)}.tar.zst|自建 packs 下载源
+
 # 退出登录（上游没有）
 !app/src/main/java/com/droiddeck/launcher/session/SessionService.kt|SteamLogout|会话启动时处理退出登录
 !app/src/main/java/com/droiddeck/launcher/session/SteamLogout.kt||退出登录实现文件

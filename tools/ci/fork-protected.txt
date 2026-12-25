@@ -2,6 +2,7 @@
 # 这些文件同时承载 fork 功能和上游改动，自动取 ours 会丢上游修复，
 # 自动取 theirs 会丢 fork 功能；sync-upstream.yml 遇到冲突直接停止同步。
 app/build.gradle
+app/src/main/java/com/droiddeck/launcher/core/AddonPack.kt
 app/src/main/java/com/droiddeck/launcher/core/DownloadSource.kt
 app/src/main/java/com/droiddeck/launcher/core/PhantomProcessLimit.kt
 app/src/main/java/com/droiddeck/launcher/FrontEndActivity.kt
