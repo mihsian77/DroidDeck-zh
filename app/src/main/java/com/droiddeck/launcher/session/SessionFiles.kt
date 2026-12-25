@@ -212,6 +212,7 @@ object SessionFiles {
             "usr/lib/locale/zh_CN.utf8/LC_MESSAGES/SYS_LC_MESSAGES" to "usr/lib/locale/zh_CN.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
             "usr/local/bin/droiddeck-tegra-xwayland" to "usr/local/bin/droiddeck-tegra-xwayland",
             "usr/local/bin/droiddeck-fonts" to "usr/local/bin/droiddeck-fonts",
+            "usr/local/bin/droiddeck-helper" to "usr/local/bin/droiddeck-helper",
             "usr/local/bin/droiddeck-agent" to "usr/local/bin/droiddeck-agent",
             "usr/local/bin/steam-compatibility" to "usr/local/bin/steam-compatibility",
             "usr/local/bin/droiddeck-unpack-game" to "usr/local/bin/droiddeck-unpack-game",
