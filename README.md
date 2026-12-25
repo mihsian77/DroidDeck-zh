@@ -31,7 +31,7 @@
 
 签名说明：APK 最终由本仓的 release key 签名，并带有从 AOSP 公共 testkey 起头、到本仓 release key 的 APK Signature Scheme v3 轮换链。Android 9+ 看到的是本仓 release key，Android 8 走旧 testkey 兼容路径；上游原版和本仓旧版可以直接覆盖升级。少数识别不了轮换链的设备若覆盖失败，再卸载后重装。
 
-**验证状态**：构建、资源校验和 CI 流程已通过；当前没有可用真机环境，安装升级、中文界面、Steam 会话、GPU 兼容层与 add-on pack 尚未做逐机型真机验证。静态检查覆盖文件在包内、sha 匹配、ELF 架构和 ICD 配置；Vulkan 设备枚举、与 Turnip 共存、实际帧率、Ubisoft launcher 能否启动均未真机确认。遇到问题请附日志开 issue。
+**验证状态**：构建、资源校验和 CI 流程已通过。静态检查覆盖包内文件、sha 匹配、ELF 架构和 ICD 配置；安装升级、中文界面、Steam 会话、GPU 兼容层与 add-on pack 尚未完成逐机型真机验证，Vulkan 设备枚举、与 Turnip 共存、实际帧率以及 Ubisoft launcher 启动情况仍需实机确认。遇到问题请附应用内导出的日志开 issue。
 
 ## 安装
 
