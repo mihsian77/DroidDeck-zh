@@ -260,6 +260,38 @@ def purge_other_zh(root):
     return removed
 
 
+def prune_orphan_zh(root, english_keys):
+    """删除英文侧已经不存在的过期中文条目。
+
+    上游删除或重命名词条时，英文声明如果无冲突会直接跟上游走，中文
+    strings.xml 冲突时却整份保留 ours，旧 key 就留在中文侧，check-strings
+    报「中文有、英文没有」。这里以合并后的英文资源为准清理孤儿条目。
+    """
+    removed = []
+    for path in sorted(glob.glob(os.path.join(root, "app/src/main/res/values-zh-rCN/*.xml"))):
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        kept, last, spans = [], 0, []
+        for m in ENTRY_RE.finditer(text):
+            if m.group(2) in english_keys:
+                continue
+            start = text.rfind("\n", 0, m.start()) + 1
+            end = text.find("\n", m.end())
+            end = len(text) if end == -1 else end + 1
+            spans.append((start, end))
+            removed.append(m.group(2))
+        if not spans:
+            continue
+        for start, end in spans:
+            kept.append(text[last:start])
+            last = end
+        kept.append(text[last:])
+        new = re.sub(r"\n{3,}", "\n\n", "".join(kept))
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(new)
+    return removed
+
+
 def zh_report(root):
     """列出英文源里有、zh-rCN 里没有的条目，带英文原文和建议落到的文件。
 
@@ -428,6 +460,9 @@ def main():
         synced = sync_existing_zh(root, local_entries, upstream_zh)
         if synced:
             print(f"更新已有英文占位为上游中文 {len(synced)} 条：{', '.join(sorted(synced))}")
+        pruned = prune_orphan_zh(root, set(local_entries))
+        if pruned:
+            print(f"清理 {len(pruned)} 个英文侧已删除的过期中文条目：{', '.join(sorted(pruned))}")
         if untranslated:
             print(f"::warning::其中 {len(untranslated)} 个还没有中文翻译，需要补 values-zh-rCN")
             for k in untranslated:
