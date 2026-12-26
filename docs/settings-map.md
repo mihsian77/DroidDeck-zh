@@ -11,6 +11,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Linux runtime | Settings › Overview (`droiddeck://settings/overview`) | ubuntu, linux, repair, update |
 | Child-process limit | Settings › Overview (`droiddeck://settings/overview`) | phantom, process, killed, background |
 | Steam account | Settings › Overview (`droiddeck://settings/overview`) | steam, login, sign in |
+| Send feedback | Settings › Overview (`droiddeck://settings/overview`) | feedback, bug, issue, report, crash, compatibility, suggestion, 兼容, 反馈, 问题, 建议 |
 | Setup & repair center | Settings › Repair (`droiddeck://settings/repair`) | repair, health, cache, storage, clean, logs, 体检, 修复, 清理 |
 | Override Steam's core choice | Settings › Performance (`droiddeck://settings/performance`) | steam client cores, cpu |
 | Game cores | Settings › Performance (`droiddeck://settings/performance`) | cpu, pin, cores, affinity |
