@@ -52,8 +52,8 @@ VULKAN_HEADERS_TAG=v1.4.341
 # Layer 19.1: DroidDeck-Proton 11.0-19.1 (Valve Wine 7f082c6b, as GE-Proton11-19). It is the 14.1 layer's Bionic branch
 # (ARM64EC code-map/unwind fixes, original Xbox fixes, fixed MAC 83b31019, EA/GOG/Epic launcher fixes, 16 KB layout)
 # merged onto that Valve base, plus CachyOS's wineserver memory-view tree, FSR fullscreen fixes and ARM spin-lock series.
-LAYER_URL=https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261215-ge1119/DroidDeck-Proton-11.0-19.1-arm64ec.wcp
-LAYER_SHA256=8a65241ff3ebf08d3b82dda6bf02a0ae82da4acba9111470efcddd3d1f4ec44a   # proton-wine cab24cd7 (run 49541584989), GE-Proton11-19 Valve base
+LAYER_URL=https://github.com/The412Banner/proton-wine/releases/download/build-bionic-layers-20261222-v21/DroidDeck-proton-11.0-19.1-arm64ec.wcp
+LAYER_SHA256=a49551e04207c15f3df789e9620e9e2528f57223ddab78b6e237f5c7ca0378e6   # proton-wine v21 layer (2026-12-22)
 # The DroidDeck-Bionic release version, on DroidDeck-Proton's numbering; it can move ahead of the layer file's own.
 LAYER_VERSION=19.6
 # Builds count r1, r2, ... per layer version: the pack run number before the first build of this LAYER_VERSION.
@@ -61,8 +61,8 @@ LAYER_VERSION=19.6
 LAYER_REV_BASE=535
 # Packed into the DroidDeck-Bionic tool next to the layer: FEX with Android-built unix libraries, and default
 # DXVK / VKD3D-Proton (DroidDeck components can swap these in files/lib/wine/{dxvk,vkd3d-proton} later).
-FEX_URL=https://github.com/Droid-Deck/DroidDeck-Components/releases/download/FEXCore-2611.1/FEXCore-2611.1-unix.wcp
-FEX_SHA256=caca997e5e077feb5d9b7cf0f2c680cd93b442278903e3f3e7b1bd9cd544770c
+FEX_URL=https://github.com/The412Banner/Nightlies/releases/download/FEXCore-2612.1/FEXCore-2612.1-unix.wcp
+FEX_SHA256=1d6272d878fa4798d1d09176b05f478baffd439edcf7f21e0bc0cfb0a424ed86
 DXVK_URL=https://github.com/Droid-Deck/DroidDeck-Components/releases/download/Dxvk-gplasync-Linux/dxvk-gplasync-2.4.1-1-pre-reg-linux.wcp
 DXVK_SHA256=379b5dcde331de45a5f0ac7775d2c657c9c1510616afb9143ab8cdfbfa8e5342
 # VKD3D-Proton from DroidDeck-Components' stable release: the linux-nightly files are replaced as nightlies land.
