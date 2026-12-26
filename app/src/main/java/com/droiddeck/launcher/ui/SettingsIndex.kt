@@ -80,6 +80,7 @@ internal object SettingsIndex {
         s(SettingsSection.OVERVIEW, R.string.setup_runtime, "ubuntu", "linux", "repair", "update"),
         s(SettingsSection.OVERVIEW, R.string.setup_limit, "phantom", "process", "killed", "background"),
         s(SettingsSection.OVERVIEW, R.string.setup_account, "steam", "login", "sign in"),
+        s(SettingsSection.OVERVIEW, R.string.feedback_title, "feedback", "bug", "issue", "report", "crash", "compatibility", "suggestion", "兼容", "反馈", "问题", "建议"),
         s(SettingsSection.REPAIR, R.string.repair_center_title, "repair", "health", "cache", "storage", "clean", "logs", "体检", "修复", "清理"),
 
         s(SettingsSection.PERFORMANCE, R.string.perf_override, "steam client cores", "cpu"),

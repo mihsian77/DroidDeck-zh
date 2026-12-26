@@ -492,6 +492,15 @@ internal fun SetupPanel(
                         }
                         SettingsGroup(stringResource(R.string.setup_runtime)) { runtimeCheck(false) }
                         SteamIntegrationGroup(s.integration, s.integrationFocus, a.onIntegration, a.onIntegrationAppInfo, a.onIntegrationLocation, collapsible = true)
+                        SettingsGroup(stringResource(R.string.feedback_group)) {
+                            ActionRow(
+                                label = stringResource(R.string.feedback_title),
+                                hint = stringResource(R.string.feedback_summary),
+                                button = stringResource(R.string.store_open),
+                                onClick = { FeedbackUi.show() },
+                                modifier = Modifier.testTag("feedback-open"),
+                            )
+                        }
                     }
                     REPAIR_TAB -> RepairCenterPanel(s, a)
                     PERFORMANCE_TAB -> {
