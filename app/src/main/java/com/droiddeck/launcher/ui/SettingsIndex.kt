@@ -22,6 +22,7 @@ internal enum class SettingsSection(val key: String, @StringRes val title: Int) 
 
 internal object RailRequest {
     var key by androidx.compose.runtime.mutableStateOf<String?>(null)
+    var subtab: String? = null
 }
 
 internal enum class SettingsPlace(@StringRes val title: Int) {
@@ -40,6 +41,7 @@ internal class SettingsEntry(
     val words: List<String> = emptyList(),
     val developer: Boolean = false,
     val tab: String? = null,
+    val subtab: String? = null,
     val frost: Boolean = false,
     val gameSpaceFan: Boolean = false,
     val discordPresence: Boolean = false,
@@ -105,6 +107,7 @@ internal object SettingsIndex {
         s(SettingsSection.PERFORMANCE, R.string.shader_prep_title, "shader", "compile", "precompile", "pre-compile", "prepare", "fossilize", "cache", "stutter"),
         s(SettingsSection.PERFORMANCE, R.string.setup_clear_cached, "memory", "ram", "crash", "sleep", "killed"),
         s(SettingsSection.PERFORMANCE, R.string.setup_bg_limit, "memory", "ram", "background apps"),
+        s(SettingsSection.PERFORMANCE, R.string.setup_adb_pair, "wireless", "debugging", "adb", "pair", "memory"),
         s(SettingsSection.PERFORMANCE, R.string.perf_sysmem),
         s(SettingsSection.PERFORMANCE, R.string.perf_xalia),
         s(SettingsSection.PERFORMANCE, R.string.perf_esync, "esync", "sync", "wine"),
@@ -132,6 +135,7 @@ internal object SettingsIndex {
         SettingsEntry(SettingsPlace.TAB, R.string.fm_rail_title, tab = "files", words = listOf("file manager", "explorer", "folder", "zip", "extract", "copy", "trash")),
         SettingsEntry(SettingsPlace.TAB, R.string.rail_storage, tab = "storage", words = listOf("sd card", "space", "uninstall", "disk")),
         SettingsEntry(SettingsPlace.TAB, R.string.storage_shared_mount, tab = "storage", words = listOf("sdcard", "mount", "privacy", "files")),
+        SettingsEntry(SettingsPlace.TAB, R.string.proton_auto_updates_title, tab = "components", subtab = PROTON_TAB, words = listOf("proton", "update", "updates", "automatic", "manual", "download", "stop")),
         SettingsEntry(SettingsPlace.TAB, R.string.rail_sync, tab = "sync", words = listOf("syncthing", "saves")),
         SettingsEntry(SettingsPlace.TAB, R.string.rail_decky, tab = "decky", words = listOf("plugins", "plugin store", "homebrew", "loader")),
         SettingsEntry(SettingsPlace.TAB, R.string.rail_companions, tab = COMPANIONS_TAB, words = listOf("dual screen", "bottom screen", "companion", "ddcompanion", "mods")),
@@ -204,6 +208,8 @@ internal object SettingsIndex {
         d(R.string.drawer_page_controller, R.string.drawer_desktop_keyboard, "desktop", "keyboard", "pc", "android", "default", "ime"),
         d(R.string.mode_session, R.string.report_problem, "logs", "log", "bug", "crash", "share", "zip"),
         d(R.string.mode_session, R.string.mode_suspend, "sleep", "background", "native", "resume"),
+        d(R.string.mode_session, R.string.mode_hibernate, "steam", "adaptive suspend", "save states", "background"),
+        d(R.string.mode_session, R.string.mode_hibernate_low_memory, "steam", "adaptive suspend", "ram"),
 
         SettingsEntry(SettingsPlace.STEAM_QAM, R.string.drawer_frame_limit, R.string.perf_title, words = listOf("fps", "cap", "limit", "steam games")),
         SettingsEntry(SettingsPlace.STEAM_QAM, R.string.perf_title, words = listOf("performance overlay", "fps", "counter", "tdp")),
@@ -213,6 +219,8 @@ internal object SettingsIndex {
         sh(R.string.mode_tab_steam, R.string.setup_offline, "offline", "steam"),
         sh(R.string.mode_audio, R.string.mode_mic, "microphone", "voice"),
         sh(R.string.mode_session, R.string.mode_suspend, "sleep", "background"),
+        sh(R.string.mode_session, R.string.mode_hibernate, "steam", "adaptive suspend", "save states", "background"),
+        sh(R.string.mode_session, R.string.mode_hibernate_low_memory, "steam", "adaptive suspend", "ram"),
         sh(R.string.stores_tab_library, R.string.stores_tab_library, "second library", "sd card", "steam library"),
     )
 

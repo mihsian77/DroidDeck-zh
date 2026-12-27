@@ -634,14 +634,14 @@
     <string name="perf_game_cores_group">Núcleos dos jogos</string>
     <string name="perf_game_cores">Núcleos dos jogos</string>
     <string name="perf_game_cores_hint">Núcleos para os jogos. Com todos selecionados, o Android distribui livremente.</string>
-    <string name="perf_steam_sleep">Libertar a memória do Steam durante o jogo (experimental)</string>
+    <string name="perf_steam_sleep">Libertar a memória do Steam durante o jogo</string>
     <string name="perf_steam_sleep_hint">Guarda os menus do Steam ao fim de um minuto de jogo. O menu do Steam passa a abrir um pouco mais tarde.</string>
     <string name="perf_pace_cores">Poupar energia em jogos estáveis</string>
     <string name="perf_pace_cores_hint">Executa um jogo nos núcleos mais lentos enquanto mantém uma taxa de fotogramas estável, e devolve-o aos núcleos habituais quando fica para trás.</string>
     <string name="perf_client_ui">Interface do cliente</string>
     <string name="perf_steam_ui">Interface do Steam</string>
     <string name="perf_steam_ui_lite">Interface do Steam mais leve</string>
-    <string name="perf_steam_ui_lite_hint">Desliga o desfoque e as animações decorativas longas do Steam, que tornam o Big Picture lento quando o Steam desenha sem a GPU (a maioria dos dispositivos Mali). Automático desliga-as nesse caso. Aplica-se ao iniciar o Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Desativa o desfoque e as animações decorativas longas do Steam para reduzir a carga do Big Picture. No modo Automático, esta definição só é ativada depois de confirmada a composição por software; permanece desativada quando a GPU compõe a interface. Aplica-se ao iniciar o Steam.</string>
     <string name="perf_steam_download_pause">Pausar transferências enquanto usa os comandos</string>
     <string name="perf_steam_download_pause_hint">As transferências do Steam fazem pausa quando prime um botão e continuam 30 segundos após a última pressão de um botão, para o Big Picture responder com fluidez. Não com a página Transferências aberta. Automático fá-lo quando o Steam desenha sem a GPU. Aplica-se ao iniciar o Steam.</string>
     <string name="perf_glthread">GL multithread</string>
@@ -1602,6 +1602,8 @@
     <string name="proton_remove_body">Os jogos definidos para esta versão têm de mudar para outro Proton.</string>
     <string name="proton_install_now">Instalar agora</string>
     <string name="proton_cancel_queued">Cancelar pedido pendente</string>
+    <string name="proton_auto_updates_title">Atualizações automáticas do Proton</string>
+    <string name="proton_auto_updates_hint">As novas versões são transferidas e instaladas em segundo plano. Desative para atualizar manualmente.</string>
     <string name="pckb_android">Teclado Android</string>
     <string name="pckb_hide">Ocultar  ✕</string>
     <string name="pckb_size">Tamanho no ecrã</string>
@@ -4113,6 +4115,8 @@
     <string name="setup_adb_pair">Depuração sem fios</string>
     <string name="setup_adb_pair_hint">Sincroniza o DroidDeck com a Depuração sem fios do Android para as opções acima. O limite de processos secundários continua desativado.</string>
     <string name="setup_adb_pair_button">Sincronizar</string>
+    <string name="setup_adb_pair_paired_hint">Sincronizado com a Depuração sem fios do Android. Sincronize novamente se o DroidDeck foi removido dos dispositivos sincronizados do Android.</string>
+    <string name="setup_adb_pair_again_button">Sincronizar novamente</string>
     <string name="tracking_recovery_look">Olhe em redor lentamente num ambiente bem iluminado.\nMantenha as câmaras de seguimento desobstruídas e viradas para móveis ou outros detalhes visíveis.</string>
     <string name="epic_client_missing">Não instalado</string>
     <string name="epic_client_open">Abrir</string>
@@ -4164,6 +4168,7 @@
     <string name="stores_itch_update_replaced">O programador substituiu esta versão por %1$s. Atualizar para ela?</string>
     <string name="xbox_filter_cloud">Nuvem</string>
     <string name="stores_xbox_cloud_settings">Definições da nuvem</string>
+    <string name="xbox_cloud_settings_save_failed">Não foi possível guardar as definições do Xbox Cloud</string>
     <string name="integration_title">Integração com o Steam</string>
     <string name="integration_count">%1$d de %2$d ativadas</string>
     <string name="integration_set_up">Configurar</string>
@@ -4450,7 +4455,7 @@
     <string name="steam_store_session_wait">Coloque primeiro em pausa a transferência do Steam</string>
     <string name="steam_store_linux_build">Este jogo instala a sua versão para Linux. Instale-o a partir do Steam.</string>
     <string name="game_zoom_title">Zoom do jogo</string>
-    <string name="game_zoom_hint" formatted="false">Ajuste a ampliação do jogo de 100% a 300%</string>
+    <string name="game_zoom_hint">Ajuste a ampliação do jogo de 100% a 300%</string>
     <string name="glasses_shortcut_group">Atalho no jogo</string>
     <string name="glasses_show_shortcut">Mostrar atalho do Smart Glasses</string>
     <string name="glasses_show_shortcut_hint">Mostrar o botão flutuante do Smart Glasses sobre o jogo.</string>

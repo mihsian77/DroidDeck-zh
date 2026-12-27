@@ -630,14 +630,14 @@
     <string name="perf_game_cores_group">게임 코어</string>
     <string name="perf_game_cores">게임 코어</string>
     <string name="perf_game_cores_hint">게임에서 사용하는 코어입니다. 모두 선택하면 Android가 자유롭게 스케줄링합니다.</string>
-    <string name="perf_steam_sleep">게임 중 Steam 메모리 비우기 (실험적)</string>
+    <string name="perf_steam_sleep">게임 중 Steam 메모리 비우기</string>
     <string name="perf_steam_sleep_hint">게임을 시작하고 1분이 지나면 Steam 메뉴를 치워 둡니다. 이후 Steam 메뉴가 조금 늦게 열립니다.</string>
     <string name="perf_pace_cores">안정적인 게임에서 전력 절약</string>
     <string name="perf_pace_cores_hint">게임이 안정적인 프레임 레이트를 유지하는 동안 느린 코어에서 실행하고, 뒤처지면 원래 코어로 되돌립니다.</string>
     <string name="perf_client_ui">클라이언트 UI</string>
     <string name="perf_steam_ui">Steam 인터페이스</string>
     <string name="perf_steam_ui_lite">가벼운 Steam 인터페이스</string>
-    <string name="perf_steam_ui_lite_hint">Steam의 흐림 효과와 긴 장식 애니메이션을 끕니다. Steam이 GPU 없이 그릴 때(대부분의 Mali 기기) 이것들이 Big Picture를 느리게 합니다. 자동은 이때 끕니다. Steam을 시작할 때 적용됩니다.</string>
+    <string name="perf_steam_ui_lite_hint">Big Picture의 부하를 줄이기 위해 Steam의 흐림 효과와 긴 장식 애니메이션을 끕니다. 자동 모드에서는 소프트웨어 합성이 확인된 경우에만 이 설정이 켜지며, GPU가 합성할 때는 꺼진 상태를 유지합니다. Steam 시작 시 적용됩니다.</string>
     <string name="perf_steam_download_pause">컨트롤을 사용하는 동안 다운로드 일시 중지</string>
     <string name="perf_steam_download_pause_hint">버튼을 누르면 Steam 다운로드가 일시 중지되고 마지막으로 누른 지 30초 후에 계속되어 Big Picture가 부드럽게 반응합니다. 다운로드 페이지가 열려 있을 때는 제외합니다. 자동은 Steam이 GPU 없이 그릴 때 이렇게 합니다. Steam을 시작할 때 적용됩니다.</string>
     <string name="perf_glthread">GL 멀티스레딩</string>
@@ -1595,6 +1595,8 @@
     <string name="proton_remove_body">이 버전으로 설정된 게임은 다른 Proton으로 전환해야 합니다.</string>
     <string name="proton_install_now">지금 설치</string>
     <string name="proton_cancel_queued">대기 취소</string>
+    <string name="proton_auto_updates_title">Proton 자동 업데이트</string>
+    <string name="proton_auto_updates_hint">새 빌드를 백그라운드에서 다운로드하고 설치합니다. 직접 업데이트하려면 끄세요.</string>
     <string name="pckb_android">Android 키보드</string>
     <string name="pckb_hide">숨기기 ✕</string>
     <string name="pckb_size">화면상 크기</string>
@@ -4037,6 +4039,8 @@
     <string name="setup_adb_pair">무선 디버깅</string>
     <string name="setup_adb_pair_hint">위 옵션을 위해 DroidDeck을 Android 무선 디버깅과 페어링합니다. 하위 프로세스 제한은 꺼진 상태로 유지됩니다.</string>
     <string name="setup_adb_pair_button">페어링</string>
+    <string name="setup_adb_pair_paired_hint">Android 무선 디버깅과 페어링되었습니다. Android의 페어링된 기기에서 DroidDeck을 제거한 경우 다시 페어링하세요.</string>
+    <string name="setup_adb_pair_again_button">다시 페어링</string>
     <string name="epic_client_missing">설치되지 않음</string>
     <string name="epic_client_open">열기</string>
     <string name="epic_client_install">설치</string>
@@ -4087,6 +4091,7 @@
     <string name="stores_itch_update_replaced">개발자가 이 빌드를 %1$s(으)로 교체했습니다. 업데이트할까요?</string>
     <string name="xbox_filter_cloud">클라우드</string>
     <string name="stores_xbox_cloud_settings">클라우드 설정</string>
+    <string name="xbox_cloud_settings_save_failed">Xbox Cloud 설정을 저장할 수 없습니다</string>
     <string name="integration_title">Steam 연동</string>
     <string name="integration_count">%2$d개 중 %1$d개 켜짐</string>
     <string name="integration_set_up">설정</string>
@@ -4386,7 +4391,7 @@
     <string name="steam_store_session_wait">먼저 Steam 다운로드를 일시 중지하세요</string>
     <string name="steam_store_linux_build">이 게임은 Linux 버전을 설치합니다. Steam에서 설치하세요.</string>
     <string name="game_zoom_title">게임 확대</string>
-    <string name="game_zoom_hint" formatted="false">게임 확대율을 100%에서 300%까지 조정합니다</string>
+    <string name="game_zoom_hint">게임 확대율을 100%에서 300%까지 조정합니다</string>
     <string name="glasses_shortcut_group">게임 내 바로가기</string>
     <string name="glasses_show_shortcut">Smart Glasses 바로가기 표시</string>
     <string name="glasses_show_shortcut_hint">게임 위에 떠 있는 Smart Glasses 버튼을 표시합니다.</string>

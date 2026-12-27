@@ -179,6 +179,8 @@ object ProtonExtras {
         cleanRemoved(toolsDir(context))
         forgetDeleted(context)
         keepBionicCurrent(context)
+        // Without any Proton the check still runs, or the first install would have nothing to fetch.
+        if (!force && !SessionPrefs.protonAutoUpdates(context) && ownProtonInstalled(context)) return false
         val file = latestFile(context)
         val seen: Map<String, String>
         val due: List<Tool>

@@ -1389,6 +1389,68 @@ class LaunchTest(FexTestCase):
         self.assertNotEqual(FEX["guest_environment"]({"portable": True}, env)["STEAM_COMPAT_DATA_PATH"], prefix)
         self.assertEqual(FEX["main"](["proton", str(proton)]), 2)
 
+    def test_an_xbox_game_on_x86_64_proton_gets_its_account_step(self):
+        proton = str(self.tmp / "Proton x86-64/proton")
+        command = ["proton", proton, "waitforexitandrun", "/games/Game.exe", "-windowed"]
+        xbox = mock.Mock(return_value=7)
+        healed = mock.Mock()
+        load = runpy.run_path
+
+        def modules(path, *args, **options):
+            return {"launch": helper} if path.endswith("/droiddeck-xbox") else load(path, *args, **options)
+
+        def helper(command, env, runner=(), ready=None):
+            return xbox(command, env, runner, ready)
+
+        def started(env=None, prepare=None):
+            emulated = mock.Mock(return_value=0)
+            with mock.patch.dict(G, {"launch": emulated, "prepare": prepare or mock.Mock(return_value={}),
+                                     "heal_launch_prefix": healed}), mock.patch.dict(os.environ, env or {}), \
+                    mock.patch("runpy.run_path", side_effect=modules):
+                code, said = self.quiet(FEX["main"], command)
+            return code, said, emulated
+
+        code, _, emulated = started()
+        self.assertEqual(code, 7)
+        emulated.assert_not_called()
+        self.assertEqual(xbox.call_args.args[0], command[1:])
+        self.assertEqual(xbox.call_args.args[2], (os.path.join(G["BIN_DIR"], "droiddeck-fex"), "proton"))
+
+        with self.subTest("a failed account step does not run the encrypted program"):
+            xbox.side_effect = RuntimeError("sign in again")
+            code, said, emulated = started()
+            self.assertEqual(code, 1)
+            self.assertIn("sign in again", said)
+            emulated.assert_not_called()
+
+        with self.subTest("nothing is written for the game when the emulator is not ready"):
+            xbox.side_effect = lambda command, env, runner, ready: ready()
+            code, _, emulated = started(prepare=mock.Mock(return_value=None))
+            self.assertEqual(code, 126)
+            healed.assert_not_called()
+            emulated.assert_not_called()
+            started()
+            healed.assert_called_once()
+
+        with self.subTest("other games start as before"):
+            xbox.side_effect = None
+            xbox.return_value = None
+            code, _, emulated = started()
+            self.assertEqual((code, emulated.call_args.args[0]), (0, command[1:]))
+
+        with self.subTest("the prepared game runs under the emulator with the environment it was given"):
+            xbox.reset_mock()
+            code, _, emulated = started({"DROIDDECK_XBOX_ACTIVE": "1", "WINEDLLOVERRIDES": "xgameruntime=n"})
+            self.assertEqual((code, emulated.call_args.args[0]), (0, command[1:]))
+            self.assertEqual(emulated.call_args.args[1]["WINEDLLOVERRIDES"], "xgameruntime=n")
+            xbox.assert_not_called()
+
+        with self.subTest("a helper from an earlier version leaves the launch as it was"):
+            helper = lambda command, env: self.fail("called an earlier helper")
+            code, said, emulated = started()
+            self.assertEqual((code, emulated.call_args.args[0]), (0, command[1:]))
+            self.assertIn("older", said)
+
     def test_native_programs_run_directly(self):
         program = self.write(self.tmp / "native", elf(183), 0o755)
         with mock.patch("os.execvpe") as native, mock.patch("os.execve") as emulated:
@@ -1987,6 +2049,26 @@ class GameEnvironmentTest(FexTestCase):
         self.assertEqual(launched["FEX_SMCCHECKS"], "mtrack")
         self.assertEqual(started["FEX_SMCCHECKS"], "none")
 
+    def test_game_environment_applies_live_audio_timing_before_config_overrides(self):
+        game = self.write(self.tmp / "Game/game.exe")
+        launch_dir = self.tmp / "session"
+        launch_dir.mkdir()
+        self.write(launch_dir / "audio-timing.json", json.dumps({
+            "version": 1,
+            "env": {"PULSE_LATENCY_MSEC": "120", "AUDIO_DIRECT_MS": "120"},
+        }))
+        config = self.write(self.tmp / "game-environment.json",
+                            json.dumps({"version": 1, "games": {"42": {"PULSE_LATENCY_MSEC": "80"}}}))
+        proton = ["/tool/proton", "waitforexitandrun", str(game)]
+        with mock.patch.dict(G, {"GAME_ENVIRONMENT": str(config)}), contextlib.redirect_stderr(io.StringIO()):
+            defaulted = G["game_environment"]({"SteamAppId": "99", "DD_LAUNCH_DIR": str(launch_dir)}, proton[2:], proton)
+            overridden = G["game_environment"]({"SteamAppId": "42", "DD_LAUNCH_DIR": str(launch_dir)}, proton[2:], proton)
+            skipped = G["game_environment"]({"SteamAppId": "99", "DD_LAUNCH_DIR": str(launch_dir)}, proton[2:], ["/tool/proton", "getcompatpath"])
+        self.assertEqual(defaulted["PULSE_LATENCY_MSEC"], "120")
+        self.assertEqual(defaulted["AUDIO_DIRECT_MS"], "120")
+        self.assertEqual(overridden["PULSE_LATENCY_MSEC"], "80")
+        self.assertNotIn("PULSE_LATENCY_MSEC", skipped)
+
     def pe(self, machine):
         image = bytearray(0x48)
         image[0:2] = b"MZ"
@@ -2042,6 +2124,21 @@ class GameEnvironmentTest(FexTestCase):
         _, log = self.start_proton(proton, env, config)
         self.assertIn("game settings were not applied", log)
         self.assertTrue(os.path.samefile(dll, builtin))
+
+    def test_the_registry_is_kept_and_comes_back(self):
+        proton, env, config, _, _ = self.x86_64_proton_and_prefix()
+        pfx = Path(env["STEAM_COMPAT_DATA_PATH"]) / "pfx"
+        good = b"WINE REGISTRY Version 2\n\n[Game]\n"
+        hives = [pfx / name for name in ("system.reg", "userdef.reg", "user.reg")]
+        for hive in hives:
+            hive.write_bytes(good)
+        self.start_proton(proton, env, config)
+        self.assertTrue((pfx / ".droiddeck-registry.zip").is_file())
+        for hive in hives:
+            hive.write_bytes(b"")
+        _, log = self.start_proton(proton, env, config)
+        self.assertIn("system.reg (last good copy)", log)
+        self.assertEqual([good] * 3, [hive.read_bytes() for hive in hives])
 
     def test_the_prefix_is_repaired_only_once_fex_is_ready(self):
         proton = self.write(self.tmp / "Proton x86-64/proton", "#!/usr/bin/python3\n", 0o755)

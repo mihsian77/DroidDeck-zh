@@ -636,14 +636,14 @@
     <string name="perf_game_cores_group">Ядра для ігор</string>
     <string name="perf_game_cores">Ядра для ігор</string>
     <string name="perf_game_cores_hint">Ядра для ігор. Якщо вибрано всі, Android розподіляє навантаження вільно.</string>
-    <string name="perf_steam_sleep">Звільняти пам’ять Steam під час гри (експериментально)</string>
+    <string name="perf_steam_sleep">Звільняти пам’ять Steam під час гри</string>
     <string name="perf_steam_sleep_hint">Через хвилину після початку гри прибирає меню Steam із пам’яті. Після цього меню Steam відкривається трохи пізніше.</string>
     <string name="perf_pace_cores">Заощаджувати енергію в стабільних іграх</string>
     <string name="perf_pace_cores_hint">Запускає гру на повільніших ядрах, поки вона тримає стабільну частоту кадрів, і повертає її на звичні ядра, щойно вона відстає.</string>
     <string name="perf_client_ui">Інтерфейс клієнта</string>
     <string name="perf_steam_ui">Інтерфейс Steam</string>
     <string name="perf_steam_ui_lite">Полегшений інтерфейс Steam</string>
-    <string name="perf_steam_ui_lite_hint">Вимикає розмиття та довгі декоративні анімації Steam, які сповільнюють Big Picture, коли Steam малює без GPU (більшість пристроїв із Mali). «Авто» вимикає їх у такому разі. Застосовується під час запуску Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Вимикає розмиття та довгі декоративні анімації Steam, зменшуючи навантаження на Big Picture. В автоматичному режимі цей параметр вмикається лише після підтвердження програмного компонування; коли інтерфейс компонує GPU, він залишається вимкненим. Застосовується під час запуску Steam.</string>
     <string name="perf_steam_download_pause">Призупиняти завантаження, поки ви користуєтеся керуванням</string>
     <string name="perf_steam_download_pause_hint">Завантаження Steam призупиняються при натисканні кнопки й продовжуються через 30 секунд після останнього натискання, щоб Big Picture працював плавно. Крім випадків, коли відкрита сторінка «Завантаження». «Авто» робить так, коли Steam малює без GPU. Застосовується під час запуску Steam.</string>
     <string name="perf_glthread">Багатопотоковий GL</string>
@@ -1621,6 +1621,8 @@
     <string name="proton_remove_body">Для ігор, налаштованих на цю версію, доведеться вибрати інший Proton.</string>
     <string name="proton_install_now">Встановити зараз</string>
     <string name="proton_cancel_queued">Прибрати з черги</string>
+    <string name="proton_auto_updates_title">Автоматичні оновлення Proton</string>
+    <string name="proton_auto_updates_hint">Нові збірки завантажуються та встановлюються у фоні. Вимкніть, щоб оновлювати вручну.</string>
     <string name="pckb_android">Клавіатура Android</string>
     <string name="pckb_hide">Сховати  ✕</string>
     <string name="pckb_size">Розмір на екрані</string>
@@ -4137,6 +4139,8 @@
     <string name="setup_adb_pair">Бездротове налагодження</string>
     <string name="setup_adb_pair_hint">Поєднує DroidDeck з бездротовим налагодженням Android для параметрів вище. Обмеження дочірніх процесів залишається вимкненим.</string>
     <string name="setup_adb_pair_button">Поєднати</string>
+    <string name="setup_adb_pair_paired_hint">Поєднано з бездротовим налагодженням Android. Поєднайте знову, якщо DroidDeck було видалено зі списку поєднаних пристроїв Android.</string>
+    <string name="setup_adb_pair_again_button">Поєднати знову</string>
     <string name="spatial_gpu_hint">Типово використовується CPU. Режим GPU є експериментальним і може спричинити перезапуск SteamVR. Вибір скидається після перезапуску відстеження.</string>
     <string name="epic_client_missing">Не встановлено</string>
     <string name="epic_client_open">Відкрити</string>
@@ -4188,6 +4192,7 @@
     <string name="stores_itch_update_replaced">Розробник замінив цю збірку на %1$s. Оновити до неї?</string>
     <string name="xbox_filter_cloud">Хмара</string>
     <string name="stores_xbox_cloud_settings">Налаштування хмари</string>
+    <string name="xbox_cloud_settings_save_failed">Не вдалося зберегти налаштування Xbox Cloud</string>
     <string name="integration_title">Інтеграція зі Steam</string>
     <string name="integration_count">Увімкнено %1$d з %2$d</string>
     <string name="integration_set_up">Налаштувати</string>
@@ -4490,7 +4495,7 @@
     <string name="steam_store_session_wait">Спочатку призупиніть завантаження Steam</string>
     <string name="steam_store_linux_build">Ця гра встановлює свою версію для Linux. Установіть її зі Steam.</string>
     <string name="game_zoom_title">Масштаб гри</string>
-    <string name="game_zoom_hint" formatted="false">Налаштуйте збільшення гри від 100% до 300%</string>
+    <string name="game_zoom_hint">Налаштуйте збільшення гри від 100% до 300%</string>
     <string name="glasses_shortcut_group">Ярлик у грі</string>
     <string name="glasses_show_shortcut">Показувати ярлик Smart Glasses</string>
     <string name="glasses_show_shortcut_hint">Показувати плаваючу кнопку Smart Glasses поверх гри.</string>

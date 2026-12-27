@@ -43,4 +43,18 @@ class NexusModsFilterTest {
         NexusPrefs.setShowAdult(context, false)
         assertFalse(NexusPrefs.showAdult.value)
     }
+
+    @Test
+    fun aSavedAnswerThatDisagreesWithTheTableIsAskedAgain() {
+        fun saved(domain: String) = org.json.JSONObject().put("id", 1).put("domain", domain).put("name", domain)
+        val missed = org.json.JSONObject().put("missed", 1L)
+        assertFalse(NexusGames.agreesWithTable(1173820L, saved("finalfantasy6")))
+        assertFalse(NexusGames.agreesWithTable(1173800L, missed))
+        assertTrue(NexusGames.agreesWithTable(1173820L, saved("finalfantasy6pixelremaster")))
+        assertTrue(NexusGames.agreesWithTable(1173820L, org.json.JSONObject().put("missed", 1L).put("asked", "finalfantasy6pixelremaster")))
+        assertTrue(NexusGames.agreesWithTable(1173820L, saved("finalfantasy6").put("asked", "finalfantasy6pixelremaster")))
+        assertFalse(NexusGames.agreesWithTable(1173820L, saved("finalfantasy6pixelremaster").put("asked", "finalfantasy6")))
+        assertTrue(NexusGames.agreesWithTable(480L, saved("anything")))
+        assertTrue(NexusGames.agreesWithTable(480L, missed))
+    }
 }

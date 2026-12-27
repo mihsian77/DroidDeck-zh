@@ -38,7 +38,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.ChevronRight
@@ -47,6 +46,7 @@ import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Schedule
@@ -136,7 +136,7 @@ internal fun ExplorerScreen(state: ExplorerState, modifier: Modifier = Modifier,
         val beside = maxWidth > maxHeight
         val sections = placeSections(state)
         Column(Modifier.fillMaxSize()) {
-            Toolbar(state, wide, sections, inTab)
+            Toolbar(state, wide, sections, inTab, onExit)
             Row(Modifier.weight(1f).fillMaxWidth()) {
                 if (wide) PlacesRail(stringResource(R.string.fm_rail_title), sections)
                 Panes(state, wide, beside, Modifier.weight(1f).fillMaxHeight())
@@ -330,19 +330,20 @@ private fun PickBar(state: ExplorerState) {
 }
 
 @Composable
-private fun Toolbar(state: ExplorerState, wide: Boolean, sections: List<RailSection>, inTab: Boolean) {
+private fun Toolbar(state: ExplorerState, wide: Boolean, sections: List<RailSection>, inTab: Boolean, onExit: (() -> Unit)?) {
     val tab = state.front
     val split = state.split && !state.secondShown
     val pick = state.pick
     val button = Modifier.size(40.dp)
     var places by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (onExit != null) HeaderIconButton(stringResource(R.string.common_close), Icons.Filled.Close, "files-close", button, onClick = onExit)
         if (!wide) Box {
             HeaderIconButton(stringResource(R.string.fm_rail_storage), Icons.Filled.Menu, "files-places", button) { places = true }
             if (places) PlacesMenu(sections) { places = false }
         }
-        HeaderIconButton(stringResource(R.string.fm_back), Icons.AutoMirrored.Filled.ArrowBack, "files-back", button, state.canGoBack) { state.back() }
-        HeaderIconButton(stringResource(R.string.fm_up_one_level), Icons.Filled.ArrowUpward, "files-up", button, Place.parent(tab.place, tab.root) != null) { state.up() }
+        if (wide || onExit == null) HeaderIconButton(stringResource(R.string.fm_back), Icons.AutoMirrored.Filled.ArrowBack, "files-back", button, state.canGoBack) { state.back() }
+        if (wide || pick?.title == null) HeaderIconButton(stringResource(R.string.fm_up_one_level), Icons.Filled.ArrowUpward, "files-up", button, Place.parent(tab.place, tab.root) != null) { state.up() }
         when {
             pick?.title != null -> Text(pick.title.trimEnd(' ', ':', '：'), color = MaterialTheme.colorScheme.onBackground, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
             wide && !split -> Crumbs(state, tab, false, Modifier.weight(1f))
@@ -353,7 +354,7 @@ private fun Toolbar(state: ExplorerState, wide: Boolean, sections: List<RailSect
         if (pick == null) HeaderIconButton(stringResource(R.string.fx_split), Icons.Filled.VerticalSplit, "files-split", button) {
             if (inTab && DualScreenPanel.available) state.showSecond(!state.secondWanted) else state.showSplit(!state.split)
         }
-        MenuButton(R.string.rail_more, Icons.Filled.Add, "files-more", button) { moreActions(state) }
+        MenuButton(R.string.rail_more, Icons.Filled.MoreVert, "files-more", button) { moreActions(state) }
     }
     if (pick?.title != null && wide) Crumbs(state, tab, false, Modifier.fillMaxWidth())
 }

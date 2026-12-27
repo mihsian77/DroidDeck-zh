@@ -174,6 +174,8 @@ internal class ExplorerState(context: Context, private val scope: CoroutineScope
     var returns by mutableIntStateOf(0)
     /** For when no launcher page is there to take a game itself. */
     val handOff: (File) -> Unit = { GameHandoff.send(this.context, it) }
+    /** A window opened on a folder leaves from there; the tab and the pickers go on up to the top of the storage first. */
+    private val climbs = saved || pick != null
     private val passwords = HashMap<String, String>()
     private val watchers = arrayOfNulls<FileObserver>(2)
 
@@ -391,13 +393,13 @@ internal class ExplorerState(context: Context, private val scope: CoroutineScope
             go(previous.first, tab, previous.second, record = false)
             return true
         }
-        val up = Place.parent(tab.place, tab.root) ?: return false
+        val up = Place.parent(tab.place, tab.root)?.takeIf { climbs } ?: return false
         go(up, tab, tab.root, record = false)
         return true
     }
 
     val canGoBack: Boolean get() = viewer != null || front.let { tab ->
-        tab.selecting || tab.searching || Place.parent(tab.place, tab.root) != null || tab.back.lastOrNull()?.let { (place, root) ->
+        tab.selecting || tab.searching || climbs && Place.parent(tab.place, tab.root) != null || tab.back.lastOrNull()?.let { (place, root) ->
             val here = tab.dir
             here == null || place !is Place.Folder || !backExitsAtRootHop(here, tab.root, place.dir to root)
         } == true

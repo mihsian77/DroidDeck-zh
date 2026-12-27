@@ -630,14 +630,14 @@
     <string name="perf_game_cores_group">Lõi game</string>
     <string name="perf_game_cores">Lõi game</string>
     <string name="perf_game_cores_hint">Lõi dành cho game. Khi chọn tất cả, Android tự do lập lịch.</string>
-    <string name="perf_steam_sleep">Giải phóng bộ nhớ của Steam khi chơi (thử nghiệm)</string>
+    <string name="perf_steam_sleep">Giải phóng bộ nhớ của Steam khi chơi</string>
     <string name="perf_steam_sleep_hint">Cất các menu của Steam sau một phút chơi game. Khi đó menu Steam mở chậm hơn một chút.</string>
     <string name="perf_pace_cores">Tiết kiệm pin với game ổn định</string>
     <string name="perf_pace_cores_hint">Chạy game trên các nhân chậm hơn khi game giữ tốc độ khung hình ổn định, và đưa game về các nhân thường dùng khi bị tụt lại.</string>
     <string name="perf_client_ui">Giao diện client</string>
     <string name="perf_steam_ui">Giao diện Steam</string>
     <string name="perf_steam_ui_lite">Giao diện Steam nhẹ hơn</string>
-    <string name="perf_steam_ui_lite_hint">Tắt hiệu ứng làm mờ và các hoạt ảnh trang trí dài của Steam, vốn làm Big Picture chậm khi Steam vẽ không dùng GPU (phần lớn thiết bị Mali). Tự động sẽ tắt chúng trong trường hợp đó. Áp dụng khi Steam khởi động.</string>
+    <string name="perf_steam_ui_lite_hint">Tắt hiệu ứng làm mờ và các hoạt ảnh trang trí dài của Steam để giảm tải cho Big Picture. Ở chế độ Tự động, tùy chọn này chỉ được bật sau khi xác nhận giao diện được tổng hợp bằng phần mềm; tùy chọn vẫn tắt khi GPU tổng hợp giao diện. Có hiệu lực khi Steam khởi động.</string>
     <string name="perf_steam_download_pause">Tạm dừng tải xuống khi bạn dùng nút điều khiển</string>
     <string name="perf_steam_download_pause_hint">Tải xuống của Steam tạm dừng khi bạn nhấn một nút và tiếp tục 30 giây sau lần nhấn cuối, để Big Picture phản hồi mượt mà. Không áp dụng khi trang Tải xuống đang mở. Tự động làm vậy khi Steam vẽ không dùng GPU. Áp dụng khi Steam khởi động.</string>
     <string name="perf_glthread">GL đa luồng</string>
@@ -1595,6 +1595,8 @@
     <string name="proton_remove_body">Game đang đặt dùng phiên bản này phải chuyển sang một Proton khác.</string>
     <string name="proton_install_now">Cài ngay</string>
     <string name="proton_cancel_queued">Hủy hàng chờ</string>
+    <string name="proton_auto_updates_title">Tự động cập nhật Proton</string>
+    <string name="proton_auto_updates_hint">Bản mới được tải xuống và cài đặt trong nền. Tắt để cập nhật thủ công.</string>
     <string name="pckb_android">Bàn phím Android</string>
     <string name="pckb_hide">Ẩn  ✕</string>
     <string name="pckb_size">Kích thước trên màn hình</string>
@@ -4036,6 +4038,8 @@
     <string name="setup_adb_pair">Gỡ lỗi qua mạng không dây</string>
     <string name="setup_adb_pair_hint">Ghép nối DroidDeck với Gỡ lỗi qua mạng không dây của Android cho các tùy chọn ở trên. Giới hạn tiến trình con vẫn tắt.</string>
     <string name="setup_adb_pair_button">Ghép nối</string>
+    <string name="setup_adb_pair_paired_hint">Đã ghép nối với Gỡ lỗi qua mạng không dây của Android. Hãy ghép nối lại nếu DroidDeck đã bị xóa khỏi danh sách thiết bị đã ghép nối của Android.</string>
+    <string name="setup_adb_pair_again_button">Ghép nối lại</string>
     <string name="tracking_recovery_look">Nhìn xung quanh chậm rãi trong phòng có đủ ánh sáng.\nGiữ cho camera theo dõi rõ ràng và hướng về phía đồ nội thất hoặc các chi tiết có thể nhìn thấy khác.</string>
     <string name="epic_client_missing">Chưa cài</string>
     <string name="epic_client_open">Mở</string>
@@ -4087,6 +4091,7 @@
     <string name="stores_itch_update_replaced">Nhà phát triển đã thay bản dựng này bằng %1$s. Cập nhật lên bản đó?</string>
     <string name="xbox_filter_cloud">Đám mây</string>
     <string name="stores_xbox_cloud_settings">Cài đặt đám mây</string>
+    <string name="xbox_cloud_settings_save_failed">Không thể lưu cài đặt Xbox Cloud</string>
     <string name="integration_title">Tích hợp Steam</string>
     <string name="integration_count">Bật %1$d/%2$d</string>
     <string name="integration_set_up">Thiết lập</string>
@@ -4386,7 +4391,7 @@
     <string name="steam_store_session_wait">Hãy tạm dừng tải xuống Steam trước</string>
     <string name="steam_store_linux_build">Trò chơi này cài bản dành cho Linux. Hãy cài từ Steam.</string>
     <string name="game_zoom_title">Thu phóng trò chơi</string>
-    <string name="game_zoom_hint" formatted="false">Điều chỉnh độ phóng đại trò chơi từ 100% đến 300%</string>
+    <string name="game_zoom_hint">Điều chỉnh độ phóng đại trò chơi từ 100% đến 300%</string>
     <string name="glasses_shortcut_group">Lối tắt trong trò chơi</string>
     <string name="glasses_show_shortcut">Hiển thị lối tắt Smart Glasses</string>
     <string name="glasses_show_shortcut_hint">Hiển thị nút Smart Glasses nổi phía trên trò chơi.</string>

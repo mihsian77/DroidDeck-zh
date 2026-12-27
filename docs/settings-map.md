@@ -29,6 +29,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Prepare shaders | Settings › Performance (`droiddeck://settings/performance`) | shader, compile, precompile, pre-compile, prepare, fossilize, cache, stutter |
 | Clear cached apps before a session | Settings › Performance (`droiddeck://settings/performance`) | memory, ram, crash, sleep, killed |
 | Background apps during a session | Settings › Performance (`droiddeck://settings/performance`) | memory, ram, background apps |
+| Wireless debugging | Settings › Performance (`droiddeck://settings/performance`) | wireless, debugging, adb, pair, memory |
 | Turnip: sysmem rendering | Settings › Performance (`droiddeck://settings/performance`) |  |
 | Skip Steam's xalia helper | Settings › Performance (`droiddeck://settings/performance`) |  |
 | droiddeck-esync | Settings › Performance (`droiddeck://settings/performance`) | esync, sync, wine |
@@ -91,6 +92,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Files | Tabs › Files | file manager, explorer, folder, zip, extract, copy, trash |
 | Storage | Tabs › Storage | sd card, space, uninstall, disk |
 | Phone storage in Linux | Tabs › Storage | sdcard, mount, privacy, files |
+| Automatic Proton updates | Tabs › Components | proton, update, updates, automatic, manual, download, stop |
 | Syncthing | Tabs › Syncthing | syncthing, saves |
 | Decky | Tabs › Decky | plugins, plugin store, homebrew, loader |
 | Companions | Tabs › Companions | dual screen, bottom screen, companion, ddcompanion, mods |
@@ -128,6 +130,8 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Desktop text fields | In-game menu › Controller | desktop, keyboard, pc, android, default, ime |
 | Report a problem | In-game menu › Session | logs, log, bug, crash, share, zip |
 | Background behavior | In-game menu › Session | sleep, background, native, resume |
+| Hibernate in background | In-game menu › Session | steam, adaptive suspend, save states, background |
+| Hibernate early on low memory | In-game menu › Session | steam, adaptive suspend, ram |
 
 ## Steam quick menu (•••)
 
@@ -145,5 +149,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | Offline mode | Steam or Desktop options (swipe up) › Steam | offline, steam |
 | Microphone | Steam or Desktop options (swipe up) › Audio | microphone, voice |
 | Background behavior | Steam or Desktop options (swipe up) › Session | sleep, background |
+| Hibernate in background | Steam or Desktop options (swipe up) › Session | steam, adaptive suspend, save states, background |
+| Hibernate early on low memory | Steam or Desktop options (swipe up) › Session | steam, adaptive suspend, ram |
 | Library | Steam or Desktop options (swipe up) › Library | second library, sd card, steam library |
 

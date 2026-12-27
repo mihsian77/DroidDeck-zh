@@ -970,7 +970,7 @@ object GuestWorkers {
             android.app.ApplicationExitInfo.REASON_OTHER -> "killed by Android"
             else -> "reason ${info.reason}"
         }
-        return "$code, $reason" + (info.description?.let { " ($it)" } ?: "")
+        return "$code, $reason, importance ${info.importance}" + (info.description?.let { " ($it)" } ?: "")
     }
 
     internal fun endCode(status: Int, assumedKill: Boolean): String = when {

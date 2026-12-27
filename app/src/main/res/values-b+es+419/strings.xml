@@ -633,14 +633,14 @@
     <string name="perf_game_cores_group">Núcleos de juegos</string>
     <string name="perf_game_cores">Núcleos de juegos</string>
     <string name="perf_game_cores_hint">Núcleos para los juegos. Con todos seleccionados, Android los asigna libremente.</string>
-    <string name="perf_steam_sleep">Liberar la memoria de Steam al jugar (experimental)</string>
+    <string name="perf_steam_sleep">Liberar la memoria de Steam al jugar</string>
     <string name="perf_steam_sleep_hint">Guarda los menús de Steam al minuto de empezar un juego. El menú de Steam tarda entonces un poco más en abrirse.</string>
     <string name="perf_pace_cores">Ahorrar energía en juegos estables</string>
     <string name="perf_pace_cores_hint">Ejecuta un juego en los núcleos más lentos mientras mantiene una tasa de fotogramas estable, y lo devuelve a sus núcleos habituales cuando se queda atrás.</string>
     <string name="perf_client_ui">Interfaz del cliente</string>
     <string name="perf_steam_ui">Interfaz de Steam</string>
     <string name="perf_steam_ui_lite">Interfaz de Steam más ligera</string>
-    <string name="perf_steam_ui_lite_hint">Desactiva el desenfoque y las animaciones decorativas largas de Steam, que hacen lento Big Picture cuando Steam dibuja sin la GPU (la mayoría de los dispositivos Mali). Auto las desactiva en ese caso. Se aplica al iniciar Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Desactiva el desenfoque y las animaciones decorativas largas de Steam para reducir la carga de Big Picture. En modo Auto, esta opción solo se activa cuando se confirma la composición por software; permanece desactivada cuando la GPU compone la interfaz. Se aplica al iniciar Steam.</string>
     <string name="perf_steam_download_pause">Pausar descargas mientras usas los controles</string>
     <string name="perf_steam_download_pause_hint">Las descargas de Steam se pausan al presionar un botón y continúan 30 segundos después de la última pulsación, para que Big Picture responda bien. No mientras la página de Descargas esté abierta. Auto lo hace cuando Steam dibuja sin la GPU. Se aplica al iniciar Steam.</string>
     <string name="perf_glthread">GL con subprocesos</string>
@@ -1681,6 +1681,8 @@
     <string name="proton_remove_body">Los juegos configurados con esta versión deberán cambiarse a otro Proton.</string>
     <string name="proton_install_now">Instalar ahora</string>
     <string name="proton_cancel_queued">Cancelar en cola</string>
+    <string name="proton_auto_updates_title">Actualizaciones automáticas de Proton</string>
+    <string name="proton_auto_updates_hint">Las versiones nuevas se descargan e instalan en segundo plano. Desactívalo para actualizar manualmente.</string>
     <string name="pckb_android">Teclado de Android</string>
     <string name="pckb_hide">Ocultar  ✕</string>
     <string name="pckb_size">Tamaño en pantalla</string>
@@ -4100,6 +4102,8 @@
     <string name="setup_adb_pair">Depuración inalámbrica</string>
     <string name="setup_adb_pair_hint">Vincula DroidDeck con la Depuración inalámbrica de Android para las opciones de arriba. El límite de procesos secundarios sigue desactivado.</string>
     <string name="setup_adb_pair_button">Vincular</string>
+    <string name="setup_adb_pair_paired_hint">Vinculado con la Depuración inalámbrica de Android. Vuelve a vincularlo si quitaste DroidDeck de los dispositivos vinculados de Android.</string>
+    <string name="setup_adb_pair_again_button">Volver a vincular</string>
     <string name="epic_client_missing">No instalada</string>
     <string name="epic_client_open">Abrir</string>
     <string name="epic_client_install">Instalar</string>
@@ -4150,6 +4154,7 @@
     <string name="stores_itch_update_replaced">El desarrollador reemplazó esta versión por %1$s. ¿Actualizar a ella?</string>
     <string name="xbox_filter_cloud">Nube</string>
     <string name="stores_xbox_cloud_settings">Configuración de nube</string>
+    <string name="xbox_cloud_settings_save_failed">No se pudo guardar la configuración de Xbox Cloud</string>
     <string name="integration_title">Integración con Steam</string>
     <string name="integration_count">%1$d de %2$d activadas</string>
     <string name="integration_set_up">Configurar</string>
@@ -4628,7 +4633,7 @@
     <string name="adbpair_reply_action">Ingresar código</string>
     <string name="adbpair_keypad_entered">Ingresaste %1$d de 6 dígitos</string>
     <string name="adbpair_keypad_delete">Eliminar el último dígito</string>
-    <string name="game_zoom_hint" formatted="false">Ajusta la ampliación del juego del 100 % al 300 %</string>
+    <string name="game_zoom_hint">Ajusta la ampliación del juego del 100 % al 300 %</string>
     <string name="game_zoom_title">Zoom del juego</string>
     <string name="game_zoom_value">%1$d%%</string>
     <string name="frame_gen_engine">Motor</string>

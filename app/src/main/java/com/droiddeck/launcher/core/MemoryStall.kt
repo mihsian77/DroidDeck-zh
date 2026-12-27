@@ -5,7 +5,11 @@ import java.io.File
 object MemoryStall {
     private const val FULL_AVG10 = 0.5
 
-    fun now(): Boolean = runCatching { stalling(File("/proc/pressure/memory").readText()) }.getOrDefault(false)
+    private val pressure = File("/proc/pressure/memory")
+
+    val readable: Boolean by lazy { runCatching { pressure.readText().isNotEmpty() }.getOrDefault(false) }
+
+    fun now(): Boolean = runCatching { stalling(pressure.readText()) }.getOrDefault(false)
 
     fun stalling(pressure: String): Boolean = pressure.lineSequence()
         .firstOrNull { it.startsWith("full ") }

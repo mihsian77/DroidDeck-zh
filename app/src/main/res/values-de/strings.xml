@@ -632,14 +632,14 @@
     <string name="perf_game_cores_group">Spielkerne</string>
     <string name="perf_game_cores">Spielkerne</string>
     <string name="perf_game_cores_hint">Kerne für Spiele. Sind alle ausgewählt, verteilt Android frei.</string>
-    <string name="perf_steam_sleep">Arbeitsspeicher von Steam beim Spielen freigeben (experimentell)</string>
+    <string name="perf_steam_sleep">Arbeitsspeicher von Steam beim Spielen freigeben</string>
     <string name="perf_steam_sleep_hint">Legt die Menüs von Steam eine Minute nach Spielbeginn beiseite. Das Steam-Menü öffnet sich dann etwas später.</string>
     <string name="perf_pace_cores">Strom sparen bei stabilen Spielen</string>
     <string name="perf_pace_cores_hint">Lässt ein Spiel auf den langsameren Kernen laufen, solange es eine stabile Bildrate hält, und gibt ihm seine üblichen Kerne zurück, sobald es zurückfällt.</string>
     <string name="perf_client_ui">Client-Oberfläche</string>
     <string name="perf_steam_ui">Steam-Oberfläche</string>
     <string name="perf_steam_ui_lite">Leichtere Steam-Oberfläche</string>
-    <string name="perf_steam_ui_lite_hint">Schaltet Steams Unschärfe und lange Zieranimationen ab, die Big Picture bremsen, wenn Steam ohne GPU zeichnet (die meisten Mali-Geräte). Auto schaltet sie dort ab. Gilt ab dem nächsten Steam-Start.</string>
+    <string name="perf_steam_ui_lite_hint">Deaktiviert Steams Unschärfe und lange Zieranimationen, um Big Picture zu entlasten. Im Auto-Modus wird diese Einstellung erst aktiviert, wenn Software-Komposition bestätigt wurde; bei GPU-Komposition bleibt sie deaktiviert. Gilt ab dem nächsten Steam-Start.</string>
     <string name="perf_steam_download_pause">Downloads pausieren, während du die Tasten benutzt</string>
     <string name="perf_steam_download_pause_hint">Steam-Downloads pausieren bei einem Tastendruck und laufen 30 Sekunden nach dem letzten Druck weiter, damit Big Picture flüssig bleibt. Nicht, solange die Download-Seite offen ist. Auto tut dies, wenn Steam ohne GPU zeichnet. Gilt ab dem nächsten Steam-Start.</string>
     <string name="perf_glthread">Threaded GL</string>
@@ -1595,6 +1595,8 @@
     <string name="proton_remove_body">Spiele, die diese Version nutzen, müssen auf ein anderes Proton umgestellt werden.</string>
     <string name="proton_install_now">Jetzt installieren</string>
     <string name="proton_cancel_queued">Vormerkung abbrechen</string>
+    <string name="proton_auto_updates_title">Automatische Proton-Updates</string>
+    <string name="proton_auto_updates_hint">Neue Versionen werden im Hintergrund geladen und installiert. Ausschalten, um manuell zu aktualisieren.</string>
     <string name="pckb_android">Android-Tastatur</string>
     <string name="pckb_hide">Ausblenden  ✕</string>
     <string name="pckb_size">Größe auf dem Bildschirm</string>
@@ -4064,6 +4066,8 @@
     <string name="setup_adb_pair">Debugging über WLAN</string>
     <string name="setup_adb_pair_hint">Koppelt DroidDeck mit „Debugging über WLAN“ von Android für die Optionen oben. Das Limit für untergeordnete Prozesse bleibt aus.</string>
     <string name="setup_adb_pair_button">Koppeln</string>
+    <string name="setup_adb_pair_paired_hint">Mit „Debugging über WLAN“ von Android gekoppelt. Erneut koppeln, falls DroidDeck aus den gekoppelten Geräten von Android entfernt wurde.</string>
+    <string name="setup_adb_pair_again_button">Erneut koppeln</string>
     <string name="epic_client_missing">Nicht installiert</string>
     <string name="epic_client_open">Öffnen</string>
     <string name="epic_client_install">Installieren</string>
@@ -4114,6 +4118,7 @@
     <string name="stores_itch_update_replaced">Der Entwickler hat diesen Build durch %1$s ersetzt. Darauf aktualisieren?</string>
     <string name="xbox_filter_cloud">Cloud</string>
     <string name="stores_xbox_cloud_settings">Cloud-Einstellungen</string>
+    <string name="xbox_cloud_settings_save_failed">Xbox Cloud-Einstellungen konnten nicht gespeichert werden</string>
     <string name="integration_title">Steam-Integration</string>
     <string name="integration_count">%1$d von %2$d an</string>
     <string name="integration_set_up">Einrichten</string>
@@ -4414,7 +4419,7 @@
     <string name="steam_store_session_wait">Pausiere zuerst den Steam-Download</string>
     <string name="steam_store_linux_build">Dieses Spiel installiert seine Linux-Version. Installiere es über Steam.</string>
     <string name="game_zoom_title">Spielzoom</string>
-    <string name="game_zoom_hint" formatted="false">Spielvergrößerung von 100 % bis 300 % anpassen</string>
+    <string name="game_zoom_hint">Spielvergrößerung von 100 % bis 300 % anpassen</string>
     <string name="glasses_shortcut_group">Ingame-Verknüpfung</string>
     <string name="glasses_show_shortcut">Smart-Glasses-Verknüpfung anzeigen</string>
     <string name="glasses_show_shortcut_hint">Die schwebende Smart-Glasses-Schaltfläche über dem Spiel anzeigen.</string>

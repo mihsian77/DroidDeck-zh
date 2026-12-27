@@ -376,7 +376,6 @@
     <string name="mode_return_after_game">遊戲結束後返回 DroidDeck</string>
     <string name="mode_return_after_game_hint">從 DroidDeck 或其他啟動器啟動的遊戲關閉後，Steam 會正常退出（先完成雲端存檔同步），並返回啟動位置。關閉：留在 Steam 中。</string>
     <string name="mode_shader_precache">著色器預先快取</string>
-    <string name="mode_valve_proton_on_demand">僅在需要時使用 Valve Proton</string>
     <string name="mode_shader_precache_hint">Steam 會為你的遊戲下載預先編譯的著色器並在背景處理，讓遊戲較不卡頓。關閉可節省流動數據用量、儲存空間和電量；遊戲則會改為在執行時編譯著色器。與 Steam 的「下載」&gt;「著色器預先快取」為同一個設定。下次工作階段生效。</string>
     <string name="mode_steam_repair">修復 Steam 用戶端</string>
     <string name="mode_steam_repair_hint">下次啟動 Steam 時重新下載 Steam 用戶端。如果 Steam 一直停留在載入畫面，請使用此功能。遊戲、登入資料和設定都會保留。</string>
@@ -631,14 +630,14 @@
     <string name="perf_game_cores_group">遊戲核心</string>
     <string name="perf_game_cores">遊戲核心</string>
     <string name="perf_game_cores_hint">供遊戲使用的核心。全選時由 Android 自由排程。</string>
-    <string name="perf_steam_sleep">遊戲時釋放 Steam 的記憶體（實驗性）</string>
+    <string name="perf_steam_sleep">遊戲時釋放 Steam 的記憶體</string>
     <string name="perf_steam_sleep_hint">遊戲開始一分鐘後收起 Steam 的選單。之後開啟 Steam 選單會稍慢一些。</string>
     <string name="perf_pace_cores">穩定的遊戲省電運行</string>
     <string name="perf_pace_cores_hint">遊戲幀率穩定時在較慢的核心上運行，一旦跟不上就回到原來的核心。</string>
     <string name="perf_client_ui">用戶端介面</string>
     <string name="perf_steam_ui">Steam 介面</string>
     <string name="perf_steam_ui_lite">更輕巧的 Steam 介面</string>
-    <string name="perf_steam_ui_lite_hint">關閉 Steam 的模糊效果和較長的裝飾動畫。當 Steam 不使用 GPU 繪製時（大部分 Mali 裝置），它們會令 Big Picture 變慢。自動會在這情況下關閉它們。在 Steam 啟動時生效。</string>
+    <string name="perf_steam_ui_lite_hint">關閉 Steam 的模糊效果及較長的裝飾動畫，以減輕 Big Picture 的負載。在自動模式下，只有確認使用軟件合成後才會啟用此設定；當 GPU 合成介面時，此設定會保持關閉。於 Steam 啟動時生效。</string>
     <string name="perf_steam_download_pause">使用按鍵時暫停下載</string>
     <string name="perf_steam_download_pause_hint">按下按鍵時 Steam 下載會暫停，並在最後一次按下 30 秒後繼續，令 Big Picture 保持流暢。下載頁面開啟時除外。自動會在 Steam 不使用 GPU 繪製時這樣做。在 Steam 啟動時生效。</string>
     <string name="perf_glthread">GL 多線程</string>
@@ -1591,6 +1590,8 @@
     <string name="proton_remove_body">設為使用此版本的遊戲須改用其他 Proton。</string>
     <string name="proton_install_now">立即安裝</string>
     <string name="proton_cancel_queued">取消排隊</string>
+    <string name="proton_auto_updates_title">自動更新 Proton</string>
+    <string name="proton_auto_updates_hint">新版本會在背景下載及安裝。關閉後可手動更新。</string>
     <string name="pckb_android">Android 鍵盤</string>
     <string name="pckb_hide">隱藏 ✕</string>
     <string name="pckb_size">畫面佔比</string>
@@ -4035,6 +4036,8 @@
     <string name="setup_adb_pair">無線偵錯</string>
     <string name="setup_adb_pair_hint">為上面的選項將 DroidDeck 與 Android 無線偵錯配對。子進程限制保持關閉。</string>
     <string name="setup_adb_pair_button">配對</string>
+    <string name="setup_adb_pair_paired_hint">已與 Android 無線偵錯配對。如果 DroidDeck 已從 Android 的已配對裝置中移除，請重新配對。</string>
+    <string name="setup_adb_pair_again_button">重新配對</string>
     <string name="epic_client_missing">未安裝</string>
     <string name="epic_client_open">開啟</string>
     <string name="epic_client_install">安裝</string>
@@ -4085,6 +4088,7 @@
     <string name="stores_itch_update_replaced">開發者已將此版本替換為 %1$s。要更新到該版本嗎？</string>
     <string name="xbox_filter_cloud">雲端</string>
     <string name="stores_xbox_cloud_settings">雲端設定</string>
+    <string name="xbox_cloud_settings_save_failed">無法儲存 Xbox Cloud 設定</string>
     <string name="integration_title">Steam 整合</string>
     <string name="integration_count">已開啟 %1$d/%2$d 項</string>
     <string name="integration_set_up">設定</string>
@@ -4421,6 +4425,7 @@
     <string name="loading_first_run">首次啟動還會下載 Proton Experimental（約 400 MB）並設定 Steam。此後啟動會快很多。</string>
     <string name="osc_rear_buttons">背部按鍵</string>
     <string name="osc_trackpads">觸控板</string>
+    <string name="mode_valve_proton_on_demand">僅在需要時使用 Valve Proton</string>
     <string name="drawer_manage_pages">整理頁面</string>
     <string name="drawer_page_more">更多</string>
     <string name="drawer_page_performance">效能</string>
@@ -4567,7 +4572,7 @@
     <string name="adbpair_reply_action">輸入配對碼</string>
     <string name="adbpair_keypad_entered">已輸入 %1$d/6 位</string>
     <string name="adbpair_keypad_delete">刪除末位數字</string>
-    <string name="game_zoom_hint" formatted="false">在 100% 至 300% 之間調整遊戲放大倍數</string>
+    <string name="game_zoom_hint">在 100% 至 300% 之間調整遊戲放大倍數</string>
     <string name="game_zoom_title">遊戲縮放</string>
     <string name="game_zoom_value">%1$d%%</string>
     <string name="frame_gen_engine">引擎</string>

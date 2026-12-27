@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.session
 
+import com.droiddeck.launcher.core.SteamSleep
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -123,6 +124,94 @@ class SessionSuspendControllerTest {
         fixture.controller.resume { assertTrue(it) }
         assertFalse(fixture.signals.drop(again).any { it.signal == URG })
         assertEquals(1, fixture.pagedIn.size)
+    }
+
+    @Test fun headlessWakeDefersAudioAndPageInUntilThePlayerReturns() {
+        val fixture = fixture(17)
+        fixture.control.writeText("0")
+        fixture.controller.freeze(pageOut = true) { assertTrue(it) }
+        val before = fixture.signals.size
+        fixture.controller.resume(readBack = false, resumeAudioOnWake = false) { assertTrue(it) }
+        assertTrue(fixture.game.threads.all { it.state == 'S' })
+        assertFalse(fixture.signals.drop(before).any { it.signal == URG })
+        assertTrue(fixture.pagedIn.isEmpty())
+        assertEquals(0, fixture.audioResumes)
+        fixture.controller.resume { assertTrue(it) }
+        assertEquals(1, fixture.audioResumes)
+        assertEquals(1, fixture.pagedIn.size)
+    }
+
+    @Test fun refreezingAfterAHeadlessWakeKeepsAudioSuspended() {
+        val fixture = fixture(17)
+        fixture.control.writeText("0")
+        fixture.controller.freeze(pageOut = true) { assertTrue(it) }
+        fixture.controller.resume(readBack = false, resumeAudioOnWake = false) { assertTrue(it) }
+        fixture.controller.freeze(pageOut = true) { assertTrue(it) }
+        assertTrue(fixture.game.threads.all { it.state == 't' })
+        assertEquals(0, fixture.audioResumes)
+        assertTrue(fixture.pagedIn.isEmpty())
+        fixture.controller.resume { assertTrue(it) }
+        assertEquals(1, fixture.audioResumes)
+    }
+
+    @Test fun failedHiddenRefreezeLeavesAudioAndPageInForTheNextVisibleWake() {
+        val fixture = fixture(17)
+        fixture.control.writeText("0")
+        fixture.controller.freeze(pageOut = true) { assertTrue(it) }
+        fixture.controller.resume(readBack = false, resumeAudioOnWake = false) { assertTrue(it) }
+        fixture.neverStop = true
+        fixture.controller.freeze(pageOut = true, resumeAudioOnFailure = false) { assertFalse(it) }
+        assertEquals(0, fixture.audioResumes)
+        assertTrue(fixture.pagedIn.isEmpty())
+        fixture.controller.resume { assertTrue(it) }
+        assertEquals(1, fixture.audioResumes)
+        assertTrue(fixture.pagedIn.isNotEmpty())
+    }
+
+    @Test fun aLostGuestOnHeadlessWakeCannotBeClearedByRefreezing() {
+        val fixture = fixture(17)
+        fixture.control.writeText("0")
+        fixture.controller.freeze(pageOut = true, spill = true) { assertTrue(it) }
+        fixture.readBackKills = true
+        fixture.controller.resume(readBack = false, resumeAudioOnWake = false) { assertFalse(it) }
+        assertTrue(fixture.controller.guestLost)
+        assertEquals(0, fixture.audioResumes)
+        val save = SessionService.AutomaticSave("auto")
+        val failure = SessionSnapshots.Failure("the session did not wake up", untouched = true)
+        assertEquals(SessionService.AutomaticSave.Outcome.WAKE_FAILED,
+            save.outcome(failure, false, fixture.controller.guestLost, fixture.controller.restoreOutstanding))
+    }
+
+    @Test fun heldWebHelpersStayHeldThroughASuspend() {
+        val fixture = fixture(17)
+        fixture.control.writeText("0")
+        fixture.addSecondSpiller()
+        fixture.otherHeld = true
+        fixture.other.threads.forEach { it.state = 't' }
+        fixture.other.tracer = HELPER
+        fixture.groups += Group(HELPER, OTHER, 0, mutableListOf(Task(HELPER, 5000, 'S')), comm = "zr-spill")
+        fixture.sync()
+        fun file(suffix: String) = File(fixture.control.parentFile, ".dd-zram.$suffix")
+        file("asleep").writeText("$OTHER")
+        file("hold.s$OTHER").writeText("4 3")
+        file("ack.s$OTHER").writeText("1000")
+        file("resume").writeText("3")
+        SteamSleep.control = fixture.control
+        try {
+            fixture.controller.freeze(pageOut = true) { assertTrue(it) }
+            assertEquals(listOf(GAME), fixture.signals.filter { it.signal == URG }.map { it.pid })
+            assertTrue(fixture.now < 7000)
+            fixture.controller.resume { assertTrue(it) }
+            assertTrue(fixture.game.threads.all { it.state == 'S' })
+            assertTrue(fixture.other.threads.all { it.state == 't' })
+            assertTrue(file("asleep").isFile)
+            assertEquals("3", file("resume").readText())
+            file("restored.s$OTHER").writeText("3")
+            fixture.controller.freeze(pageOut = true, spill = true) { }
+            assertFalse(file("asleep").exists())
+        } finally {
+            SteamSleep.control = null
+        }
     }
 
     @Test fun aSpillWritesThePreloadedGuestsToStorageBeforeTheyStop() {

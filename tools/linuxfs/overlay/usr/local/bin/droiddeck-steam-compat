@@ -332,6 +332,56 @@ TOOLS_JS = r"""
   return "installed";
 })()
 """
+DOWNLOAD_FEEDS_JS = r"""
+(() => {
+  if (window.__droiddeckFeeds) return "present";
+  const { Apps: apps, Downloads: downloads } = SteamClient, feeds = new Set(), lists = [];
+  const close = (feed) => { feed.handle?.unregister(); feed.handle = null; };
+  for (const name of ["RegisterForDownloadOverview", "RegisterForDownloadItems"]) {
+    const register = downloads[name];
+    if (typeof register !== "function") continue;
+    downloads[name] = (listener) => {
+      const feed = { open: () => { feed.handle = register.call(downloads, listener); } };
+      feed.open();
+      feeds.add(feed);
+      return { unregister: () => { feeds.delete(feed); close(feed); } };
+    };
+  }
+  const next = () => {
+    const [listener, list] = lists.shift() ?? [];
+    try { listener?.(list); } finally { self.timer = lists.length ? setTimeout(next, 100) : 0; }
+  };
+  const self = {
+    timer: 0,
+    // Timers stand still while the page is held, so one that is overdue runs as soon as it goes on.
+    pause: (ms, later = 3000) => {
+      feeds.forEach(close);
+      clearTimeout(self.timer);
+      self.timer = setTimeout(() => {
+        self.timer = setTimeout(next, later);
+        for (const feed of feeds) if (!feed.handle) feed.open();
+      }, ms);
+      return feeds.size;
+    },
+  };
+  // Nothing ends this subscription. Whenever another computer with Steam comes or goes it brings the whole game list, up to
+  // four times and 60 ms of work each, so the ones from a hold are handled in order once the Steam menu is drawn.
+  const register = apps?.RegisterForAppOverviewChanges;
+  if (typeof register === "function") apps.RegisterForAppOverviewChanges = (listener) => register.call(apps, (list) => {
+    if (self.timer && (lists.length || list?.byteLength > 65536)) lists.push([listener, list]);
+    else listener(list);
+  });
+  window.__droiddeckFeeds = self;
+  return "installed";
+})()
+"""
+HOLD = "/tmp/.dd-zram"
+FEED_PAUSE_MS = 15000
+# The ring holds 26 MB. The game list, sent again whenever another computer with Steam comes or goes, takes 2 MB each time.
+RING_LIMIT = 16 << 20
+RING_LOUD_SECONDS = 600
+# What only a game's request carries: a floating keyboard, a full-screen one, an overlay page, a purchase to approve.
+GAME_REQUESTS = (b"bEnterDismissesKeyboard", b"m_pchExistingText", b"unRequestingAppID", b"checkout.steampowered.com")
 TOOL_CHECK_SECONDS = 60
 TOOL_RETRY_SECONDS = 300
 SWITCH_BINDING = "droiddeckSwitchToDesktop"
@@ -438,7 +488,14 @@ FRAME_LIMIT_JS = r"""
     service = null;
   }
   if (!service || !settings?.clientSettings || typeof SteamClient.Settings?.SetSetting !== "function") return "unavailable";
+  // Steam saves the replacement as its own setting, so the limit it stands for has to outlive the session.
+  const KEY = "droiddeck-frame-limit";
   const self = { timer: null, wanted: null, written: null };
+  try {
+    const [wanted, written] = JSON.parse(window.localStorage.getItem(KEY));
+    Object.assign(self, { wanted: wanted || Infinity, written });
+  } catch (e) {
+  }
   const write = value => (__SET_SETTING__)(21002, value);
   self.check = async () => {
     if (!settings.clientSettings.gamescope_enable_app_target_framerate) return;
@@ -456,14 +513,19 @@ FRAME_LIMIT_JS = r"""
     if (value !== self.written) {
       self.wanted = value > 0 ? value : Infinity;
       self.written = null;
+      try { window.localStorage.removeItem(KEY); } catch (e) { }
     }
     if (!current.gamescope_enable_app_target_framerate) return;
-    const fitting = rates.filter(rate => rate <= self.wanted);
+    // Below 60, a panel at 144 Hz offers 48: a game made for 60 would lose every fifth frame, so 72 is closer to what
+    // was asked for. The panel's own rate would be no limit at all.
+    const most = rates.includes(self.wanted) ? self.wanted : Math.min(self.wanted * 1.2, Math.max(self.wanted, Math.max(...rates) - 1));
+    const fitting = rates.filter(rate => rate <= most);
     const next = fitting.length ? Math.max(...fitting) : Math.min(...rates);
     if (next === value) return;
     try {
       await write(next);
       self.written = next;
+      window.localStorage.setItem(KEY, JSON.stringify([Number.isFinite(self.wanted) ? self.wanted : 0, next]));
     } catch (e) {
     }
   };
@@ -482,6 +544,28 @@ FRAME_LIMIT_JS = r"""
 # 10 s and more (the hero art zoom, a focus pulse repeated 20 times after every move). A software-drawn UI
 # pays for both in every frame. Endless animations (spinners) and short ones keep running. The animation
 # rules are built from Steam's own stylesheets, so they follow its renamed classes.
+# With a game in front, Steam delivers the B that closed its menu once more right after the next Guide or quick
+# access press (76 to 159 ms measured), which closes the menu before it is drawn.
+MENU_KEEP_JS = r"""
+(() => {
+  const source = ((window.FocusNavController || {}).m_rgGamepadInputSources || []).find(s => s &&
+    typeof s.HandleControllerInputMessages === "function" && typeof s.OnButtonDown === "function");
+  if (!source) return "unavailable";
+  if (source.__droiddeckMenuKeep) return "present";
+  source.__droiddeckMenuKeep = true;
+  const B = 2, GUIDE = 27, QUICK_ACCESS = 28;
+  const down = source.OnButtonDown;
+  let opened = -Infinity;
+  source.OnButtonDown = function (button, ...rest) {
+    const now = performance.now();
+    if (button === GUIDE || button === QUICK_ACCESS) opened = now;
+    else if (button === B && now - opened < 300) return undefined;
+    return down.call(this, button, ...rest);
+  };
+  return "installed";
+})()
+"""
+
 UI_LITE_JS = r"""
 (() => {
   if (window.__droiddeckUiLite) return "present";
@@ -549,9 +633,26 @@ UI_LITE_JS = r"""
 # late under load, so the user counts as having resumed only once the pause has shown and gone; Steam's download
 # updates are watched for that, so a resume between two ticks is seen too. The shared context's own timers run
 # minutes late (Chromium's budget for a hidden page), so the helper drives the resume through tick().
+DOWNLOAD_PAUSE_OWNED_STATE_JS = r"""
+(() => {
+  const handler = window.__droiddeckDlPause || window.__droiddeckDlPauseRecovery;
+  const state = handler ? handler.tick() : "missing";
+  if (state !== "paused" && handler?.ours) return "owned:" + state;
+  if (state !== "paused" && handler) {
+    handler.stopped = true;
+    if (window.__droiddeckDlPauseRecovery === handler) delete window.__droiddeckDlPauseRecovery;
+    if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+  }
+  return state;
+})()
+"""
 DOWNLOAD_PAUSE_JS = r"""
 (() => {
-  if (window.__droiddeckDlPause) return "present";
+  if (window.__droiddeckDlPauseRecovery) {
+    if (!window.__droiddeckDlPause) window.__droiddeckDlPause = window.__droiddeckDlPauseRecovery;
+    delete window.__droiddeckDlPauseRecovery;
+  }
+  if (window.__droiddeckDlPause) { window.__droiddeckDlPause.stopped = false; return "present"; }
   const overview = () => {
     const o = typeof downloadsStore === "object" ? downloadsStore.m_DownloadOverview : null;
     return o && o.get ? o.get("0") : null;
@@ -559,14 +660,19 @@ DOWNLOAD_PAUSE_JS = r"""
   if (typeof SteamClient?.Downloads?.EnableAllDownloads !== "function" ||
       typeof SteamClient?.Input?.RegisterForControllerInputMessages !== "function" || !overview()) return "unavailable";
   const IDLE = 30000, KEY = "droiddeckDownloadsPaused";
-  const self = { last: 0, ours: false, sawPaused: false, appid: 0, left: 0, note: "" };
+  const self = { last: 0, ours: false, sawPaused: false, stopped: false, appid: 0, left: window.__droiddeckDlPauseLeft || 0, note: "" };
   const downloadsPage = () => [...(window.g_PopupManager?.GetPopups?.() || [])]
     .some(p => (p?.window?.location?.pathname || "").includes("/downloads"));
   const enable = on => {
     SteamClient.Downloads.EnableAllDownloads(on, "0");
     self.ours = !on;
     self.sawPaused = false;
-    try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, "1"); } catch (e) {}
+    if (on) {
+      try { localStorage.removeItem(KEY); delete window.__droiddeckDlPauseMarkerUnsafe; }
+      catch (e) { window.__droiddeckDlPauseMarkerUnsafe = true; }
+    } else {
+      try { localStorage.setItem(KEY, "1"); delete window.__droiddeckDlPauseMarkerUnsafe; } catch (e) {}
+    }
   };
   const watch = () => {
     const o = overview();
@@ -575,16 +681,19 @@ DOWNLOAD_PAUSE_JS = r"""
     else if (self.sawPaused) {
       self.ours = false;
       self.left = self.appid;
+      window.__droiddeckDlPauseLeft = self.left;
       self.note = "left to the user";
-      try { localStorage.removeItem(KEY); } catch (e) {}
+      try { localStorage.removeItem(KEY); delete window.__droiddeckDlPauseMarkerUnsafe; }
+      catch (e) { window.__droiddeckDlPauseMarkerUnsafe = true; }
     }
   };
   let flag = null;
   try { flag = localStorage.getItem(KEY); } catch (e) {}
-  if (flag) enable(true);
+  if (flag && !window.__droiddeckDlPauseMarkerUnsafe) enable(true);
   // Steam's own handler updates the store for the same message; the check runs after it.
   SteamClient.Downloads.RegisterForDownloadOverview?.(() => Promise.resolve().then(watch));
   SteamClient.Input.RegisterForControllerInputMessages(() => {
+    if (self.stopped) return;
     self.last = Date.now();
     const o = overview();
     if (!o || !o.update_appid || self.ours || o.update_appid === self.left || o.paused ||
@@ -606,12 +715,92 @@ DOWNLOAD_PAUSE_JS = r"""
 DOWNLOAD_PAUSE_TICK_JS = "window.__droiddeckDlPause ? window.__droiddeckDlPause.tick() : 'missing'"
 DOWNLOAD_PAUSE_UNDO_JS = r"""
 (() => {
-  let flag = null;
-  try { flag = localStorage.getItem("droiddeckDownloadsPaused"); } catch (e) {}
+  const overview = () => {
+    const store = typeof downloadsStore === "object" ? downloadsStore.m_DownloadOverview : null;
+    return store && store.get ? store.get("0") : null;
+  };
+  const deferOwned = false;
+  let flag = null, markerReadFailed = false;
+  try { flag = localStorage.getItem("droiddeckDownloadsPaused"); } catch (e) { markerReadFailed = true; }
+  const handler = window.__droiddeckDlPause || window.__droiddeckDlPauseRecovery;
+  if (deferOwned && handler?.ours) {
+    // Keep observing controller input and the live pause while Auto is undecided, even if storage is unreadable.
+    // Keep recovery ticks active without accepting new pauses or extending the idle deadline.
+    handler.stopped = true;
+    return "owned";
+  }
+  if (!markerReadFailed && !flag && handler?.ours) {
+    // Without a durable marker, Off cannot prove a later paused overview belongs to this handler.
+    handler.stopped = true;
+    handler.ours = false;
+    handler.sawPaused = false;
+    if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+    if (window.__droiddeckDlPauseRecovery === handler) delete window.__droiddeckDlPauseRecovery;
+    return "unavailable";
+  }
+  if (markerReadFailed && handler?.ours) {
+    // An unreadable marker cannot prove that a paused overview still belongs to this owner.
+    handler.stopped = true;
+    const current = overview();
+    if (current?.paused && current.update_appid && handler.appid &&
+        current.update_appid !== handler.appid) {
+      window.__droiddeckDlPauseMarkerUnsafe = true;
+      return "unavailable";
+    }
+    handler.last = 0;
+    const state = handler.tick();
+    if (handler.ours) return "owned:" + state;
+    if (markerReadFailed) window.__droiddeckDlPauseMarkerUnsafe = true;
+    if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+    if (window.__droiddeckDlPauseRecovery === handler) delete window.__droiddeckDlPauseRecovery;
+    return state || "unavailable";
+  }
+  if (markerReadFailed && handler && !handler.ours) {
+    // A failed read cannot distinguish an absent marker from a stale one; never let it authorize a later resume.
+    window.__droiddeckDlPauseMarkerUnsafe = true;
+    handler.stopped = true;
+    if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+    if (window.__droiddeckDlPauseRecovery === handler) delete window.__droiddeckDlPauseRecovery;
+    return "unavailable";
+  }
+  if (deferOwned && flag) return "deferred";
+  if (handler?.ours && flag) {
+    handler.stopped = true;
+    window.__droiddeckDlPauseRecovery = handler;
+    if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+    return "owned";
+  }
+  if (handler) {
+    handler.stopped = true;
+    handler.ours = false;
+    handler.sawPaused = false;
+    if (flag) {
+      try { localStorage.removeItem("droiddeckDownloadsPaused"); }
+      catch (e) {
+        window.__droiddeckDlPauseMarkerUnsafe = true;
+        // Retire this stopped callback so an enabled rollback installs a fresh one.
+        if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+        if (window.__droiddeckDlPauseRecovery === handler) delete window.__droiddeckDlPauseRecovery;
+        return "unavailable";
+      }
+    }
+    if (window.__droiddeckDlPause === handler) delete window.__droiddeckDlPause;
+    if (window.__droiddeckDlPauseRecovery === handler) delete window.__droiddeckDlPauseRecovery;
+    return flag ? "cleared" : "";
+  }
   if (!flag) return "";
+  if (window.__droiddeckDlPauseMarkerUnsafe) {
+    try { localStorage.removeItem("droiddeckDownloadsPaused"); }
+    catch (e) { return "unavailable"; }
+    delete window.__droiddeckDlPauseMarkerUnsafe;
+    return "resumed";
+  }
   if (typeof SteamClient?.Downloads?.EnableAllDownloads !== "function") return "unavailable";
-  SteamClient.Downloads.EnableAllDownloads(true, "0");
-  try { localStorage.removeItem("droiddeckDownloadsPaused"); } catch (e) {}
+  try { SteamClient.Downloads.EnableAllDownloads(true, "0"); } catch (e) { return "unavailable"; }
+  try { localStorage.removeItem("droiddeckDownloadsPaused"); } catch (e) {
+    window.__droiddeckDlPauseMarkerUnsafe = true;
+    return "unavailable";
+  }
   return "resumed";
 })()
 """
@@ -1322,6 +1511,18 @@ class Page:
         return events
 
 
+def gpu_compositing_status(status):
+    """Return GPU, software, or unknown from Chrome's reported compositor status."""
+    value = status.get("gpu_compositing") if isinstance(status, dict) else None
+    if not isinstance(value, str) or not value:
+        return None
+    if value.startswith("enabled"):
+        return True
+    if "software" in value:
+        return False
+    return None
+
+
 def gpu_compositing(port):
     """Chrome's own word on its compositor: True on the GPU, False on the CPU, None while it cannot tell. A web helper
     started without --disable-gpu can still composite on the CPU: on the Mali bridge its EGL window surface fails
@@ -1341,8 +1542,7 @@ def gpu_compositing(port):
         return None
     finally:
         page.ws.close()
-    value = status.get("gpu_compositing")
-    return value.startswith("enabled") if isinstance(value, str) and value else None
+    return gpu_compositing_status(status)
 
 
 def shared_context(port):
@@ -1351,6 +1551,50 @@ def shared_context(port):
             path = target["webSocketDebuggerUrl"].split("/", 3)[3]
             return "/" + path
     return None
+
+
+def message_rings(pids):
+    """The shared memory through which the client and its pages send each other messages."""
+    names = set()
+    for pid in pids:
+        try:
+            with open("/proc/%d/maps" % pid) as maps:
+                names.update(os.path.basename(line.split()[-1]) for line in maps if "-Shm_" in line)
+        except OSError:
+            pass
+    return [os.path.join("/dev/shm", name) for name in names]
+
+
+def ring_news(path, seen):
+    """(end, waiting, new bytes) of a ring, from an earlier end or from what its reader has not taken; None for other files."""
+    try:
+        with open(path, "rb") as ring:
+            start, end, size, waiting = struct.unpack("<4I", ring.read(16))
+            if size + 16 > os.fstat(ring.fileno()).st_size or max(start, end, waiting) > size or not size:
+                return None
+            start = start if seen is None else seen
+            if start == end or waiting > RING_LIMIT:
+                return end, waiting, b""
+            ring.seek(16 + start)
+            if start < end:
+                return end, waiting, ring.read(end - start)
+            news = ring.read(size - start)
+            ring.seek(16)
+            return end, waiting, news + ring.read(end)
+    except (OSError, struct.error):
+        return None
+
+
+def wake_steam():
+    try:
+        with open(HOLD + ".resume") as f:
+            count = int(f.read())
+    except FileNotFoundError:
+        count = 0
+    with open(HOLD + ".resume.compat.new", "w") as f:
+        f.write(str(count + 1))
+    os.unlink(HOLD + ".asleep")
+    os.replace(HOLD + ".resume.compat.new", HOLD + ".resume")
 
 
 class Watcher:
@@ -1538,6 +1782,8 @@ class Helper:
         self.controls_installed = False
         self.frame_limit_state = None
         self.frame_limit_retry = 0
+        self.menu_keep_state = None
+        self.menu_keep_retry = 0
         self.hdr_state = None
         self.hdr_installed = False
         self.hdr_retry = 0
@@ -1834,14 +2080,30 @@ class Helper:
             return
         self.download_pause_next = time.monotonic() + 6
         if not self.wants(self.download_pause):
-            # Off (or Auto on the GPU): still undo a pause an earlier session left behind, once.
-            decided = self.download_pause == "0" or self.software_ui is not None
-            if decided and not self.download_pause_undone:
+            # Recover an owned pause even while Auto is waiting for a compositor answer.
+            if not self.download_pause_undone:
                 try:
-                    undo = self.page.evaluate(DOWNLOAD_PAUSE_UNDO_JS)
-                    if undo == "resumed":
-                        say("download pause: resumed a pause left by an earlier session")
-                    self.download_pause_undone = undo != "unavailable"
+                    defer_owned = self.download_pause == "auto" and self.software_ui is None
+                    script = DOWNLOAD_PAUSE_UNDO_JS.replace("const deferOwned = false;", "const deferOwned = %s;" % json.dumps(defer_owned))
+                    undo = self.page.evaluate(script)
+                    if undo == "owned" or (isinstance(undo, str) and undo.startswith("owned:")):
+                        # A cleanup tick can report ownership directly; do not mark recovery complete while it remains owned.
+                        if undo == "owned":
+                            state = self.page.evaluate(DOWNLOAD_PAUSE_OWNED_STATE_JS)
+                            owned = state.startswith("owned:")
+                            if owned:
+                                state = state[len("owned:"):]
+                        else:
+                            state, owned = undo[len("owned:"):], True
+                        if state != self.download_pause_state and state not in ("", "paused"):
+                            say("download pause: %s" % state)
+                        self.download_pause_state = state
+                        self.download_pause_undone = not owned and state != "paused" and (
+                            self.download_pause == "0" or self.software_ui is not None)
+                    else:
+                        if undo == "resumed":
+                            say("download pause: resumed a pause left by an earlier session")
+                        self.download_pause_undone = undo != "unavailable" and (self.download_pause == "0" or self.software_ui is not None)
                 except RuntimeError:
                     pass
             return
@@ -1892,6 +2154,18 @@ class Helper:
         self.frame_limit_state = state
         self.frame_limit_retry = time.monotonic() + 10
 
+    def sync_menu_keep(self):
+        if self.menu_keep_state in ("installed", "present") or time.monotonic() < self.menu_keep_retry:
+            return
+        try:
+            state = self.page.evaluate(MENU_KEEP_JS)
+        except RuntimeError as e:
+            state = "failed (%s)" % e
+        if state != self.menu_keep_state:
+            say("Steam menu keeps open: %s" % state)
+        self.menu_keep_state = state
+        self.menu_keep_retry = time.monotonic() + 10
+
     def open_chooser(self, payload):
         try:
             request = json.loads(payload)
@@ -1901,10 +2175,10 @@ class Helper:
                 raise ValueError("options are not an object")
         except (ValueError, KeyError, TypeError) as e:
             say("ignored a file dialog request (%s)" % e)
-            return
+            return False
         if self.chooser is not None:
             self.finish_chooser(ident, None)
-            return
+            return True
         command = [sys.executable, os.path.realpath(__file__), "--choose-file"]
         data = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
         for root in (self.steam_root, os.path.join(data, "Steam")):
@@ -1921,9 +2195,10 @@ class Helper:
         except OSError as e:
             say("could not open a file dialog (%s)" % e)
             self.finish_chooser(ident, None)
-            return
+            return True
         say("file dialog open: %s" % (options.get("strTitle") or "untitled"))
         self.chooser = (ident, proc)
+        return True
 
     def chooser_done(self):
         ident, proc = self.chooser
@@ -1962,6 +2237,7 @@ class Helper:
         try:
             if page.evaluate("typeof SteamClient === 'object' && typeof SteamClient.WebUITransport === 'object'") is not True:
                 raise LookupError("SteamClient is not ready")
+            page.evaluate(DOWNLOAD_FEEDS_JS)
             if self.files_only:
                 page.call("Runtime.addBinding", {"name": FILE_BINDING})
                 page.evaluate(FILE_JS)
@@ -2000,6 +2276,8 @@ class Helper:
         self.controls_installed = False
         self.frame_limit_state = None
         self.frame_limit_retry = 0
+        self.menu_keep_state = None
+        self.menu_keep_retry = 0
         self.hdr_state = None
         self.hdr_installed = False
         self.hdr_retry = 0
@@ -2291,22 +2569,69 @@ class Helper:
         if vr_games and (self.vr_launch is None or self.vr_launch.poll() is not None):
             say("preparing SteamVR for library app(s): " + ", ".join(sorted(vr_games)))
             self.vr_launch = launch_steamvr()
+        file_requests = set()
         for e in events:
             if called(e, BRIGHTNESS_BINDING):
                 brightness_request(e.get("params", {}).get("payload"))
             if called(e, HDR_BINDING):
                 hdr_request(e.get("params", {}).get("payload"))
             if called(e, FILE_BINDING) and isinstance(e.get("params", {}).get("payload"), str):
-                self.open_chooser(e["params"]["payload"])
+                payload = e["params"]["payload"]
+                try:
+                    ident = int(json.loads(payload)["id"])
+                except (ValueError, KeyError, TypeError):
+                    self.open_chooser(payload)
+                else:
+                    if ident not in file_requests and self.open_chooser(payload):
+                        file_requests.add(ident)
             if called(e, CLOUD_BINDING):
                 request = cloud_request(e.get("params", {}).get("payload"))
                 if request:
                     self.cloud_sync(*request)
         return events
 
+    def sync_hold(self):
+        """While the session holds Steam's pages nothing here can ask them, and what the client sends them piles up."""
+        if self.page is not None and os.path.exists(HOLD + ".quiet"):
+            self.page.evaluate("window.__droiddeckFeeds.pause(%d)" % FEED_PAUSE_MS)
+            # All they hold goes to storage and comes back when the Steam menu opens, garbage included.
+            self.page.call("HeapProfiler.collectGarbage")
+            os.unlink(HOLD + ".quiet")
+            # The session holds them within a tick. A question asked in between would wait for as long as they are held.
+            deadline = time.monotonic() + 8
+            while not os.path.exists(HOLD + ".asleep") and time.monotonic() < deadline:
+                time.sleep(0.1)
+        seen, since = {}, time.monotonic()
+        while True:
+            try:
+                with open(HOLD + ".asleep") as f:
+                    pids = [int(pid) for pid in f.read().split()]
+            except (OSError, ValueError):
+                return
+            if not seen:
+                seen = dict.fromkeys(message_rings(pids))
+            for path in seen:
+                ring = ring_news(path, seen[path])
+                if ring is None:
+                    continue
+                seen[path], waiting, news = ring
+                full = waiting > RING_LIMIT
+                if not full and not any(request in news for request in GAME_REQUESTS):
+                    continue
+                say("waking Steam's pages: %s" % ("%d bytes wait for them" % waiting if full else "the game asks for them"))
+                try:
+                    if full and time.monotonic() - since < RING_LOUD_SECONDS:
+                        open(HOLD + ".loud", "w").close()
+                    wake_steam()
+                except (OSError, ValueError):
+                    pass
+                return
+            time.sleep(0.25)
+
     def serve_files(self):
         say("attached to the client on port %d for its file dialogs" % self.port)
         while True:
+            self.sync_hold()
             self.sync_controls()
             self.sync_windows()
             self.sync_motion()
@@ -2333,8 +2658,10 @@ class Helper:
         self.ensure_tools(refresh=retry)
         trim_memory()
         while True:
+            self.sync_hold()
             self.sync_controls()
             self.sync_frame_limit()
+            self.sync_menu_keep()
             self.sync_hdr()
             self.sync_windows()
             self.sync_motion()
@@ -2409,6 +2736,7 @@ def main():
         failures = 0
         while True:
             try:
+                helper.sync_hold()
                 helper.attach()
                 failures = 0
                 helper.serve(None)
@@ -2419,7 +2747,7 @@ def main():
                     helper.page.ws.close()
                     helper.page = None
                 failures += 1
-            time.sleep(min(2 * max(failures, 1), 10))
+            time.sleep(min(0.5 * max(failures, 1), 1))
     os.makedirs(COMPAT["COMPAT_DIR"], exist_ok=True)
     watcher = Watcher([COMPAT["state_path"]("request.json"), COMPAT["state_path"]("games.json"),
                        os.path.join(steam_root, "appcache", "appinfo.vdf")] +
@@ -2430,6 +2758,7 @@ def main():
     last = None
     while True:
         try:
+            helper.sync_hold()
             helper.attach()
             failures = 0
             last = None
@@ -2445,7 +2774,8 @@ def main():
                 say("waiting for the client (%s)" % e)
             last = str(e)
             failures += 1
-        time.sleep(min(2 * max(failures, 1), 10))
+        # Steam's pages subscribe to the downloads about a second after they load, and must find our wrapper there.
+        time.sleep(min(0.5 * max(failures, 1), 1))
 
 
 if __name__ == "__main__":

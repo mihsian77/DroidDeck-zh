@@ -140,11 +140,12 @@ def register_classes(proton, prefix, env):
     text = 'Windows Registry Editor Version 5.00\r\n\r\n' + ''.join(
         '[HKEY_LOCAL_MACHINE\\%s%s]\r\n"DllPath"="C:\\\\windows\\\\system32\\\\%s"\r\n\r\n' % (CLASS_KEY, name, dll)
         for name, dll in missing)
-    with tempfile.TemporaryDirectory(prefix='droiddeck-xbox-') as temporary:
+    guest_tempdir = runpy.run_path(str(BIN / 'droiddeck-store-launch'))['guest_tempdir']
+    with guest_tempdir('droiddeck-xbox-') as temporary:
         source = Path(temporary) / 'classes.reg'
         source.write_bytes(b'\xff\xfe' + text.encode('utf-16-le'))
         try:
-            failed = subprocess.run([proton, 'run', 'reg.exe', 'import', 'Z:' + str(source).replace('/', '\\')],
+            failed = subprocess.run([*proton, 'run', 'reg.exe', 'import', 'Z:' + str(source).replace('/', '\\')],
                                     stdout=sys.stderr, env=env, timeout=90).returncode != 0
         except subprocess.TimeoutExpired:
             failed = True
@@ -231,7 +232,7 @@ def remove_gameinput_service(proton, prefix, env, installed=False):
         if '[%s]' % GAMEINPUT_SERVICE.replace('\\', '\\\\').lower() not in registry.lower():
             return
     try:
-        code = subprocess.run([proton, 'run', 'reg.exe', 'delete', 'HKLM\\' + GAMEINPUT_SERVICE, '/f'],
+        code = subprocess.run([*proton, 'run', 'reg.exe', 'delete', 'HKLM\\' + GAMEINPUT_SERVICE, '/f'],
                               stdout=sys.stderr, env=env, timeout=90).returncode
     except subprocess.TimeoutExpired:
         print('droiddeck-xbox: GameInput service class could not be removed (reg.exe timed out); launching with it',
@@ -297,9 +298,9 @@ def run_install_actions(proton, prefix, exe, env):
             continue
         windows = 'Z:' + str(target).replace('/', '\\')
         if target.suffix.lower() == '.msi':
-            command = [proton, 'run', 'msiexec', '/i', windows, *arguments]
+            command = [*proton, 'run', 'msiexec', '/i', windows, *arguments]
         else:
-            command = [proton, 'run', windows, *arguments]
+            command = [*proton, 'run', windows, *arguments]
         try:
             code = subprocess.run(command, stdout=sys.stderr, env=env, timeout=600).returncode
         except (OSError, subprocess.TimeoutExpired):
@@ -340,7 +341,7 @@ def view_drive(prefix, exe):
     return exe, None
 
 
-def wine(argv, source_env=None):
+def wine(argv, source_env=None, runner=()):
     source_env = os.environ if source_env is None else source_env
     with open(source_env['DROIDDECK_XBOX_COMMAND_FILE'], encoding='utf-8') as file:
         command = json.load(file)
@@ -350,10 +351,11 @@ def wine(argv, source_env=None):
     for name in ('DROIDDECK_XBOX_CREDENTIAL_SOCKET', 'DROIDDECK_XBOX_CREDENTIAL_PORT', 'DROIDDECK_XBOX_CREDENTIAL_KEY'):
         env.pop(name, None)
     env.pop('DROIDDECK_XBOX_COMMAND_FILE', None)
+    proton = [*runner, command[0]]
     prefix = Path(source_env['STEAM_COMPAT_DATA_PATH']) / 'pfx'
     prefix.parent.mkdir(parents=True, exist_ok=True)
     if not (prefix / 'system.reg').is_file():
-        result = subprocess.run([command[0], 'run', 'cmd', '/c', 'exit', '0'], stdout=sys.stderr, env=env)
+        result = subprocess.run([*proton, 'run', 'cmd', '/c', 'exit', '0'], stdout=sys.stderr, env=env)
         if result.returncode:
             return result.returncode
     system = prefix / 'drive_c/windows/system32'
@@ -363,13 +365,13 @@ def wine(argv, source_env=None):
         if target.is_symlink():
             target.unlink()
         shutil.copyfile(RUNTIME / 'windows' / name, target)
-    register_classes(command[0], prefix, env)
-    run_install_actions(command[0], prefix, argv[0], env)
+    register_classes(proton, prefix, env)
+    run_install_actions(proton, prefix, argv[0], env)
     overrides = ';'.join(name[:-4] + '=n' for name in DLLS if name != 'libnghttp2.dll')
     env['WINEDLLOVERRIDES'] = overrides + ';' + env.get('WINEDLLOVERRIDES', '')
     exe, drive = view_drive(prefix, argv[0])
     try:
-        return subprocess.call([*command[:2], exe, *command[3:]], env=env)
+        return subprocess.call([*proton, command[1], exe, *command[3:]], env=env)
     finally:
         if drive is not None:
             try:
@@ -609,7 +611,7 @@ def resolve_launch_exe(folder, sidecar, requested, prepared):
     return str(req_path)
 
 
-def launch(command, env):
+def launch(command, env, runner=(), ready=None):
     if len(command) < 3 or command[1] != 'waitforexitandrun' or env.get('DROIDDECK_XBOX_ACTIVE') == '1':
         return None
     try:
@@ -621,6 +623,8 @@ def launch(command, env):
     if found is None or found[1].get('store') != 'xbox':
         return None
     folder, sidecar = found
+    if ready:
+        ready()
     for name in DLLS:
         if not (RUNTIME / 'windows' / name).is_file():
             raise RuntimeError('Xbox Windows runtime is missing; update the Linux runtime')
@@ -671,7 +675,7 @@ def launch(command, env):
                 stage_playfab_proxy(folder)
             except Exception as error:
                 print('droiddeck-xbox: PlayFab save proxy skipped (%s)' % error, file=sys.stderr)
-            return wine([resolve_launch_exe(folder, sidecar, command[2], reply['exe'])], owned_env)
+            return wine([resolve_launch_exe(folder, sidecar, command[2], reply['exe'])], owned_env, runner)
     finally:
         stopped.set()
         close()

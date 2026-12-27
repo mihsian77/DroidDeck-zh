@@ -634,14 +634,14 @@
     <string name="perf_game_cores_group">Cœurs de jeu</string>
     <string name="perf_game_cores">Cœurs de jeu</string>
     <string name="perf_game_cores_hint">Cœurs utilisés par les jeux. Si tous sont sélectionnés, Android planifie librement.</string>
-    <string name="perf_steam_sleep">Libérer la mémoire de Steam en jeu (expérimental)</string>
+    <string name="perf_steam_sleep">Libérer la mémoire de Steam en jeu</string>
     <string name="perf_steam_sleep_hint">Met les menus de Steam de côté une minute après le début d’un jeu. Le menu Steam s’ouvre alors un peu plus tard.</string>
     <string name="perf_pace_cores">Économiser l\'énergie dans les jeux stables</string>
     <string name="perf_pace_cores_hint">Fait tourner un jeu sur les cœurs plus lents tant qu\'il tient une fréquence d\'images stable, et le remet sur ses cœurs habituels dès qu\'il prend du retard.</string>
     <string name="perf_client_ui">Interface du client</string>
     <string name="perf_steam_ui">Interface de Steam</string>
     <string name="perf_steam_ui_lite">Interface de Steam allégée</string>
-    <string name="perf_steam_ui_lite_hint">Désactive le flou et les longues animations décoratives de Steam, qui ralentissent Big Picture quand Steam dessine sans le GPU (la plupart des appareils Mali). Auto les désactive dans ce cas. S’applique au démarrage de Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Désactive le flou et les longues animations décoratives de Steam afin de réduire la charge de Big Picture. En mode Auto, ce paramètre n’est activé qu’après confirmation de la composition logicielle ; il reste désactivé lorsque le GPU compose l’interface. S’applique au démarrage de Steam.</string>
     <string name="perf_steam_download_pause">Suspendre les téléchargements pendant l’utilisation des commandes</string>
     <string name="perf_steam_download_pause_hint">Les téléchargements Steam se mettent en pause quand vous appuyez sur un bouton et reprennent 30 secondes après votre dernier appui, pour que Big Picture reste fluide. Pas quand la page Téléchargements est ouverte. Auto le fait quand Steam dessine sans le GPU. S’applique au démarrage de Steam.</string>
     <string name="perf_glthread">Multithread GL</string>
@@ -1611,6 +1611,8 @@
     <string name="proton_remove_body">Les jeux configurés sur cette version devront passer à un autre Proton.</string>
     <string name="proton_install_now">Installer maintenant</string>
     <string name="proton_cancel_queued">Annuler la file d\'attente</string>
+    <string name="proton_auto_updates_title">Mises à jour automatiques de Proton</string>
+    <string name="proton_auto_updates_hint">Les nouvelles versions sont téléchargées et installées en arrière-plan. Désactivez pour mettre à jour manuellement.</string>
     <string name="pckb_android">Clavier Android</string>
     <string name="pckb_hide">Masquer ✕</string>
     <string name="pckb_size">Taille à l\'écran</string>
@@ -4099,6 +4101,8 @@
     <string name="setup_adb_pair">Débogage sans fil</string>
     <string name="setup_adb_pair_hint">Associe DroidDeck au débogage sans fil d\'Android pour les options ci-dessus. La limite des processus enfants reste désactivée.</string>
     <string name="setup_adb_pair_button">Associer</string>
+    <string name="setup_adb_pair_paired_hint">Associé au débogage sans fil d\'Android. Associez-le de nouveau si DroidDeck a été retiré des appareils associés d\'Android.</string>
+    <string name="setup_adb_pair_again_button">Réassocier</string>
     <string name="epic_client_missing">Non installé</string>
     <string name="epic_client_open">Ouvrir</string>
     <string name="epic_client_install">Installer</string>
@@ -4149,6 +4153,7 @@
     <string name="stores_itch_update_replaced">Le développeur a remplacé cette version par %1$s. Mettre à jour vers celle-ci ?</string>
     <string name="xbox_filter_cloud">Cloud</string>
     <string name="stores_xbox_cloud_settings">Paramètres cloud</string>
+    <string name="xbox_cloud_settings_save_failed">Impossible d’enregistrer les paramètres Xbox Cloud</string>
     <string name="integration_title">Intégration Steam</string>
     <string name="integration_count">%1$d sur %2$d activés</string>
     <string name="integration_set_up">Configurer</string>
@@ -4450,7 +4455,7 @@
     <string name="steam_store_session_wait">Mettez d\'abord en pause le téléchargement Steam</string>
     <string name="steam_store_linux_build">Ce jeu installe sa version Linux. Installez-le depuis Steam.</string>
     <string name="game_zoom_title">Zoom du jeu</string>
-    <string name="game_zoom_hint" formatted="false">Réglez le grossissement du jeu de 100 % à 300 %</string>
+    <string name="game_zoom_hint">Réglez le grossissement du jeu de 100 % à 300 %</string>
     <string name="glasses_shortcut_group">Raccourci en jeu</string>
     <string name="glasses_show_shortcut">Afficher le raccourci Smart Glasses</string>
     <string name="glasses_show_shortcut_hint">Afficher le bouton flottant Smart Glasses par-dessus le jeu.</string>

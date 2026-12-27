@@ -97,6 +97,9 @@ class ModeSettings(
     val pen: SessionPrefs.Pen? = null,
     val suspendPolicy: String,
     val steamDownloadsInBackground: Boolean = false,
+    val adaptiveDelay: Int = 0,
+    val adaptiveLowMemory: Boolean = true,
+    val snapshotsOn: Boolean = false,
     val diskSpill: Boolean = false,
     val pipSupported: Boolean = false,
     val pipAutoEnter: Boolean = false,
@@ -167,6 +170,8 @@ class ModeSettingsActions(
     val onPenPalm: (Boolean) -> Unit = {},
     val onSuspendPolicy: (String) -> Unit,
     val onSteamDownloadsInBackground: (Boolean) -> Unit = {},
+    val onAdaptiveDelay: (Int) -> Unit = {},
+    val onAdaptiveLowMemory: (Boolean) -> Unit = {},
     val onDiskSpill: (Boolean) -> Unit = {},
     val onPipAutoEnter: (Boolean) -> Unit = {},
     val onOsc: (String) -> Unit,
@@ -487,6 +492,9 @@ fun ModeSheetRows(s: ModeSettings, a: ModeSettingsActions, tab: String, extras: 
                 stringResource(R.string.mode_background_downloads_hint),
                 s.steamDownloadsInBackground, onChange = a.onSteamDownloadsInBackground,
             )
+            if (steam) AdaptiveSuspendRows(
+                host, s.snapshotsOn, s.adaptiveDelay, s.adaptiveLowMemory, a.onAdaptiveDelay, a.onAdaptiveLowMemory,
+            )
             if (SessionPrefs.DISK_SPILL_AVAILABLE && (s.suspendPolicy != SessionPrefs.SUSPEND_NEVER || s.diskSpill)) ToggleRow(
                 host, "disk-spill", stringResource(R.string.mode_disk_spill),
                 stringResource(R.string.mode_disk_spill_hint), s.diskSpill, onChange = a.onDiskSpill,
@@ -646,8 +654,16 @@ fun ModeSheetRows(s: ModeSettings, a: ModeSettingsActions, tab: String, extras: 
 internal fun ProtonOptions(
     syncBackend: String, fexPreset: String, forceSsbs: Boolean,
     onSyncBackend: (String) -> Unit, onFexPreset: (String) -> Unit, onForceSsbs: (Boolean) -> Unit,
+    protonAutoUpdates: Boolean = true,
+    onProtonAutoUpdates: (Boolean) -> Unit = {},
 ) {
     val host = rememberMenuHost()
+    ToggleRow(
+        host, "proton-auto-updates",
+        stringResource(R.string.proton_auto_updates_title),
+        stringResource(R.string.proton_auto_updates_hint),
+        protonAutoUpdates, onChange = onProtonAutoUpdates,
+    )
     SettingsRow(stringResource(R.string.sync_backend_title), stringResource(R.string.sync_backend_hint), stacked = true) {
         SegmentedTabs(
             listOf(
