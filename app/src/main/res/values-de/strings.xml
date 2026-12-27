@@ -4419,7 +4419,7 @@
     <string name="steam_store_session_wait">Pausiere zuerst den Steam-Download</string>
     <string name="steam_store_linux_build">Dieses Spiel installiert seine Linux-Version. Installiere es über Steam.</string>
     <string name="game_zoom_title">Spielzoom</string>
-    <string name="game_zoom_hint">Spielvergrößerung von 100 % bis 300 % anpassen</string>
+    <string name="game_zoom_hint" formatted="false">Spielvergrößerung von 100 % bis 300 % anpassen</string>
     <string name="glasses_shortcut_group">Ingame-Verknüpfung</string>
     <string name="glasses_show_shortcut">Smart-Glasses-Verknüpfung anzeigen</string>
     <string name="glasses_show_shortcut_hint">Die schwebende Smart-Glasses-Schaltfläche über dem Spiel anzeigen.</string>
