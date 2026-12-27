@@ -5783,4 +5783,20 @@
     <string name="feedback_validation_contact_too_long">联系方式超过 120 字</string>
     <string name="feedback_validation_body_too_long">反馈正文超过 5000 字，请精简描述</string>
     <string name="feedback_retry">重试</string>
+
+    <string name="frozen_hibernated">已自动休眠</string>
+    <string name="hibernated_resume">点按继续上次的进度</string>
+    <string name="hibernated_title">%1$s 已休眠并保存到存储</string>
+    <string name="mode_hibernate">后台休眠</string>
+    <string name="mode_hibernate_hint">切换应用后，将已暂停的游戏保存到存储，即使 Android 将其关闭也可恢复。关闭屏幕会取消计时。</string>
+    <string name="mode_hibernate_low_memory">内存不足时提前休眠</string>
+    <string name="mode_hibernate_low_memory_hint">使用其他应用时，如果 Android 内存不足，会提前保存。</string>
+    <string name="mode_hibernate_minutes">%1$d 分钟</string>
+    <string name="mode_hibernate_note">只保留最新的自动保存。手动即时存档会单独保留。</string>
+    <string name="mode_hibernate_requires_states">打开“即时存档”，在设置中开启此功能，然后重新开始 Steam 会话。</string>
+    <string name="proton_auto_updates_hint">新版本会在后台下载并安装。关闭后可手动更新。</string>
+    <string name="proton_auto_updates_title">自动更新 Proton</string>
+    <string name="setup_adb_pair_again_button">重新配对</string>
+    <string name="setup_adb_pair_paired_hint">已与 Android 无线调试配对。如果 DroidDeck 已从 Android 的已配对设备中移除，请重新配对。</string>
+    <string name="xbox_cloud_settings_save_failed">无法保存 Xbox Cloud 设置</string>
 </resources>
