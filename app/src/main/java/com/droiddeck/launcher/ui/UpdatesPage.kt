@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -136,6 +137,16 @@ internal fun UpdatesPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
                 SectionLabel(stringResource(R.string.upd_channel))
                 ChannelPicker(u, ua) { StatusPanel(s, u, ua, me, embedded = it) }
             }
+            val feedback: @Composable () -> Unit = {
+                SectionLabel(stringResource(R.string.feedback_group), top = 22.dp)
+                ActionRow(
+                    label = stringResource(R.string.feedback_title),
+                    hint = stringResource(R.string.feedback_summary),
+                    button = stringResource(R.string.store_open),
+                    onClick = { FeedbackUi.show() },
+                    modifier = Modifier.testTag("updates-feedback"),
+                )
+            }
             val testers: @Composable () -> Unit = {
                 SectionLabel(stringResource(R.string.upd_testers), top = 22.dp)
                 ToggleRow(
@@ -148,6 +159,7 @@ internal fun UpdatesPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
                     installed()
                     Box(Modifier.height(18.dp))
                     channel()
+                    feedback()
                     testers()
                 }
             } else {
@@ -158,6 +170,7 @@ internal fun UpdatesPage(s: FrontEndState, a: FrontEndActions, modifier: Modifie
                     }
                     Column(Modifier.weight(1.15f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
                         channel()
+                        feedback()
                     }
                 }
             }
