@@ -1,10 +1,14 @@
 package com.droiddeck.launcher.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +45,8 @@ import androidx.compose.ui.unit.sp
 import com.droiddeck.launcher.R
 import com.droiddeck.launcher.core.GameEnvironment
 import com.droiddeck.launcher.core.GameEnvironmentOptions
+import com.droiddeck.launcher.core.GameEnvironmentPresets
+import com.droiddeck.launcher.displayNameOf
 import com.droiddeck.launcher.frontend.Library
 import com.droiddeck.launcher.session.GameEnvironmentStore
 import com.droiddeck.launcher.session.SessionPrefs
@@ -92,7 +98,11 @@ internal fun GameEnvironmentEditor(byPad: Boolean, initialScope: String = "", on
     var menu by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    var noticeError by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<EnvironmentVariableEdit?>(null) }
+    var importScope by remember { mutableStateOf("") }
+    var pendingExport by remember { mutableStateOf<String?>(null) }
     val preset = SessionPrefs.fexPreset(context)
     val forceSsbs = SessionPrefs.forceSsbs(context)
     val firstFocus = remember { FocusRequester() }
@@ -119,6 +129,82 @@ internal fun GameEnvironmentEditor(byPad: Boolean, initialScope: String = "", on
     val shared = stringResource(R.string.game_env_shared)
     val profileName = if (scope.isEmpty()) shared
         else games.firstOrNull { it.first == scope }?.second ?: stringResource(R.string.game_env_profile, scope)
+    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        val base = config ?: return@rememberLauncherForActivityResult
+        val target = importScope
+        busy = true
+        notice = null
+        coroutine.launch {
+            val parsed = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
+                        val buffer = ByteArray(GameEnvironmentPresets.MAX_BYTES + 1)
+                        var total = 0
+                        while (total < buffer.size) {
+                            val read = input.read(buffer, total, buffer.size - total)
+                            if (read < 0) break
+                            total += read
+                        }
+                        buffer.copyOf(total)
+                    } ?: return@runCatching GameEnvironmentPresets.Parsed.Invalid
+                    GameEnvironmentPresets.parse(displayNameOf(uri).orEmpty(), bytes)
+                }.getOrDefault(GameEnvironmentPresets.Parsed.Invalid)
+            }
+            when (parsed) {
+                is GameEnvironmentPresets.Parsed.Ready -> {
+                    val next = base.withEntries(target, base.entries(target) + parsed.values)
+                    val result = runCatching { withContext(Dispatchers.IO) { GameEnvironmentStore.save(context, next) } }
+                    result.onSuccess {
+                        config = next
+                        error = false
+                        notice = context.getString(R.string.game_env_import_done, parsed.values.size, parsed.skipped)
+                        noticeError = false
+                    }.onFailure {
+                        notice = context.getString(R.string.game_env_error)
+                        noticeError = true
+                    }
+                }
+                GameEnvironmentPresets.Parsed.Box64Only -> {
+                    notice = context.getString(R.string.game_env_preset_unsupported)
+                    noticeError = true
+                }
+                GameEnvironmentPresets.Parsed.Invalid -> {
+                    notice = context.getString(R.string.game_env_preset_invalid)
+                    noticeError = true
+                }
+            }
+            busy = false
+        }
+    }
+    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        val text = pendingExport
+        pendingExport = null
+        if (uri == null || text == null) return@rememberLauncherForActivityResult
+        busy = true
+        coroutine.launch {
+            val saved = withContext(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
+                }.getOrDefault(false)
+            }
+            notice = context.getString(if (saved) R.string.game_env_preset_exported else R.string.game_env_error)
+            noticeError = !saved
+            busy = false
+        }
+    }
+    fun importPreset() {
+        importScope = scope
+        notice = null
+        importer.launch(arrayOf("*/*"))
+    }
+    fun exportPreset() {
+        val base = config ?: return
+        val label = if (scope.isEmpty()) shared else games.firstOrNull { it.first == scope }?.second ?: profileName
+        pendingExport = GameEnvironmentPresets.export(label, GameEnvironment.effective(base, preset, scope, forceSsbs))
+        notice = null
+        exporter.launch(GameEnvironmentPresets.fileName(label))
+    }
 
     AppDialog(shown, close, "gameEnv", wide = false) {
         PadFocus(byPad, firstFocus)
@@ -156,6 +242,7 @@ internal fun GameEnvironmentEditor(byPad: Boolean, initialScope: String = "", on
             }
         }
         if (error) Small(stringResource(R.string.game_env_error), error = true)
+        notice?.let { Small(it, error = noticeError) }
         if (current == null && !error) Small(stringResource(R.string.game_env_loading))
         if (current != null) {
             val own = current.entries(scope)
@@ -174,6 +261,10 @@ internal fun GameEnvironmentEditor(byPad: Boolean, initialScope: String = "", on
                     )
                 }
             }
+        }
+        if (current != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton(stringResource(R.string.game_env_import_preset), enabled = !busy, compact = true) { importPreset() }
+            SecondaryButton(stringResource(R.string.game_env_export_preset), enabled = !busy, compact = true) { exportPreset() }
         }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 4.dp)) {

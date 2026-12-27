@@ -118,6 +118,12 @@
     <string name="game_env_open">Open</string>
     <string name="game_env_profile">Game %1$s</string>
     <string name="game_env_add">Add variable</string>
+    <string name="game_env_import_preset">Import preset</string>
+    <string name="game_env_export_preset">Export preset</string>
+    <string name="game_env_import_done">Imported %1$d variables; skipped %2$d unsupported.</string>
+    <string name="game_env_preset_unsupported">This MiceWine .mwp preset only contains Box64 settings. DroidDeck uses FEX presets.</string>
+    <string name="game_env_preset_invalid">Couldn\'t read this preset file.</string>
+    <string name="game_env_preset_exported">Preset exported.</string>
     <string name="game_env_name">Variable name</string>
     <string name="game_env_value">Value</string>
     <string name="game_env_save">Save</string>
