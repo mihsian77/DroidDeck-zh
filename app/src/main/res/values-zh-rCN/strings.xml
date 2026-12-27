@@ -5582,28 +5582,28 @@
     <string name="wow_chat_game">在游戏内输入</string>
 
     <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
-    <string name="drawer_page_tasks">Tasks</string>
-    <string name="tasks_end">End</string>
-    <string name="tasks_game">Game</string>
-    <string name="tasks_no_windows">No windows are open</string>
-    <string name="tasks_not_running">Not running</string>
-    <string name="tasks_run">Run program…</string>
-    <string name="tasks_run_title">Run program</string>
-    <string name="tasks_switch">Switch to</string>
-    <string name="tasks_switch_failed">Could not switch to that window</string>
-    <string name="tasks_windows">Windows</string>
-    <string name="trainer_add">Add trainer</string>
-    <string name="trainer_args">Arguments</string>
-    <string name="trainer_delay">Delay</string>
-    <string name="trainer_delay_value">%1$d s</string>
-    <string name="trainer_enabled">Run with the game</string>
-    <string name="trainer_move_down">Move down</string>
-    <string name="trainer_move_up">Move up</string>
-    <string name="trainer_off">Off</string>
-    <string name="trainer_program">Program</string>
-    <string name="trainer_remove">Remove trainer</string>
-    <string name="trainer_remove_confirm">Remove trainer?</string>
-    <string name="trainer_title">Trainers</string>
+    <string name="drawer_page_tasks">任务</string>
+    <string name="tasks_end">结束</string>
+    <string name="tasks_game">游戏</string>
+    <string name="tasks_no_windows">当前没有打开的窗口</string>
+    <string name="tasks_not_running">未运行</string>
+    <string name="tasks_run">运行程序…</string>
+    <string name="tasks_run_title">运行程序</string>
+    <string name="tasks_switch">切换</string>
+    <string name="tasks_switch_failed">无法切换到该窗口</string>
+    <string name="tasks_windows">窗口</string>
+    <string name="trainer_add">添加修改器</string>
+    <string name="trainer_args">参数</string>
+    <string name="trainer_delay">延迟</string>
+    <string name="trainer_delay_value">%1$d 秒</string>
+    <string name="trainer_enabled">随游戏运行</string>
+    <string name="trainer_move_down">下移</string>
+    <string name="trainer_move_up">上移</string>
+    <string name="trainer_off">未启用</string>
+    <string name="trainer_program">程序</string>
+    <string name="trainer_remove">移除修改器</string>
+    <string name="trainer_remove_confirm">移除修改器？</string>
+    <string name="trainer_title">修改器</string>
 
     <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
     <string name="cloud_mac_local">GOG 没有为 macOS 版提供云存档。存档保留在此设备上。</string>
