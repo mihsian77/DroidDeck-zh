@@ -85,6 +85,7 @@ internal fun PadFocus(byPad: Boolean, target: FocusRequester) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GameEnvironmentEditor(byPad: Boolean, initialScope: String = "", onClose: () -> Unit) {
     val context = LocalContext.current
@@ -148,7 +149,7 @@ internal fun GameEnvironmentEditor(byPad: Boolean, initialScope: String = "", on
                         }
                         buffer.copyOf(total)
                     } ?: return@runCatching GameEnvironmentPresets.Parsed.Invalid
-                    GameEnvironmentPresets.parse(displayNameOf(uri).orEmpty(), bytes)
+                    GameEnvironmentPresets.parse(context.displayNameOf(uri).orEmpty(), bytes)
                 }.getOrDefault(GameEnvironmentPresets.Parsed.Invalid)
             }
             when (parsed) {
