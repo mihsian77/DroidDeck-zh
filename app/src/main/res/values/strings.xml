@@ -5062,7 +5062,7 @@
     <string name="perf_steam_download_pause_hint">Steam downloads pause when you press a button and continue 30 seconds after your last press, so Big Picture keeps up. Not while the Downloads page is open. Auto does this where Steam draws without the GPU. Applies when Steam starts.</string>
     <string name="perf_steam_ui">Steam interface</string>
     <string name="perf_steam_ui_lite">Lighter Steam interface</string>
-    <string name="perf_steam_ui_lite_hint">Turns off Steam’s blur and long decorative animations, which slow Big Picture down where Steam draws without the GPU (most Mali devices). Auto turns them off there. Applies when Steam starts.</string>
+    <string name="perf_steam_ui_lite_hint">Disables Steam’s blur and long decorative animations to reduce Big Picture overhead. In Auto mode, this setting is enabled only after software compositing is confirmed; it remains disabled when GPU compositing is active. Applies when Steam starts.</string>
     <string name="pextra_anticheat">Anti-Cheat</string>
     <string name="ports_access_all_files">%1$s reads these files with all-files access. Android doesn\'t show other apps whether it has it, so check its setting.</string>
     <string name="ports_access_later">Once %1$s is installed, give it file access when it asks, so it can read these files.</string>

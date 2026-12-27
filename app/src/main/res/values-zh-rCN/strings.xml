@@ -4841,7 +4841,7 @@
     <string name="perf_steam_download_pause_hint">按下任意按键时暂停 Steam 下载，最后一次按键 30 秒后恢复，让大屏幕模式保持流畅。下载页面打开时不生效。“自动”会在 Steam 不使用 GPU 渲染的设备上启用。Steam 启动时生效。</string>
     <string name="perf_steam_ui">Steam 界面</string>
     <string name="perf_steam_ui_lite">精简 Steam 界面</string>
-    <string name="perf_steam_ui_lite_hint">关闭 Steam 的模糊和较长的装饰动画，这些效果会在 Steam 不使用 GPU 绘制时拖慢大屏幕模式（多数 Mali 设备）。“自动”会在这些设备上关闭。Steam 启动时生效。</string>
+    <string name="perf_steam_ui_lite_hint">关闭 Steam 的模糊效果和较长的装饰动画，以降低大屏幕模式的负载。在自动模式下，只有确认正在使用软件合成后才会启用此设置；由 GPU 合成界面时，此设置会保持关闭。Steam 启动时生效。</string>
     <string name="pextra_anticheat">反作弊</string>
     <string name="ports_access_all_files">%1$s 通过所有文件访问权限读取这些文件。Android 不会向其他应用显示它是否拥有该权限，请检查它的设置。</string>
     <string name="ports_access_later">安装 %1$s 后，在其请求文件访问权限时予以允许，它才能读取这些文件。</string>
