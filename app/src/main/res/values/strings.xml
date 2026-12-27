@@ -5829,4 +5829,5 @@
     <string name="setup_adb_pair_again_button">Pair again</string>
     <string name="setup_adb_pair_paired_hint">Paired with Android\'s Wireless debugging. Pair again if DroidDeck was removed from Android\'s paired devices.</string>
     <string name="xbox_cloud_settings_save_failed">Could not save Xbox Cloud settings</string>
+    <string name="ports_gone">This port is no longer available for download.</string>
 </resources>
