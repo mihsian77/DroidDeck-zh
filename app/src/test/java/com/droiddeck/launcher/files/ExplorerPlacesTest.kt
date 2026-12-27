@@ -5,6 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -53,6 +54,27 @@ class ExplorerPlacesTest {
     @Test fun `opening a folder puts the focus on its first entry`() {
         go("Mods")
         assertEquals("Audio", focused)
+    }
+
+    @Test fun `back in a window leaves from the folder it was opened on`() {
+        state = ExplorerState(RuntimeEnvironment.getApplication(), scope, File(top, "Mods/Skins"))
+        settle(); state.tab.root = top
+        assertFalse(state.canGoBack)
+        assertFalse(state.back())
+        go("Mods/Skins/Blue")
+        assertTrue(state.back())
+        settle()
+        assertEquals(File(top, "Mods/Skins").canonicalFile, state.tab.dir!!.canonicalFile)
+        assertFalse(state.back())
+    }
+
+    @Test fun `back in a picker goes on up`() {
+        state = ExplorerState(RuntimeEnvironment.getApplication(), scope, File(top, "Mods/Skins"), PickRequest(true, emptyList(), null) { })
+        settle(); state.tab.root = top
+        assertTrue(state.canGoBack)
+        assertTrue(state.back())
+        settle()
+        assertEquals(File(top, "Mods").canonicalFile, state.tab.dir!!.canonicalFile)
     }
 
     @Test fun `going up puts the focus on the folder just left`() {

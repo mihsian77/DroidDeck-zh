@@ -632,14 +632,14 @@
     <string name="perf_game_cores_group">Gamecores</string>
     <string name="perf_game_cores">Gamecores</string>
     <string name="perf_game_cores_hint">Cores voor games. Met alles geselecteerd verdeelt Android vrij.</string>
-    <string name="perf_steam_sleep">Geheugen van Steam vrijmaken tijdens het spelen (experimenteel)</string>
+    <string name="perf_steam_sleep">Geheugen van Steam vrijmaken tijdens het spelen</string>
     <string name="perf_steam_sleep_hint">Zet de menu’s van Steam een minuut na het begin van een game weg. Het Steam-menu opent dan iets later.</string>
     <string name="perf_pace_cores">Stroom besparen bij stabiele games</string>
     <string name="perf_pace_cores_hint">Draait een game op de tragere kernen zolang de framerate stabiel blijft, en zet hem terug op zijn gebruikelijke kernen zodra hij achterraakt.</string>
     <string name="perf_client_ui">Clientinterface</string>
     <string name="perf_steam_ui">Steam-interface</string>
     <string name="perf_steam_ui_lite">Lichtere Steam-interface</string>
-    <string name="perf_steam_ui_lite_hint">Schakelt de vervaging en lange decoratieve animaties van Steam uit, die Big Picture vertragen wanneer Steam zonder de GPU tekent (de meeste Mali-apparaten). Automatisch schakelt ze daar uit. Geldt vanaf de volgende start van Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Schakelt Steam-vervaging en lange decoratieve animaties uit om de belasting van Big Picture te verminderen. In de automatische modus wordt deze instelling alleen ingeschakeld nadat softwarematige compositie is bevestigd; bij compositie door de GPU blijft de instelling uitgeschakeld. Geldt vanaf het starten van Steam.</string>
     <string name="perf_steam_download_pause">Downloads pauzeren terwijl je de knoppen gebruikt</string>
     <string name="perf_steam_download_pause_hint">Steam-downloads pauzeren als je op een knop drukt en gaan 30 seconden na je laatste druk verder, zodat Big Picture vlot blijft. Niet terwijl de pagina Downloads open is. Automatisch doet dit wanneer Steam zonder de GPU tekent. Geldt vanaf de volgende start van Steam.</string>
     <string name="perf_glthread">GL-threading</string>
@@ -1603,6 +1603,8 @@
     <string name="proton_remove_body">Games die op deze versie zijn ingesteld, moeten naar een andere Proton worden overgezet.</string>
     <string name="proton_install_now">Nu installeren</string>
     <string name="proton_cancel_queued">Wachtrij annuleren</string>
+    <string name="proton_auto_updates_title">Automatische Proton-updates</string>
+    <string name="proton_auto_updates_hint">Nieuwe versies worden op de achtergrond gedownload en geïnstalleerd. Zet uit om handmatig bij te werken.</string>
     <string name="pckb_android">Android-toetsenbord</string>
     <string name="pckb_hide">Verbergen  ✕</string>
     <string name="pckb_size">Grootte op scherm</string>
@@ -4062,6 +4064,8 @@
     <string name="setup_adb_pair">Draadloos debuggen</string>
     <string name="setup_adb_pair_hint">Koppelt DroidDeck aan Draadloos debuggen van Android voor de opties hierboven. De limiet voor subprocessen blijft uit.</string>
     <string name="setup_adb_pair_button">Koppelen</string>
+    <string name="setup_adb_pair_paired_hint">Gekoppeld met Draadloos debuggen van Android. Koppel opnieuw als DroidDeck uit de gekoppelde apparaten van Android is verwijderd.</string>
+    <string name="setup_adb_pair_again_button">Opnieuw koppelen</string>
     <string name="glasses_6dof">Virtueel scherm met 6DoF</string>
     <string name="spatial_print_job">DroidDeck ChArUco 30 mm</string>
     <string name="epic_client_missing">Niet geïnstalleerd</string>
@@ -4114,6 +4118,7 @@
     <string name="stores_itch_update_replaced">De ontwikkelaar heeft deze build vervangen door %1$s. Bijwerken naar die build?</string>
     <string name="xbox_filter_cloud">Cloud</string>
     <string name="stores_xbox_cloud_settings">Cloudinstellingen</string>
+    <string name="xbox_cloud_settings_save_failed">Kan Xbox Cloud-instellingen niet opslaan</string>
     <string name="integration_title">Steam-integratie</string>
     <string name="integration_count">%1$d van %2$d aan</string>
     <string name="integration_set_up">Instellen</string>

@@ -821,6 +821,8 @@ def game_environment(env, command, proton=None):
     try:
         game_env = runpy.run_path(os.path.join(BIN_DIR, "droiddeck-game-env"))
         env = game_env["game_gpu"](env)
+        if proton is None or (len(proton) > 1 and proton[1] in ("waitforexitandrun", "run", "runinprefix")):
+            env = game_env["apply_audio_timing"](env)
         app = game_env["game_id"](env) or env.get("SteamAppId") or env.get("SteamGameId")
         if not app:
             return env
@@ -854,13 +856,44 @@ def game_environment(env, command, proton=None):
         return env
 
 
+def xbox_launch(proton, env, ready):
+    try:
+        xbox = runpy.run_path(os.path.join(BIN_DIR, "droiddeck-xbox"))
+    except FileNotFoundError:
+        return None
+    except Exception as error:
+        say("Xbox support unavailable (%s); stock launch" % error)
+        return None
+    if xbox["launch"].__code__.co_argcount < 4:
+        say("Xbox support is older than this launcher; stock launch")
+        return None
+    unready = []
+
+    def prepared():
+        if prepare(required_runtime(resolve(proton[0], env))) is None:
+            unready.append(126)
+            raise RuntimeError("the x86 runtime is not ready")
+        if ready:
+            ready()
+
+    try:
+        return xbox["launch"](proton, env, (os.path.join(BIN_DIR, "droiddeck-fex"), "proton"), prepared)
+    except (OSError, ValueError, KeyError, RuntimeError) as error:
+        say("Xbox launch could not start (%s)" % error)
+        return unready[0] if unready else 1
+
+
 def heal_launch_prefix(env, proton):
     prefix = env.get("STEAM_COMPAT_DATA_PATH", "").rstrip("/")
     if not prefix:
         return
     try:
         game_env = runpy.run_path(os.path.join(BIN_DIR, "droiddeck-game-env"))
-        game_env["heal_prefix"](prefix, resolve(proton[0], env), env)
+        program = resolve(proton[0], env)
+        settled = game_env["guard_registry"](prefix, program, env)
+        game_env["heal_prefix"](prefix, program, env)
+        if settled:
+            game_env["guard_registry"](prefix, program, env, keep=True)
     except FileNotFoundError:
         pass
     except Exception as error:
@@ -1037,8 +1070,13 @@ def main(argv):
     if action == "proton":
         if len(args) < 2:
             return 2
+        if os.environ.get("DROIDDECK_XBOX_ACTIVE") == "1":
+            return launch(args, dict(os.environ), "on", keep_compat=True)
         env = game_environment(dict(os.environ), args[2:] or args, args)
         heal = (lambda: heal_launch_prefix(env, args)) if args[1] in STEAM_VERBS else None
+        code = xbox_launch(args, env, heal)
+        if code is not None:
+            return code
         return launch(args, env, "on", keep_compat=True, ready=heal)
     if action == "run":
         try:

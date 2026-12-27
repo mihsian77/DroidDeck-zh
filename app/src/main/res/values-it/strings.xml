@@ -634,14 +634,14 @@
     <string name="perf_game_cores_group">Core dei giochi</string>
     <string name="perf_game_cores">Core dei giochi</string>
     <string name="perf_game_cores_hint">Core per i giochi. Con tutti selezionati, Android li gestisce liberamente.</string>
-    <string name="perf_steam_sleep">Libera la memoria di Steam durante il gioco (sperimentale)</string>
+    <string name="perf_steam_sleep">Libera la memoria di Steam durante il gioco</string>
     <string name="perf_steam_sleep_hint">Mette da parte i menu di Steam dopo un minuto di gioco. Il menu di Steam si apre poi un po’ più tardi.</string>
     <string name="perf_pace_cores">Risparmia energia nei giochi stabili</string>
     <string name="perf_pace_cores_hint">Esegue un gioco sui core più lenti finché mantiene un frame rate stabile, e lo riporta sui suoi core abituali appena resta indietro.</string>
     <string name="perf_client_ui">Interfaccia del client</string>
     <string name="perf_steam_ui">Interfaccia di Steam</string>
     <string name="perf_steam_ui_lite">Interfaccia di Steam più leggera</string>
-    <string name="perf_steam_ui_lite_hint">Disattiva la sfocatura e le lunghe animazioni decorative di Steam, che rallentano Big Picture quando Steam disegna senza la GPU (la maggior parte dei dispositivi Mali). Auto le disattiva in quel caso. Si applica all’avvio di Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Disattiva la sfocatura e le lunghe animazioni decorative di Steam, riducendo il carico su Big Picture. In modalità Auto, questa impostazione si attiva solo dopo la conferma della composizione software; resta disattivata quando l’interfaccia è composta dalla GPU. Si applica all’avvio di Steam.</string>
     <string name="perf_steam_download_pause">Metti in pausa i download mentre usi i comandi</string>
     <string name="perf_steam_download_pause_hint">I download di Steam si mettono in pausa quando premi un pulsante e riprendono 30 secondi dopo l’ultima pressione, così Big Picture resta fluido. Non con la pagina Download aperta. Auto lo fa quando Steam disegna senza la GPU. Si applica all’avvio di Steam.</string>
     <string name="perf_glthread">GL multithread</string>
@@ -1603,6 +1603,8 @@
     <string name="proton_remove_body">I giochi impostati su questa versione devono passare a un altro Proton.</string>
     <string name="proton_install_now">Installa ora</string>
     <string name="proton_cancel_queued">Togli dalla coda</string>
+    <string name="proton_auto_updates_title">Aggiornamenti automatici di Proton</string>
+    <string name="proton_auto_updates_hint">Le nuove versioni vengono scaricate e installate in background. Disattiva per aggiornare manualmente.</string>
     <string name="pckb_android">Tastiera Android</string>
     <string name="pckb_hide">Nascondi  ✕</string>
     <string name="pckb_size">Dimensioni sullo schermo</string>
@@ -4098,6 +4100,8 @@
     <string name="setup_adb_pair">Debug wireless</string>
     <string name="setup_adb_pair_hint">Accoppia DroidDeck al Debug wireless di Android per le opzioni qui sopra. Il limite dei processi figlio resta disattivato.</string>
     <string name="setup_adb_pair_button">Accoppia</string>
+    <string name="setup_adb_pair_paired_hint">Accoppiato al Debug wireless di Android. Accoppia di nuovo se DroidDeck è stato rimosso dai dispositivi accoppiati di Android.</string>
+    <string name="setup_adb_pair_again_button">Accoppia di nuovo</string>
     <string name="setup_glasses_scope">Le impostazioni dello schermo e del tracciamento della testa sono condivise tra menu, giochi e sessioni desktop di DroidDeck.</string>
     <string name="spatial_print_job">DroidDeck ChArUco 30 mm</string>
     <string name="epic_client_missing">Non installata</string>
@@ -4150,6 +4154,7 @@
     <string name="stores_itch_update_replaced">Lo sviluppatore ha sostituito questa build con %1$s. Aggiornare a quella?</string>
     <string name="xbox_filter_cloud">Cloud</string>
     <string name="stores_xbox_cloud_settings">Impostazioni cloud</string>
+    <string name="xbox_cloud_settings_save_failed">Impossibile salvare le impostazioni di Xbox Cloud</string>
     <string name="integration_title">Integrazione con Steam</string>
     <string name="integration_count">%1$d di %2$d attive</string>
     <string name="integration_set_up">Configura</string>

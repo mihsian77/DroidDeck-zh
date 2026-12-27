@@ -204,6 +204,8 @@ private fun FrostedStepOut() = Frosted(cards = true) {
 /** The in-game menu on one page, as a session shows it. */
 @Composable
 private fun SessionMenu(page: SessionDrawerPage, steam: Boolean = true, desktop: Boolean = false, saveStates: Boolean = false) = PreviewHost {
+    val context = LocalContext.current
+    if (saveStates) remember { DrawerSectionState.openForPreview(context, listOf("session-behavior")) }
     SessionDrawer(true, page, controllerActive = true, onPageChange = {}, a = sampleDrawerActions(steam, desktop, snapshotsOn = saveStates))
 }
 
@@ -347,12 +349,19 @@ private fun BottomCompanionPackages(game: String?, allTab: Boolean = false) = Pr
     }
 }
 
+@Composable private fun MemoryPaired() = PreviewHost {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(18.dp)) {
+        MemoryGroup(sampleState(adbPaired = true, clearCachedApps = true), sampleActions, rememberMenuHost()) {}
+    }
+}
+@DroidDeckPreviews @Composable private fun MemoryPairedPreview() = MemoryPaired()
+
 @Composable private fun SessionEndedInetBlocked() = PreviewHost {
     LoadingOverlay(
         step = androidx.compose.ui.res.stringResource(R.string.session_end_inet_blocked),
         percent = -1, elapsed = "", hint = "", ended = true,
         topic = com.droiddeck.launcher.session.LoadingState.Topic.STEAM_STARTING, readable = true,
-        endedDetail = "Exit status -1 · /data/user/0/com.droiddeck.launcher/files/logs/2026-12-18-01-steam/session.log",
+        endedDetail = "Exit status -1 · /data/user/0/com.droiddeck/files/logs/2026-12-18-01-steam/session.log",
         onRetry = {}, onAppInfo = {}, onShareLogs = {}, onClose = {},
     )
 }
@@ -364,12 +373,13 @@ private fun BottomCompanionPackages(game: String?, allTab: Boolean = false) = Pr
 private val storesLoaded = { com.droiddeck.launcher.stores.StoresState.accountsLoaded }
 
 /** Every preview above, for the render test. Add a case when adding a preview. */
-internal val previewCases: List<PreviewCase> = com.droiddeck.launcher.files.explorerPreviewCases + portsPreviewCases + componentsPreviewCases + nexusPreviewCases + statsArtworkPreviewCases + listOf(
+internal val previewCases: List<PreviewCase> = com.droiddeck.launcher.files.explorerPreviewCases + portsPreviewCases + componentsPreviewCases + nexusPreviewCases + statsArtworkPreviewCases + storagePreviewCases + listOf(
     PreviewCase("more-grid") { MoreLayout(rows = false) },
     PreviewCase("more-list") { MoreLayout(rows = true) },
     PreviewCase("npu-flow") { NpuFlowPreview() },
     PreviewCase("npu-resolution") { NpuResolutionPreview() },
     PreviewCase("steam-tab") { Launcher("steam") },
+    PreviewCase("steam-tab-hibernated") { PreviewHost { FrontEndScreen(sampleState(navigate = "steam", frozen = samplePicture()), sampleActions) } },
     PreviewCase("steam-tab-signed-in") {
         PreviewHost { FrontEndScreen(sampleState(navigate = "steam", offlineAccount = ""), sampleActions) }
     },
@@ -410,6 +420,7 @@ internal val previewCases: List<PreviewCase> = com.droiddeck.launcher.files.expl
     PreviewCase("frost-frozen") { FrostMoment(1f, 1f) },
     PreviewCase("frost-breaking") { FrostMoment(0.5f, 0.62f, 0.45f) },
     PreviewCase("performance") { Performance() },
+    PreviewCase("memory-paired") { MemoryPaired() },
     PreviewCase("session-ended-inet-blocked") { SessionEndedInetBlocked() },
     PreviewCase("bottom-companion-game") { BottomCompanionPackages("Stardew Valley") },
     PreviewCase("bottom-companion-all") { BottomCompanionPackages(null, allTab = true) },

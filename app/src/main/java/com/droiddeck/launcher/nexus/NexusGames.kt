@@ -19,6 +19,8 @@ object NexusGames {
         108600L to "projectzomboid", 1222670L to "thesims4", 1328670L to "masseffectlegendaryedition", 239140L to "dyinglight",
         534380L to "dyinglight2", 264710L to "subnautica", 526870L to "satisfactory", 990080L to "hogwartslegacy",
         2358720L to "blackmythwukong", 1903340L to "clairobscurexpedition33", 367520L to "hollowknight", 646570L to "slaythespire",
+        1173770L to "finalfantasypixelremaster", 1173780L to "finalfantasy2pixelremaster", 1173790L to "finalfantasy3pixelremaster",
+        1173800L to "finalfantasy4pixelremaster", 1173810L to "finalfantasy5pixelremaster", 1173820L to "finalfantasy6pixelremaster",
     )
 
     /** How a lookup ended: [game] is null when Nexus has no such game; [failed] when Nexus could not be asked, so it is worth asking again. */
@@ -40,7 +42,7 @@ object NexusGames {
     fun find(context: Context, appId: Long, steamName: String, now: Long = System.currentTimeMillis()): Lookup {
         cache[appId]?.let { c -> if (c.game != null || now - c.at < MISS_MS) return Lookup(c.game) }
         val saved = runCatching { JSONObject(file(context).readText()) }.getOrDefault(JSONObject())
-        saved.optJSONObject(appId.toString())?.let { g ->
+        saved.optJSONObject(appId.toString())?.takeIf { agreesWithTable(appId, it) }?.let { g ->
             if (g.has("id")) return Lookup(Game(g.getInt("id"), g.getString("domain"), g.getString("name")).also { cache[appId] = Cached(it, now) })
             val missed = g.optLong("missed")
             if (now - missed < MISS_MS) return Lookup(null).also { cache[appId] = Cached(null, missed) }
@@ -51,11 +53,14 @@ object NexusGames {
             return Lookup(null, failed = true)
         }
         cache[appId] = Cached(found, now)
-        saved.put(appId.toString(), if (found == null) JSONObject().put("missed", now)
-            else JSONObject().put("id", found.id).put("domain", found.domain).put("name", found.name))
+        saved.put(appId.toString(), (if (found == null) JSONObject().put("missed", now)
+            else JSONObject().put("id", found.id).put("domain", found.domain).put("name", found.name)).putOpt("asked", KNOWN[appId]))
         file(context).also { it.parentFile?.mkdirs() }.writeText(saved.toString())
         return Lookup(found)
     }
+
+    internal fun agreesWithTable(appId: Long, saved: JSONObject): Boolean =
+        KNOWN[appId]?.let { it == saved.optString("asked", saved.optString("domain")) } ?: true
 
     /** Names to try for a Steam title: as it is, without trademark marks, and either side of a colon (series and subtitle). */
     internal fun candidates(steamName: String): List<String> {

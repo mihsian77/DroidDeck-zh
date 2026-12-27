@@ -632,14 +632,14 @@
     <string name="perf_game_cores_group">Πυρήνες παιχνιδιού</string>
     <string name="perf_game_cores">Πυρήνες παιχνιδιού</string>
     <string name="perf_game_cores_hint">Πυρήνες για παιχνίδια. Με όλους επιλεγμένους, το Android τους προγραμματίζει ελεύθερα.</string>
-    <string name="perf_steam_sleep">Ελευθέρωση της μνήμης του Steam όσο παίζετε (πειραματικό)</string>
+    <string name="perf_steam_sleep">Ελευθέρωση της μνήμης του Steam όσο παίζετε</string>
     <string name="perf_steam_sleep_hint">Αποθηκεύει τα μενού του Steam ένα λεπτό μετά την έναρξη ενός παιχνιδιού. Τότε το μενού του Steam ανοίγει λίγο αργότερα.</string>
     <string name="perf_pace_cores">Εξοικονόμηση ενέργειας σε σταθερά παιχνίδια</string>
     <string name="perf_pace_cores_hint">Τρέχει το παιχνίδι στους πιο αργούς πυρήνες όσο κρατά σταθερό ρυθμό καρέ, και το επιστρέφει στους συνήθεις πυρήνες του όταν μένει πίσω.</string>
     <string name="perf_client_ui">Διεπαφή πελάτη</string>
     <string name="perf_steam_ui">Περιβάλλον Steam</string>
     <string name="perf_steam_ui_lite">Ελαφρύτερο περιβάλλον Steam</string>
-    <string name="perf_steam_ui_lite_hint">Απενεργοποιεί το θόλωμα και τα μεγάλα διακοσμητικά κινούμενα εφέ του Steam, που επιβραδύνουν το Big Picture όταν το Steam σχεδιάζει χωρίς GPU (οι περισσότερες συσκευές Mali). Η επιλογή Αυτόματο τα απενεργοποιεί εκεί. Ισχύει με την εκκίνηση του Steam.</string>
+    <string name="perf_steam_ui_lite_hint">Απενεργοποιεί το θόλωμα και τα μεγάλα διακοσμητικά κινούμενα εφέ του Steam, μειώνοντας το φορτίο του Big Picture. Στην Αυτόματη λειτουργία, αυτή η ρύθμιση ενεργοποιείται μόνο αφού επιβεβαιωθεί η σύνθεση μέσω λογισμικού· παραμένει απενεργοποιημένη όταν η σύνθεση γίνεται από την GPU. Ισχύει με την εκκίνηση του Steam.</string>
     <string name="perf_steam_download_pause">Παύση λήψεων όσο χρησιμοποιείτε τα χειριστήρια</string>
     <string name="perf_steam_download_pause_hint">Οι λήψεις του Steam σταματούν προσωρινά όταν πατάτε ένα κουμπί και συνεχίζουν 30 δευτερόλεπτα μετά το τελευταίο πάτημα, ώστε το Big Picture να ανταποκρίνεται. Όχι όσο είναι ανοιχτή η σελίδα Λήψεις. Η επιλογή Αυτόματο το κάνει όταν το Steam σχεδιάζει χωρίς GPU. Ισχύει με την εκκίνηση του Steam.</string>
     <string name="perf_glthread">Νηματοποιημένο GL</string>
@@ -1603,6 +1603,8 @@
     <string name="proton_remove_body">Τα παιχνίδια που έχουν ρυθμιστεί σε αυτή την έκδοση πρέπει να αλλάξουν σε άλλο Proton.</string>
     <string name="proton_install_now">Εγκατάσταση τώρα</string>
     <string name="proton_cancel_queued">Ακύρωση σε εκκρεμότητα</string>
+    <string name="proton_auto_updates_title">Αυτόματες ενημερώσεις Proton</string>
+    <string name="proton_auto_updates_hint">Οι νέες εκδόσεις λαμβάνονται και εγκαθίστανται στο παρασκήνιο. Απενεργοποιήστε για χειροκίνητη ενημέρωση.</string>
     <string name="pckb_android">Πληκτρολόγιο Android</string>
     <string name="pckb_hide">Απόκρυψη  ✕</string>
     <string name="pckb_size">Μέγεθος στην οθόνη</string>
@@ -4064,6 +4066,8 @@
     <string name="setup_adb_pair">Ασύρματος εντοπισμός σφαλμάτων</string>
     <string name="setup_adb_pair_hint">Συζευγνύει το DroidDeck με τον Ασύρματο εντοπισμό σφαλμάτων του Android για τις παραπάνω επιλογές. Το όριο θυγατρικών διαδικασιών παραμένει απενεργοποιημένο.</string>
     <string name="setup_adb_pair_button">Σύζευξη</string>
+    <string name="setup_adb_pair_paired_hint">Συζευγμένο με τον Ασύρματο εντοπισμό σφαλμάτων του Android. Κάντε ξανά σύζευξη αν το DroidDeck αφαιρέθηκε από τις συζευγμένες συσκευές του Android.</string>
+    <string name="setup_adb_pair_again_button">Νέα σύζευξη</string>
     <string name="epic_client_missing">Δεν είναι εγκατεστημένο</string>
     <string name="epic_client_open">Άνοιγμα</string>
     <string name="epic_client_install">Εγκατάσταση</string>
@@ -4114,6 +4118,7 @@
     <string name="stores_itch_update_replaced">Ο προγραμματιστής αντικατέστησε αυτήν την έκδοση με %1$s. Να γίνει ενημέρωση σε αυτήν;</string>
     <string name="xbox_filter_cloud">Cloud</string>
     <string name="stores_xbox_cloud_settings">Ρυθμίσεις cloud</string>
+    <string name="xbox_cloud_settings_save_failed">Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων του Xbox Cloud</string>
     <string name="integration_title">Ενσωμάτωση Steam</string>
     <string name="integration_count">%1$d από %2$d ενεργά</string>
     <string name="integration_set_up">Ρύθμιση</string>

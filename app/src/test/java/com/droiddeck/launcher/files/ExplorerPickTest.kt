@@ -8,6 +8,7 @@ import android.provider.Settings
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -87,6 +88,15 @@ class ExplorerPickTest {
         shadowOf(ctx).grantPermissions(Manifest.permission.READ_MEDIA_IMAGES)
         show(gameFolder(), PickKind.IMAGE)
         assertEquals(0, compose.onAllNodesWithTag("files-access").fetchSemanticsNodes().size)
+    }
+
+    @Test fun `a picker can be closed from any folder`() {
+        allFilesAccess(true)
+        var left = 0
+        compose.setContent { FileManagerScreen(pickMode = true, pickExtensions = PickKind.EXE.extensions.toList(), initialDir = gameFolder(), onExit = { left++ }) }
+        compose.onNodeWithContentDescription(ctx.getString(R.string.common_close)).performClick()
+        compose.waitForIdle()
+        assertEquals(1, left)
     }
 
     @Test fun `this app's own folder asks for nothing`() {

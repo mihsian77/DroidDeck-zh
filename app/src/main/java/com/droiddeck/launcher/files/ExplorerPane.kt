@@ -60,6 +60,7 @@ import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.draw.drawWithContent
@@ -391,6 +392,7 @@ private fun Modifier.dragSource(state: ExplorerState, tab: PaneTab, entry: () ->
     // Without a picture of its own, the modifier keeps drawing the row from a recording that new text of the same width does not renew.
     val picture = rememberGraphicsLayer()
     return drawWithContent {
+        if (!drawContext.canvas.nativeCanvas.isHardwareAccelerated) return@drawWithContent drawContent()
         picture.record { this@drawWithContent.drawContent() }
         drawLayer(picture)
     }.dragAndDropSource(drawDragDecoration = { drawLayer(picture) }) {

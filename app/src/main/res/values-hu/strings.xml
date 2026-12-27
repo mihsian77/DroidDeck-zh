@@ -632,14 +632,14 @@
     <string name="perf_game_cores_group">Játékmagok</string>
     <string name="perf_game_cores">Játékmagok</string>
     <string name="perf_game_cores_hint">Magok a játékokhoz. Ha mind kiválasztva van, az Android szabadon ütemez.</string>
-    <string name="perf_steam_sleep">Steam memóriájának felszabadítása játék közben (kísérleti)</string>
+    <string name="perf_steam_sleep">Steam memóriájának felszabadítása játék közben</string>
     <string name="perf_steam_sleep_hint">A játék kezdete után egy perccel félreteszi a Steam menüit. A Steam menü ilyenkor kicsit később nyílik meg.</string>
     <string name="perf_pace_cores">Energiatakarékosság stabil játékoknál</string>
     <string name="perf_pace_cores_hint">A játékot a lassabb magokon futtatja, amíg stabil képkockasebességet tart, és visszaadja a szokásos magjait, amint lemarad.</string>
     <string name="perf_client_ui">Kliens felhasználói felület</string>
     <string name="perf_steam_ui">Steam felület</string>
     <string name="perf_steam_ui_lite">Könnyebb Steam felület</string>
-    <string name="perf_steam_ui_lite_hint">Kikapcsolja a Steam elmosását és hosszú díszítő animációit, amelyek lelassítják a Big Picture-t, ha a Steam GPU nélkül rajzol (a legtöbb Mali eszköz). Az Automatikus ilyenkor kikapcsolja őket. A Steam indításakor lép életbe.</string>
+    <string name="perf_steam_ui_lite_hint">Kikapcsolja a Steam elmosását és hosszú díszítő animációit, így csökkenti a Big Picture terhelését. Automatikus módban ez a beállítás csak a szoftveres kompozitálás megerősítése után kapcsol be; GPU-s kompozitáláskor kikapcsolva marad. A Steam indításakor lép életbe.</string>
     <string name="perf_steam_download_pause">Letöltések szüneteltetése a vezérlők használata közben</string>
     <string name="perf_steam_download_pause_hint">A Steam letöltései gombnyomásra szünetelnek, és 30 másodperccel az utolsó nyomás után folytatódnak, így a Big Picture gördülékeny marad. Nem, amíg a Letöltések oldal nyitva van. Az Automatikus ezt teszi, ha a Steam GPU nélkül rajzol. A Steam indításakor lép életbe.</string>
     <string name="perf_glthread">Szálalt GL</string>
@@ -1603,6 +1603,8 @@
     <string name="proton_remove_body">Az erre a verzióra beállított játékokat másik Protonra kell állítani.</string>
     <string name="proton_install_now">Telepítés most</string>
     <string name="proton_cancel_queued">Várakozó megszakítása</string>
+    <string name="proton_auto_updates_title">Automatikus Proton-frissítések</string>
+    <string name="proton_auto_updates_hint">Az új verziók a háttérben töltődnek le és települnek. Kapcsold ki a kézi frissítéshez.</string>
     <string name="pckb_android">Android billentyűzet</string>
     <string name="pckb_hide">Elrejtés  ✕</string>
     <string name="pckb_size">Méret a képernyőn</string>
@@ -4062,6 +4064,8 @@
     <string name="setup_adb_pair">Vezeték nélküli hibakeresés</string>
     <string name="setup_adb_pair_hint">Párosítja a DroidDecket az Android vezeték nélküli hibakeresésével a fenti beállításokhoz. A gyermekfolyamat-korlát kikapcsolva marad.</string>
     <string name="setup_adb_pair_button">Párosítás</string>
+    <string name="setup_adb_pair_paired_hint">Párosítva az Android vezeték nélküli hibakeresésével. Párosítsa újra, ha a DroidDeck el lett távolítva az Android párosított eszközei közül.</string>
+    <string name="setup_adb_pair_again_button">Újrapárosítás</string>
     <string name="glasses_3dof">3DoF virtuális képernyő</string>
     <string name="glasses_6dof">6DoF virtuális képernyő</string>
     <string name="epic_client_missing">Nincs telepítve</string>
@@ -4114,6 +4118,7 @@
     <string name="stores_itch_update_replaced">A fejlesztő lecserélte ezt a buildet erre: %1$s. Frissít rá?</string>
     <string name="xbox_filter_cloud">Felhő</string>
     <string name="stores_xbox_cloud_settings">Felhőbeállítások</string>
+    <string name="xbox_cloud_settings_save_failed">Nem sikerült menteni az Xbox Cloud beállításait</string>
     <string name="integration_title">Steam-integráció</string>
     <string name="integration_count">%1$d / %2$d bekapcsolva</string>
     <string name="integration_set_up">Beállítás</string>

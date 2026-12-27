@@ -640,14 +640,14 @@
     <string name="perf_game_cores_group">أنوية الألعاب</string>
     <string name="perf_game_cores">أنوية الألعاب</string>
     <string name="perf_game_cores_hint">الأنوية المخصّصة للألعاب. عند تحديدها جميعًا، يوزّع Android المهام بحرية.</string>
-    <string name="perf_steam_sleep">تحرير ذاكرة Steam أثناء اللعب (تجريبي)</string>
+    <string name="perf_steam_sleep">تحرير ذاكرة Steam أثناء اللعب</string>
     <string name="perf_steam_sleep_hint">يضع قوائم Steam جانبًا بعد دقيقة من بدء اللعبة. تُفتح قائمة Steam بعدها متأخرة قليلًا.</string>
     <string name="perf_pace_cores">توفير الطاقة في الألعاب الثابتة</string>
     <string name="perf_pace_cores_hint">يشغّل اللعبة على الأنوية الأبطأ ما دامت تحافظ على معدل إطارات ثابت، ويعيدها إلى أنويتها المعتادة عندما تتأخر.</string>
     <string name="perf_client_ui">واجهة العميل</string>
     <string name="perf_steam_ui">واجهة Steam</string>
     <string name="perf_steam_ui_lite">واجهة Steam أخف</string>
-    <string name="perf_steam_ui_lite_hint">يوقف تمويه Steam ورسومه المتحركة الزخرفية الطويلة، التي تبطئ Big Picture حين يرسم Steam دون وحدة الرسوميات (معظم أجهزة Mali). الخيار تلقائي يوقفها هناك. يُطبَّق عند تشغيل Steam.</string>
+    <string name="perf_steam_ui_lite_hint">يعطّل هذا الإعداد التمويه والرسوم المتحركة الزخرفية الطويلة في Steam لتخفيف الحمل على Big Picture. في الوضع التلقائي، لا يُفعَّل الإعداد إلا بعد التأكد من أن التركيب يتم برمجيًا؛ ويظل معطّلًا عندما تتولى وحدة GPU تركيب الواجهة. يُطبَّق عند تشغيل Steam.</string>
     <string name="perf_steam_download_pause">إيقاف التنزيلات مؤقتًا أثناء استخدام أزرار التحكم</string>
     <string name="perf_steam_download_pause_hint">تتوقف تنزيلات Steam مؤقتًا عند الضغط على زر وتستأنف بعد 30 ثانية من آخر ضغطة، كي يبقى Big Picture سريع الاستجابة. لا يحدث ذلك وصفحة التنزيلات مفتوحة. الخيار تلقائي يفعل ذلك حين يرسم Steam دون وحدة الرسوميات. يُطبَّق عند تشغيل Steam.</string>
     <string name="perf_glthread">GL متعدد مؤشرات الترابط</string>
@@ -1639,6 +1639,8 @@
     <string name="proton_remove_body">يجب تحويل الألعاب المضبوطة على هذا الإصدار إلى إصدار Proton آخر.</string>
     <string name="proton_install_now">التثبيت الآن</string>
     <string name="proton_cancel_queued">إلغاء الطلب المعلَّق</string>
+    <string name="proton_auto_updates_title">تحديثات Proton التلقائية</string>
+    <string name="proton_auto_updates_hint">تُنزَّل الإصدارات الجديدة وتُثبَّت في الخلفية. أوقف هذا الخيار للتحديث يدويًا.</string>
     <string name="pckb_android">لوحة مفاتيح Android</string>
     <string name="pckb_hide">إخفاء  ✕</string>
     <string name="pckb_size">الحجم على الشاشة</string>
@@ -4212,6 +4214,8 @@
     <string name="setup_adb_pair">تصحيح الأخطاء اللاسلكي</string>
     <string name="setup_adb_pair_hint">يُقرن DroidDeck بتصحيح الأخطاء اللاسلكي في Android للخيارات أعلاه. يبقى حد العمليات الفرعية متوقفًا.</string>
     <string name="setup_adb_pair_button">إقران</string>
+    <string name="setup_adb_pair_paired_hint">مُقترن بتصحيح الأخطاء اللاسلكي في Android. أعد الإقران إذا تمت إزالة DroidDeck من الأجهزة المقترنة في Android.</string>
+    <string name="setup_adb_pair_again_button">إعادة الإقران</string>
     <string name="epic_client_missing">غير مثبَّت</string>
     <string name="epic_client_open">فتح</string>
     <string name="epic_client_install">تثبيت</string>
@@ -4262,6 +4266,7 @@
     <string name="stores_itch_update_replaced">استبدل المطوّر هذا الإصدار بـ %1$s. هل تريد التحديث إليه؟</string>
     <string name="xbox_filter_cloud">سحابية</string>
     <string name="stores_xbox_cloud_settings">إعدادات السحابة</string>
+    <string name="xbox_cloud_settings_save_failed">تعذر حفظ إعدادات Xbox Cloud</string>
     <string name="integration_title">تكامل Steam</string>
     <string name="integration_count">%1$d من %2$d مفعّلة</string>
     <string name="integration_set_up">إعداد</string>

@@ -632,14 +632,14 @@
     <string name="perf_game_cores_group">Spilkerner</string>
     <string name="perf_game_cores">Spilkerner</string>
     <string name="perf_game_cores_hint">Kerner til spil. Med alle valgt planlægger Android frit.</string>
-    <string name="perf_steam_sleep">Frigør Steams hukommelse under spil (eksperimentel)</string>
+    <string name="perf_steam_sleep">Frigør Steams hukommelse under spil</string>
     <string name="perf_steam_sleep_hint">Lægger Steams menuer væk et minut inde i et spil. Steam-menuen åbner så lidt senere.</string>
     <string name="perf_pace_cores">Spar strøm i stabile spil</string>
     <string name="perf_pace_cores_hint">Kører et spil på de langsommere kerner, mens det holder en stabil billedfrekvens, og flytter det tilbage til sine vante kerner, når det halter bagefter.</string>
     <string name="perf_client_ui">Klientgrænseflade</string>
     <string name="perf_steam_ui">Steam-grænseflade</string>
     <string name="perf_steam_ui_lite">Lettere Steam-grænseflade</string>
-    <string name="perf_steam_ui_lite_hint">Slår Steams sløring og lange dekorative animationer fra, som gør Big Picture langsom, når Steam tegner uden GPU’en (de fleste Mali-enheder). Auto slår dem fra der. Træder i kraft, når Steam starter.</string>
+    <string name="perf_steam_ui_lite_hint">Slår Steams sløring og lange dekorative animationer fra for at reducere belastningen på Big Picture. I Auto-tilstand aktiveres denne indstilling kun, når softwarekompositering er bekræftet; den forbliver deaktiveret, når GPU’en sammensætter brugerfladen. Gælder fra Steam starter.</string>
     <string name="perf_steam_download_pause">Sæt downloads på pause, mens du bruger knapperne</string>
     <string name="perf_steam_download_pause_hint">Steam-downloads sættes på pause, når du trykker på en knap, og fortsætter 30 sekunder efter dit sidste tryk, så Big Picture kan følge med. Ikke mens siden Downloads er åben. Auto gør dette, når Steam tegner uden GPU’en. Træder i kraft, når Steam starter.</string>
     <string name="perf_glthread">Threaded GL</string>
@@ -1603,6 +1603,8 @@
     <string name="proton_remove_body">Spil, der er sat til denne version, skal skiftes til en anden Proton.</string>
     <string name="proton_install_now">Installer nu</string>
     <string name="proton_cancel_queued">Annuller afventende</string>
+    <string name="proton_auto_updates_title">Automatiske Proton-opdateringer</string>
+    <string name="proton_auto_updates_hint">Nye versioner hentes og installeres i baggrunden. Slå fra for at opdatere manuelt.</string>
     <string name="pckb_android">Android-tastatur</string>
     <string name="pckb_hide">Skjul  ✕</string>
     <string name="pckb_size">Størrelse på skærmen</string>
@@ -4064,6 +4066,8 @@
     <string name="setup_adb_pair">Trådløs fejlretning</string>
     <string name="setup_adb_pair_hint">Parrer DroidDeck med Androids Trådløs fejlretning til indstillingerne ovenfor. Grænsen for underprocesser forbliver slået fra.</string>
     <string name="setup_adb_pair_button">Par</string>
+    <string name="setup_adb_pair_paired_hint">Parret med Androids Trådløs fejlretning. Par igen, hvis DroidDeck blev fjernet fra Androids parrede enheder.</string>
+    <string name="setup_adb_pair_again_button">Par igen</string>
     <string name="epic_client_missing">Ikke installeret</string>
     <string name="epic_client_open">Åbn</string>
     <string name="epic_client_install">Installer</string>
@@ -4114,6 +4118,7 @@
     <string name="stores_itch_update_replaced">Udvikleren har erstattet denne version med %1$s. Opdater til den?</string>
     <string name="xbox_filter_cloud">Sky</string>
     <string name="stores_xbox_cloud_settings">Skyindstillinger</string>
+    <string name="xbox_cloud_settings_save_failed">Kunne ikke gemme indstillinger for Xbox Cloud</string>
     <string name="integration_title">Steam-integration</string>
     <string name="integration_count">%1$d af %2$d til</string>
     <string name="integration_set_up">Konfigurer</string>

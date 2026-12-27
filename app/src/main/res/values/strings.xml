@@ -5062,7 +5062,7 @@
     <string name="perf_steam_download_pause_hint">Steam downloads pause when you press a button and continue 30 seconds after your last press, so Big Picture keeps up. Not while the Downloads page is open. Auto does this where Steam draws without the GPU. Applies when Steam starts.</string>
     <string name="perf_steam_ui">Steam interface</string>
     <string name="perf_steam_ui_lite">Lighter Steam interface</string>
-    <string name="perf_steam_ui_lite_hint">Turns off Steam’s blur and long decorative animations, which slow Big Picture down where Steam draws without the GPU (most Mali devices). Auto turns them off there. Applies when Steam starts.</string>
+    <string name="perf_steam_ui_lite_hint">Disables Steam’s blur and long decorative animations to reduce Big Picture overhead. In Auto mode, this setting is enabled only after software compositing is confirmed; it remains disabled when GPU compositing is active. Applies when Steam starts.</string>
     <string name="pextra_anticheat">Anti-Cheat</string>
     <string name="ports_access_all_files">%1$s reads these files with all-files access. Android doesn\'t show other apps whether it has it, so check its setting.</string>
     <string name="ports_access_later">Once %1$s is installed, give it file access when it asks, so it can read these files.</string>
@@ -5812,4 +5812,21 @@
     <string name="feedback_validation_contact_too_long">Contact is longer than 120 characters</string>
     <string name="feedback_validation_body_too_long">Combined feedback is longer than 5000 characters. Shorten the description.</string>
     <string name="feedback_retry">Retry</string>
+
+    <!-- 同步时自动补入的上游新 key，未翻译，翻译后请挪进正文 -->
+    <string name="frozen_hibernated">Auto-suspended</string>
+    <string name="hibernated_resume">Tap to resume where you left off</string>
+    <string name="hibernated_title">%1$s suspended to storage</string>
+    <string name="mode_hibernate">Hibernate in background</string>
+    <string name="mode_hibernate_hint">Save the paused game to storage after switching apps so you can resume if Android closes it. Turning off the screen cancels the timer.</string>
+    <string name="mode_hibernate_low_memory">Hibernate early on low memory</string>
+    <string name="mode_hibernate_low_memory_hint">Save sooner if Android runs low on memory while you use another app.</string>
+    <string name="mode_hibernate_minutes">%1$d min</string>
+    <string name="mode_hibernate_note">Only the latest automatic save is kept. Manual save states are separate.</string>
+    <string name="mode_hibernate_requires_states">Open Save states, turn it on in Settings, then start a new Steam session.</string>
+    <string name="proton_auto_updates_hint">New builds download and install in the background. Turn off to update manually.</string>
+    <string name="proton_auto_updates_title">Automatic Proton updates</string>
+    <string name="setup_adb_pair_again_button">Pair again</string>
+    <string name="setup_adb_pair_paired_hint">Paired with Android\'s Wireless debugging. Pair again if DroidDeck was removed from Android\'s paired devices.</string>
+    <string name="xbox_cloud_settings_save_failed">Could not save Xbox Cloud settings</string>
 </resources>

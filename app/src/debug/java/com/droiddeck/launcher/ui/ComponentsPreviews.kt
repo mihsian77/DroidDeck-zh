@@ -44,8 +44,16 @@ private val previewFex = FexBuildsState(
     windows = DriverSlot("DD-2612+49-nightly", "Auto", status = "Loaded by Proton for Windows games."),
 )
 
+private val previewProtonDownload = ProtonsState(
+    rows = listOf(
+        ProtonRow("droiddeck", "DroidDeck-Proton", "DroidDeck-Proton-11-14", queued = false, update = "DroidDeck-Proton-11-15"),
+        ProtonRow("ge", "GE-Proton", null, queued = false),
+    ),
+    busyId = "droiddeck", stage = "Downloading DroidDeck-Proton DroidDeck-Proton-11-15", percent = 63, stoppable = true,
+)
+
 @Composable
-private fun Components(start: String) = PreviewHost {
+private fun Components(start: String, protons: ProtonsState = ProtonsState()) = PreviewHost {
     var comp by remember { mutableStateOf(start) }
     var viewed by remember { mutableStateOf("dd-11") }
     FrontEndScreen(sampleState(pageKey = "components"), sampleActions) {
@@ -53,7 +61,8 @@ private fun Components(start: String) = PreviewHost {
             snapshot = previewSnapshot, catalog = emptyList(), catalogAt = 0, protonId = viewed, comp = comp, checking = false, busy = null,
             downloads = emptyMap(), onProton = {}, onViewProton = { viewed = it }, onComp = { comp = it }, onSwap = {}, onRestore = {},
             onCancelQueued = {}, onDeletePackage = {}, onDeleteOriginal = {}, onDownload = {}, onRefresh = {}, onImport = {}, onBack = {},
-            games = sampleGames, requestInitialFocus = false, gpu = previewGpu,
+            games = sampleGames, requestInitialFocus = false, gpu = previewGpu, protons = protons,
+            protonOptions = { ProtonOptions("auto", "", false, {}, {}, {}) },
             compModes = ComponentsManager.COMPONENTS.associateWith { ComponentUpdates.AUTO }, defaultProtonId = "dd-11", fex = previewFex,
         )
     }
@@ -66,6 +75,7 @@ internal val componentsPreviewCases: List<PreviewCase> = listOf(
     PreviewCase("components-overview") { Components(COMP_OVERVIEW_TAB) },
     PreviewCase("components-drivers") { Components(GPU_TAB) },
     PreviewCase("components-proton") { Components(PROTON_TAB) },
+    PreviewCase("components-proton-downloading") { Components(PROTON_TAB, previewProtonDownload) },
     PreviewCase("components-proton-dxvk") { Components("dxvk") },
     PreviewCase("components-proton-fex") { Components(FEX_TAB) },
     PreviewCase("components-games") { Components(COMP_GAMES_TAB) },

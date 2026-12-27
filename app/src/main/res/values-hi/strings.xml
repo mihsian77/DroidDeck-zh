@@ -632,14 +632,14 @@
     <string name="perf_game_cores_group">गेम कोर</string>
     <string name="perf_game_cores">गेम कोर</string>
     <string name="perf_game_cores_hint">गेम के लिए कोर। सभी चुने होने पर, Android खुद शेड्यूल करता है।</string>
-    <string name="perf_steam_sleep">खेलते समय Steam की मेमरी खाली करें (प्रयोगात्मक)</string>
+    <string name="perf_steam_sleep">खेलते समय Steam की मेमरी खाली करें</string>
     <string name="perf_steam_sleep_hint">गेम शुरू होने के एक मिनट बाद Steam के मेनू अलग रख देता है। फिर Steam मेनू थोड़ी देर से खुलता है।</string>
     <string name="perf_pace_cores">स्थिर गेम में बिजली बचाएँ</string>
     <string name="perf_pace_cores_hint">जब तक गेम स्थिर फ़्रेम रेट बनाए रखता है, उसे धीमे कोर पर चलाता है, और पिछड़ते ही उसके सामान्य कोर पर लौटा देता है।</string>
     <string name="perf_client_ui">क्लाइंट इंटरफ़ेस</string>
     <string name="perf_steam_ui">Steam इंटरफ़ेस</string>
     <string name="perf_steam_ui_lite">हल्का Steam इंटरफ़ेस</string>
-    <string name="perf_steam_ui_lite_hint">Steam का ब्लर और लंबे सजावटी एनिमेशन बंद करता है, जो Steam के GPU के बिना ड्रॉ करने पर (ज़्यादातर Mali डिवाइस) Big Picture को धीमा करते हैं। ऑटो वहाँ इन्हें बंद करता है। Steam शुरू होने पर लागू होता है।</string>
+    <string name="perf_steam_ui_lite_hint">Big Picture का भार कम करने के लिए Steam का ब्लर और लंबे सजावटी एनिमेशन बंद करता है। ऑटो मोड में यह सेटिंग तभी चालू होती है, जब सॉफ़्टवेयर कंपोज़िटिंग की पुष्टि हो जाए; GPU द्वारा कंपोज़िटिंग के दौरान यह बंद रहती है। Steam शुरू होने पर लागू होता है।</string>
     <string name="perf_steam_download_pause">कंट्रोल इस्तेमाल करते समय डाउनलोड रोकें</string>
     <string name="perf_steam_download_pause_hint">बटन दबाने पर Steam डाउनलोड रुक जाते हैं और आखिरी बार दबाने के 30 सेकंड बाद फिर चलते हैं, ताकि Big Picture तेज़ बना रहे। डाउनलोड पेज खुला होने पर नहीं। ऑटो ऐसा तब करता है जब Steam GPU के बिना ड्रॉ करता है। Steam शुरू होने पर लागू होता है।</string>
     <string name="perf_glthread">थ्रेडेड GL</string>
@@ -1603,6 +1603,8 @@
     <string name="proton_remove_body">इस वर्शन पर सेट गेम को किसी और Proton पर बदलना होगा।</string>
     <string name="proton_install_now">अभी इंस्टॉल करें</string>
     <string name="proton_cancel_queued">पेंडिंग रद्द करें</string>
+    <string name="proton_auto_updates_title">Proton के अपने-आप अपडेट</string>
+    <string name="proton_auto_updates_hint">नए वर्शन बैकग्राउंड में डाउनलोड और इंस्टॉल होते हैं। खुद अपडेट करने के लिए इसे बंद करें।</string>
     <string name="pckb_android">Android कीबोर्ड</string>
     <string name="pckb_hide">छिपाएं  ✕</string>
     <string name="pckb_size">स्क्रीन पर आकार</string>
@@ -4064,6 +4066,8 @@
     <string name="setup_adb_pair">वायरलेस डीबगिंग</string>
     <string name="setup_adb_pair_hint">ऊपर दिए गए विकल्पों के लिए DroidDeck को Android की वायरलेस डीबगिंग से पेयर करता है। चाइल्ड-प्रोसेस सीमा बंद ही रहती है।</string>
     <string name="setup_adb_pair_button">पेयर करें</string>
+    <string name="setup_adb_pair_paired_hint">Android की वायरलेस डीबगिंग से पेयर है। यदि DroidDeck को Android के पेयर किए गए उपकरणों से हटा दिया गया हो, तो फिर से पेयर करें।</string>
+    <string name="setup_adb_pair_again_button">फिर से पेयर करें</string>
     <string name="epic_client_missing">इंस्टॉल नहीं है</string>
     <string name="epic_client_open">खोलें</string>
     <string name="epic_client_install">इंस्टॉल करें</string>
@@ -4114,6 +4118,7 @@
     <string name="stores_itch_update_replaced">डेवलपर ने इस बिल्ड को %1$s से बदल दिया है। क्या उस पर अपडेट करें?</string>
     <string name="xbox_filter_cloud">क्लाउड</string>
     <string name="stores_xbox_cloud_settings">क्लाउड सेटिंग्स</string>
+    <string name="xbox_cloud_settings_save_failed">Xbox Cloud सेटिंग्स सहेजी नहीं जा सकीं</string>
     <string name="integration_title">Steam इंटीग्रेशन</string>
     <string name="integration_count">%2$d में से %1$d चालू</string>
     <string name="integration_set_up">सेट अप करें</string>

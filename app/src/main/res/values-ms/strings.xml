@@ -630,14 +630,14 @@
     <string name="perf_game_cores_group">Teras permainan</string>
     <string name="perf_game_cores">Teras permainan</string>
     <string name="perf_game_cores_hint">Teras untuk permainan. Dengan semua dipilih, Android menjadualkan secara bebas.</string>
-    <string name="perf_steam_sleep">Bebaskan memori Steam semasa bermain (percubaan)</string>
+    <string name="perf_steam_sleep">Bebaskan memori Steam semasa bermain</string>
     <string name="perf_steam_sleep_hint">Menyimpan menu Steam selepas seminit bermain. Menu Steam kemudian dibuka sedikit lewat.</string>
     <string name="perf_pace_cores">Jimat kuasa dalam permainan yang stabil</string>
     <string name="perf_pace_cores_hint">Menjalankan permainan pada teras yang lebih perlahan selagi kadar bingkainya stabil, dan mengembalikannya ke teras biasanya sebaik ia ketinggalan.</string>
     <string name="perf_client_ui">Antara muka klien</string>
     <string name="perf_steam_ui">Antara muka Steam</string>
     <string name="perf_steam_ui_lite">Antara muka Steam yang lebih ringan</string>
-    <string name="perf_steam_ui_lite_hint">Mematikan kesan kabur dan animasi hiasan panjang Steam, yang memperlahankan Big Picture apabila Steam melukis tanpa GPU (kebanyakan peranti Mali). Auto mematikannya di situ. Berkuat kuasa apabila Steam bermula.</string>
+    <string name="perf_steam_ui_lite_hint">Mematikan kesan kabur dan animasi hiasan Steam yang panjang untuk mengurangkan beban Big Picture. Dalam mod Auto, tetapan ini hanya diaktifkan selepas penggubahan perisian disahkan; tetapan ini kekal dinyahaktifkan apabila GPU menggubah antara muka. Digunakan apabila Steam dimulakan.</string>
     <string name="perf_steam_download_pause">Jeda muat turun semasa anda menggunakan kawalan</string>
     <string name="perf_steam_download_pause_hint">Muat turun Steam dijeda apabila anda menekan butang dan bersambung 30 saat selepas tekanan terakhir, supaya Big Picture kekal lancar. Bukan semasa halaman Muat Turun dibuka. Auto melakukannya apabila Steam melukis tanpa GPU. Berkuat kuasa apabila Steam bermula.</string>
     <string name="perf_glthread">GL berbenang</string>
@@ -1595,6 +1595,8 @@
     <string name="proton_remove_body">Permainan yang ditetapkan ke versi ini perlu ditukar ke Proton lain.</string>
     <string name="proton_install_now">Pasang sekarang</string>
     <string name="proton_cancel_queued">Batalkan yang tertangguh</string>
+    <string name="proton_auto_updates_title">Kemas kini Proton automatik</string>
+    <string name="proton_auto_updates_hint">Binaan baharu dimuat turun dan dipasang di latar belakang. Matikan untuk mengemas kini secara manual.</string>
     <string name="pckb_android">Papan kekunci Android</string>
     <string name="pckb_hide">Sembunyi  ✕</string>
     <string name="pckb_size">Saiz pada skrin</string>
@@ -4035,6 +4037,8 @@
     <string name="setup_adb_pair">Debugging Wayarles</string>
     <string name="setup_adb_pair_hint">Menggandingkan DroidDeck dengan Debugging Wayarles Android untuk pilihan di atas. Had proses anak kekal dimatikan.</string>
     <string name="setup_adb_pair_button">Gandingkan</string>
+    <string name="setup_adb_pair_paired_hint">Digandingkan dengan Debugging Wayarles Android. Gandingkan semula jika DroidDeck dialih keluar daripada peranti berganding Android.</string>
+    <string name="setup_adb_pair_again_button">Gandingkan semula</string>
     <string name="spatial_print_title">DroidDeck - Penentukuran Luma Ultra</string>
     <string name="spatial_base_loaded">Penentukuran asas Luma Ultra dimuatkan</string>
     <string name="epic_client_missing">Belum dipasang</string>
@@ -4087,6 +4091,7 @@
     <string name="stores_itch_update_replaced">Pembangun telah menggantikan binaan ini dengan %1$s. Kemas kini kepadanya?</string>
     <string name="xbox_filter_cloud">Awan</string>
     <string name="stores_xbox_cloud_settings">Tetapan awan</string>
+    <string name="xbox_cloud_settings_save_failed">Tidak dapat menyimpan tetapan Xbox Cloud</string>
     <string name="integration_title">Integrasi Steam</string>
     <string name="integration_count">%1$d daripada %2$d hidup</string>
     <string name="integration_set_up">Sediakan</string>

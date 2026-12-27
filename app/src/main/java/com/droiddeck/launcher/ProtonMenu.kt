@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import com.droiddeck.launcher.session.ExperimentalProtons
 import com.droiddeck.launcher.session.Onboarding
 import com.droiddeck.launcher.session.ProtonExtras
+import com.droiddeck.launcher.session.SessionPrefs
 import com.droiddeck.launcher.session.SteamClientPrefetch
 import com.droiddeck.launcher.ui.ProtonRow
 import com.droiddeck.launcher.session.SessionState
@@ -34,9 +35,15 @@ internal class ProtonMenu(
         val experimentalReleases = mutableStateOf<List<ExperimentalProtons.Release>>(emptyList())
         var fetchedReleases = emptyList<ExperimentalProtons.Release>()
         val checking = java.util.concurrent.atomic.AtomicBoolean(false)
+        @Volatile var waiting: ProtonMenu? = null
+        @Volatile var joined: ProtonMenu? = null
         @Volatile var yielding = false
         var automaticId: String? = null
+        val stoppable = mutableStateOf(false)
+        // Tools whose download the user stopped: they are not installed by themselves again in this app run.
+        val stopped: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     }
+    var protonStoppable by Operation.stoppable
     var protonRows by Operation.rows
     var protonBusyId by LauncherJobs::protonBusyId
     var protonStage by Operation.stage
@@ -64,21 +71,28 @@ internal class ProtonMenu(
         if (!automatic) ProtonExtras.unqueue(activity, tool)
         Operation.yielding = false
         Operation.automaticId = if (automatic) id else null
+        Operation.stopped.remove(id)
+        protonStoppable = true
         protonBusyId = id
         protonProblem = null
         protonStage = activity.getString(R.string.store_starting)
         protonPercent = -1
+        val unpacking = activity.getString(R.string.pextra_installing, tool.name)
         Thread({
             val problem = runCatching {
                 installer(tool, { Operation.yielding }) { label, value ->
+                    if (label == unpacking) ui.post { protonStoppable = false }
                     if (tool.id == ProtonExtras.OWN) Onboarding.report(Onboarding.Step.PROTON, label, value)
                     ui.post { protonStage = label; protonPercent = value }
                 }
             }.getOrElse { it.message ?: it.javaClass.simpleName }
-            val yielded = automatic && Operation.yielding && problem == activity.getString(R.string.pextra_interrupted)
+            val interrupted = Operation.yielding && problem == activity.getString(R.string.pextra_interrupted)
+            val stopped = interrupted && tool.id in Operation.stopped
+            val yielded = automatic && interrupted
+            val halted = yielded || stopped
             if (problem == null && !automatic && tool.id in REMEMBERED) ProtonExtras.setDeclined(activity, false, tool.id)
             if (tool.id == ProtonExtras.OWN) {
-                if (problem == null || yielded) Onboarding.finish(Onboarding.Step.PROTON) else Onboarding.fail(Onboarding.Step.PROTON, problem, again = !ProtonExtras.archiveRejected)
+                if (problem == null || yielded && !stopped || halted && ProtonExtras.ownProtonInstalled(activity)) Onboarding.finish(Onboarding.Step.PROTON) else Onboarding.fail(Onboarding.Step.PROTON, problem, again = !stopped && !ProtonExtras.archiveRejected)
                 Onboarding.recheck(activity)
             } else if (tool.id == ProtonExtras.BIONIC && problem == null && ProtonExtras.ownProtonInstalled(activity)) {
                 Onboarding.finish(Onboarding.Step.PROTON)
@@ -86,16 +100,17 @@ internal class ProtonMenu(
             }
             if (yielded) activity.getSharedPreferences("proton-auto-updates", android.content.Context.MODE_PRIVATE).edit()
                 .remove("${tool.id}.tag").remove("${tool.id}.at").apply()
-            if (automatic && problem != null && !yielded) activity.getSharedPreferences("proton-auto-updates", android.content.Context.MODE_PRIVATE).edit()
+            if (automatic && problem != null && !halted) activity.getSharedPreferences("proton-auto-updates", android.content.Context.MODE_PRIVATE).edit()
                 .putLong("${tool.id}.at", System.currentTimeMillis()).apply()
             ui.post {
-                protonProblem = problem.takeUnless { yielded }
+                protonProblem = problem.takeUnless { halted }
                 Operation.automaticId = null
+                protonStoppable = false
                 protonBusyId = null
                 protonStage = null
                 protonPercent = -1
                 refreshProtons()
-                if (problem != null) {
+                if (problem != null && !halted) {
                     if (automatic) Log.w("ProtonMenu", "auto-update ${tool.id}: $problem")
                     else android.widget.Toast.makeText(activity, problem, android.widget.Toast.LENGTH_LONG).show()
                 }
@@ -103,6 +118,20 @@ internal class ProtonMenu(
                 if (automatic) ensureAutoUpdates()
             }
         }, "install-proton-$id").start()
+    }
+
+    fun stopProton(id: String) {
+        if (protonBusyId != id || !protonStoppable) return
+        Operation.stopped += id
+        Operation.yielding = true
+    }
+
+    fun setAutoUpdates(on: Boolean) {
+        SessionPrefs.setProtonAutoUpdates(activity, on)
+        if (on) return checkUpdates()
+        // A running update stops and can resume later; a first install carries on.
+        val tool = ProtonExtras.tools.firstOrNull { it.id == Operation.automaticId } ?: return
+        if (protonStoppable && ProtonExtras.installedAll(activity, tool).isNotEmpty()) Operation.yielding = true
     }
 
     fun removeProton(id: String, dir: String? = null, older: Boolean = false) {
@@ -181,21 +210,34 @@ internal class ProtonMenu(
     }
 
     fun checkUpdates(force: Boolean = false) {
-        if (!Operation.checking.compareAndSet(false, true)) return
+        if (!Operation.checking.compareAndSet(false, true)) {
+            if (activity.isFinishing || activity.isDestroyed) return
+            if (force) Operation.waiting = this
+            Operation.joined = this
+            return
+        }
         Thread({
             val asked = runCatching { latestCheck(force) }.getOrDefault(false)
-            val experimental = runCatching { experimentalRefresh() }.getOrNull()
+            val quiet = !force && !SessionPrefs.protonAutoUpdates(activity) && ProtonExtras.ownProtonInstalled(activity)
+            val experimental = if (quiet) Operation.fetchedReleases else runCatching { experimentalRefresh() }.getOrNull()
             val published = ui.post {
+                val screen = Operation.joined ?: this
+                Operation.joined = null
                 try {
                     val before = experimentalDirs
                     Operation.fetchedReleases = experimental ?: emptyList()
                     if (asked) refreshProtons() else refreshExperimental()
-                    if (!experimentalDirs.containsAll(before)) onRemoved()
+                    if (!experimentalDirs.containsAll(before)) screen.onRemoved()
                 } finally {
                     Operation.checking.set(false)
                 }
-                ensureAutoUpdates()
-                ensureSteamClient()
+                Operation.waiting?.let { next ->
+                    Operation.waiting = null
+                    next.checkUpdates(force = true)
+                    if (screen !== next) Operation.joined = screen
+                }
+                screen.ensureAutoUpdates()
+                screen.ensureSteamClient()
             }
             if (!published) Operation.checking.set(false)
         }, "proton-updates").start()
@@ -224,6 +266,7 @@ internal class ProtonMenu(
         }
         if (protonBusyId != null) return
         activity.getSharedPreferences("proton-auto-updates", android.content.Context.MODE_PRIVATE).edit().remove("${ProtonExtras.OWN}.at").apply()
+        Operation.stopped.remove(ProtonExtras.OWN)
         ensureAutoUpdates()
     }
 
@@ -272,7 +315,7 @@ internal class ProtonMenu(
         }
         val attempts = activity.getSharedPreferences("proton-auto-updates", android.content.Context.MODE_PRIVATE)
         val (tool, update) = ProtonExtras.tools.firstNotNullOfOrNull { tool ->
-            val update = ProtonExtras.update(activity, tool) ?: ProtonExtras.missing(activity, tool) ?: return@firstNotNullOfOrNull null
+            val update = autoTarget(tool) ?: return@firstNotNullOfOrNull null
             val previous = attempts.getLong("${tool.id}.at", 0L)
             if (attempts.getString("${tool.id}.tag", null) != update || now - previous !in 0 until (if (ProtonExtras.partlyDownloaded(activity, tool, update)) RESUME_GAP_MS else 15L * 60 * 1000)) tool to update else null
         } ?: run {
@@ -298,6 +341,11 @@ internal class ProtonMenu(
         ui.postDelayed(retryAutoUpdates, AUTO_UPDATE_RETRY_MS)
     }
 
-    private fun autoUpdatePending(): Boolean =
-        ProtonExtras.tools.any { ProtonExtras.update(activity, it) != null || ProtonExtras.missing(activity, it) != null }
+    private fun autoUpdatePending(): Boolean = ProtonExtras.tools.any { autoTarget(it) != null }
+
+    private fun autoTarget(tool: ProtonExtras.Tool): String? {
+        if (tool.id in Operation.stopped) return null
+        val update = if (SessionPrefs.protonAutoUpdates(activity)) ProtonExtras.update(activity, tool) else null
+        return update ?: ProtonExtras.missing(activity, tool)
+    }
 }

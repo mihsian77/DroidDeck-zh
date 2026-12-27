@@ -684,3 +684,35 @@ assumption that a nested session leaves the cursor to the host. With `gamescope_
 Gamescope draw it, so a cursor whose hotspot is not its top left corner, such as a crosshair, a hand or a text beam,
 appeared down and to the right of where the click landed. The hotspot is now applied whenever the cursor is drawn.
 `tools/gamescope/tests/cursor-in-window.cpp` checks that the hotspot lands on the pointer.
+
+## 0161 rendervulkan: a composited picture is encoded with colour management off
+
+Compositing first turns every layer into linear light. The colour lookup tables put a layer back into the output's
+encoding, or without them the last step of the composite does. Steam can switch Gamescope's colour management off
+(`GAMESCOPE_COLOR_MANAGEMENT_DISABLE`). That dropped the tables and the last step together, so linear values reached the
+screen and every composited frame, for example one with the drawn cursor on it, was far too dark: 120 came out as 48.
+The last step is now left out only when the tables have already encoded the layers, which is what mura correction needs.
+With mura correction and colour management both off and on this gives:
+
+| Colour management | Mura correction | Tables | Last step | Compared with upstream |
+| --- | --- | --- | --- | --- |
+| on | off | yes | yes | same |
+| on | on | yes | no | same |
+| off | off | no | yes | changed, was too dark |
+| off | on | no | yes | changed, was too dark |
+
+In the last row the correction is blended in linear light instead of in the output's encoding, so it is slightly off
+while the picture itself is right. DroidDeck loads no mura image, so that row does not occur in its sessions.
+Upstream 3.16.29 through 3.17.4 and its main branch still drop the last step.
+`tools/gamescope/tests/composite-encoding.cpp` checks the four cases of the rule.
+
+## 0162 Wayland backend: the output images are given back while nothing is composited
+
+A composited frame goes into one of five shared output images as large as the screen, made on first use (0139). Opening
+the Steam menu once is such a use, and the set then stayed for the whole session: 41 MB at 1920x1080 and 62 MB at
+2688x1216, in graphics memory that cannot be swapped out, while the game's own buffers went to the display directly.
+Ten seconds after the last composited frame the set is now dropped. The next composited frame makes it again.
+On an AYN Thor the app's graphics memory was 212 MB with the menu open and 149 MB fifteen seconds after it closed, 45 MB
+of it from this patch. On a RedMagic 12 Pro with a 30 fps game it went from 155 back to the 79 MB from before the menu.
+Hosts that release buffers before scanout composite nearly every frame of a 60 fps game (0148, 0157), so the set stays
+in use for those.

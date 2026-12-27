@@ -636,14 +636,14 @@
     <string name="perf_game_cores_group">Jádra pro hru</string>
     <string name="perf_game_cores">Jádra pro hru</string>
     <string name="perf_game_cores_hint">Jádra pro hry. Se všemi vybranými plánuje Android volně.</string>
-    <string name="perf_steam_sleep">Uvolnit paměť Steam během hraní (experimentální)</string>
+    <string name="perf_steam_sleep">Uvolnit paměť Steam během hraní</string>
     <string name="perf_steam_sleep_hint">Minutu po spuštění hry odloží nabídky Steam. Nabídka Steam se pak otevře o něco později.</string>
     <string name="perf_pace_cores">Šetřit energii u stabilních her</string>
     <string name="perf_pace_cores_hint">Spouští hru na pomalejších jádrech, dokud drží stabilní snímkovou frekvenci, a vrátí ji na obvyklá jádra, jakmile začne zaostávat.</string>
     <string name="perf_client_ui">Rozhraní klienta</string>
     <string name="perf_steam_ui">Rozhraní Steamu</string>
     <string name="perf_steam_ui_lite">Odlehčené rozhraní Steamu</string>
-    <string name="perf_steam_ui_lite_hint">Vypne rozmazání a dlouhé ozdobné animace Steamu, které zpomalují Big Picture, když Steam kreslí bez GPU (většina zařízení s Mali). Automaticky je v takovém případě vypne. Projeví se při spuštění Steamu.</string>
+    <string name="perf_steam_ui_lite_hint">Vypne rozmazání a dlouhé ozdobné animace Steamu, čímž sníží zátěž Big Picture. V automatickém režimu se toto nastavení zapne pouze po potvrzení softwarového skládání; při skládání rozhraní pomocí GPU zůstane vypnuté. Projeví se při spuštění Steamu.</string>
     <string name="perf_steam_download_pause">Pozastavit stahování při používání ovládání</string>
     <string name="perf_steam_download_pause_hint">Stahování ve Steamu se pozastaví po stisku tlačítka a pokračuje 30 sekund po posledním stisku, aby Big Picture reagoval plynule. Ne při otevřené stránce Stahování. Automaticky se tak děje, když Steam kreslí bez GPU. Projeví se při spuštění Steamu.</string>
     <string name="perf_glthread">Vícevláknové GL</string>
@@ -1621,6 +1621,8 @@
     <string name="proton_remove_body">Hry nastavené na tuto verzi je nutné přepnout na jiný Proton.</string>
     <string name="proton_install_now">Instalovat nyní</string>
     <string name="proton_cancel_queued">Zrušit čekající</string>
+    <string name="proton_auto_updates_title">Automatické aktualizace Protonu</string>
+    <string name="proton_auto_updates_hint">Nové verze se stahují a instalují na pozadí. Vypněte, chcete-li aktualizovat ručně.</string>
     <string name="pckb_android">Klávesnice Androidu</string>
     <string name="pckb_hide">Skrýt ✕</string>
     <string name="pckb_size">Velikost na obrazovce</string>
@@ -4138,6 +4140,8 @@
     <string name="setup_adb_pair">Bezdrátové ladění</string>
     <string name="setup_adb_pair_hint">Spáruje DroidDeck s Bezdrátovým laděním Androidu pro výše uvedené možnosti. Omezení pro dětské procesy zůstane vypnuté.</string>
     <string name="setup_adb_pair_button">Spárovat</string>
+    <string name="setup_adb_pair_paired_hint">Spárováno s Bezdrátovým laděním Androidu. Pokud byl DroidDeck odebrán ze spárovaných zařízení Androidu, spárujte ho znovu.</string>
+    <string name="setup_adb_pair_again_button">Spárovat znovu</string>
     <string name="epic_client_missing">Není nainstalováno</string>
     <string name="epic_client_open">Otevřít</string>
     <string name="epic_client_install">Instalovat</string>
@@ -4188,6 +4192,7 @@
     <string name="stores_itch_update_replaced">Vývojář nahradil tuto verzi souborem %1$s. Aktualizovat na ni?</string>
     <string name="xbox_filter_cloud">Cloud</string>
     <string name="stores_xbox_cloud_settings">Nastavení cloudu</string>
+    <string name="xbox_cloud_settings_save_failed">Nastavení služby Xbox Cloud se nepodařilo uložit</string>
     <string name="integration_title">Integrace se Steamem</string>
     <string name="integration_count">Zapnuto %1$d z %2$d</string>
     <string name="integration_set_up">Nastavit</string>

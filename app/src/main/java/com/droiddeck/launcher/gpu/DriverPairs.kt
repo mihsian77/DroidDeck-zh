@@ -38,6 +38,11 @@ object DriverPairs {
     fun isNonAdreno(keyOrBundleId: String?): Boolean = keyOrBundleId != null &&
         (keyOrBundleId.startsWith("$NON_ADRENO:") || Regex("""^(?i)(RADV-Xclipse|PanVK-[A-Za-z0-9]+)(-[A-Za-z0-9]+)*$""").matches(keyOrBundleId))
 
+    fun isXclipseRadv(keyOrBundleId: String?): Boolean = keyOrBundleId != null &&
+        (keyOrBundleId == NAD_RADV_XCLIPSE || keyOrBundleId == NAD_RADV_XCLIPSE_UPSTREAM ||
+            keyOrBundleId.startsWith("$NAD_RADV_XCLIPSE-") || keyOrBundleId.startsWith("$NAD_RADV_XCLIPSE_UPSTREAM-") ||
+            Regex("""^(?i)RADV[-_]Xclipse(?:[-_A-Za-z0-9.]+)*$""").matches(keyOrBundleId))
+
     fun nonAdrenoName(key: String): String = describeNonAdreno(key).first
 
     private fun describeNonAdreno(key: String): Pair<String, Set<Family>> = when (key) {
@@ -70,7 +75,8 @@ object DriverPairs {
         fun suits(gpu: GpuInfo) = when {
             // The system-driver family covers PowerVR and Xclipse; RADV is only for the Xclipse.
             key == NAD_RADV_XCLIPSE || key == NAD_RADV_XCLIPSE_UPSTREAM ->
-                gpu.family == Family.POWERVR && gpu.name.contains("Xclipse", ignoreCase = true)
+                gpu.family == Family.POWERVR && gpu.name.contains("Xclipse", ignoreCase = true) &&
+                    (key == NAD_RADV_XCLIPSE_UPSTREAM || !xclipseNeedsUpstream(gpu.name))
             // One binary for Mali v9-v13, not the older G52/G76 in the Job Manager family.
             key == NAD_MALI_KBASE -> gpu.family.mali && GpuInfo.maliKbaseCovered(gpu.name)
             key in DEVICE_BUILDS -> gpu.family.mali && GpuInfo.maliNumber(gpu.name) == DEVICE_BUILDS[key]

@@ -254,6 +254,16 @@ static uint32_t go_blob_fingerprint(void) {
     return fp;
 }
 
+static uint32_t go_strings_fingerprint(void) {
+    struct gosys_hdr strings;
+    memset(&strings, 0, sizeof(strings));
+    if (go_make_header(&strings) != 0) return 0;
+    const unsigned char *bytes = (const unsigned char *)&strings;
+    uint32_t h = 2166136261u;
+    for (size_t i = 0; i < sizeof(strings); i++) h = (h ^ bytes[i]) * 16777619u;
+    return h;
+}
+
 static int go_saved_headers(int fd, const struct go_ph *ph, int n, int cave_seg, const struct gosys_trailer *tr,
                             uint64_t saved_off, unsigned char *saved) {
     unsigned char now[GO_MAX_PH * 56];

@@ -62,4 +62,20 @@ class SessionVisibilityPolicyTest {
     @Test fun takeBacksStayApart() {
         assertEquals(200, wait(now = 10_050, takenBackAt = 10_000))
     }
+
+    @Test fun aFocusLeftToAnotherAppIsTakenBackWhenPressureCannotBeRead() {
+        assertFalse(SessionVisibilityPolicy.leftFocusTakeBackDue(19_999L, 1, pressureReadable = false))
+        assertTrue(SessionVisibilityPolicy.leftFocusTakeBackDue(20_000L, 1, pressureReadable = false))
+    }
+
+    @Test fun anAppThatStaysInUseIsInterruptedLessOften() {
+        assertFalse(SessionVisibilityPolicy.leftFocusTakeBackDue(39_999L, 2, pressureReadable = false))
+        assertTrue(SessionVisibilityPolicy.leftFocusTakeBackDue(40_000L, 2, pressureReadable = false))
+        assertFalse(SessionVisibilityPolicy.leftFocusTakeBackDue(79_999L, 9, pressureReadable = false))
+        assertTrue(SessionVisibilityPolicy.leftFocusTakeBackDue(80_000L, 9, pressureReadable = false))
+    }
+
+    @Test fun aReadablePressureKeepsTheFocusWithTheOtherApp() {
+        assertFalse(SessionVisibilityPolicy.leftFocusTakeBackDue(600_000L, 1, pressureReadable = true))
+    }
 }
