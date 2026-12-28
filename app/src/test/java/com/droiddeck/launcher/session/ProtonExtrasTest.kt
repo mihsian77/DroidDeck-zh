@@ -1,7 +1,9 @@
 package com.droiddeck.launcher.session
 
+import com.droiddeck.launcher.R
 import com.droiddeck.launcher.runtime.LinuxRuntime
 import com.droiddeck.launcher.runtime.NativeGuest
+import com.droiddeck.launcher.storage.StorageScan
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -51,6 +53,34 @@ class ProtonExtrasTest {
 
     private fun recordInstalls(vararg names: String) = File(RuntimeEnvironment.getApplication().filesDir, "proton-extras.json")
         .writeText(JSONObject().apply { names.forEach { put(it, it.replace(' ', '-')) } }.toString())
+
+    @Test
+    fun filesOfACutShortUnpackCountAsRoomForTheNextUnpackButNotForTheDownload() {
+        val context = RuntimeEnvironment.getApplication()
+        val root = LinuxRuntime.rootDir(context).apply { mkdirs() }
+        val left = File(root, "root/.local/share/Steam/compatibilitytools.d/.droiddeck-download/unpacked/DroidDeck-Proton 11-7.6/proton")
+        val block = android.os.StatFs(root.path).blockSizeLong
+        fun free(bytes: Long) = (bytes / block).toInt().let { org.robolectric.shadows.ShadowStatFs.registerStats(root, it, it, it) }
+        val need = ProtonExtras.NEED_BYTES
+        val reserve = ProtonExtras.DOWNLOAD_RESERVE
+        val before = StorageScan.diskBytes
+        StorageScan.diskBytes = { if (android.system.OsConstants.S_ISREG(it.st_mode)) need else 0 }
+        try {
+            free(need)
+            assertTrue(ProtonExtras.roomFor(context, 0))
+            assertFalse(ProtonExtras.roomFor(context, block))
+            free(need - block)
+            assertFalse(ProtonExtras.roomFor(context, 0))
+            left.apply { parentFile!!.mkdirs() }.writeText("")
+            assertTrue(ProtonExtras.roomFor(context, 0))
+            assertTrue(ProtonExtras.roomFor(context, need - block - reserve))
+            assertFalse(ProtonExtras.roomFor(context, need - reserve))
+        } finally {
+            StorageScan.diskBytes = before
+            File(root, "root/.local/share/Steam/compatibilitytools.d/.droiddeck-download").deleteRecursively()
+            org.robolectric.shadows.ShadowStatFs.reset()
+        }
+    }
 
     @Test
     fun experimentalRowsUseTheReleaseNameAndTagDetail() {
@@ -844,6 +874,22 @@ class ProtonExtrasTest {
         assertEquals(fresh, ProtonExtras.newestAsset(context, own) { null })
         assertEquals("a finished download still installs while GitHub refuses", fresh.tag, ProtonExtras.missing(context, own) { false })
         assertNull(ProtonExtras.newestAsset(context, tool("ge")) { null })
+    }
+
+    @Test
+    fun aBuildThatCannotBeFoundSaysWhetherGitHubAnswered() {
+        val context = RuntimeEnvironment.getApplication()
+        val ge = tool("ge")
+        val none = context.getString(R.string.pextra_no_release, ge.name, ge.arch)
+        val limited = context.getString(R.string.turnip_rate_limited)
+        val unreachable = context.getString(R.string.user_apps_github_unreachable, ge.name)
+
+        assertEquals(none, ProtonExtras.noBuild(context, ge, true, null))
+        assertEquals(limited, ProtonExtras.noBuild(context, ge, false, "api.github.com: HTTP 403"))
+        assertEquals(limited, ProtonExtras.noBuild(context, ge, false, "api.github.com: HTTP 429"))
+        assertEquals(unreachable, ProtonExtras.noBuild(context, ge, false, "api.github.com: HTTP 502"))
+        assertEquals(unreachable, ProtonExtras.noBuild(context, ge, false, "api.github.com: UnknownHostException"))
+        assertEquals(unreachable, ProtonExtras.noBuild(context, ge, false, null))
     }
 
     @Test

@@ -72,6 +72,7 @@ class SessionService : Service() {
     private var npuBridge: NpuGuestBridge? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
+    private var wifiUse: WifiUse? = null
     private var sessionPid = -1
     private val auxiliaryProcesses = HashMap<Int, Long>()
     private val auxiliaryProcessesLock = Any()
@@ -1531,6 +1532,10 @@ class SessionService : Service() {
             }
             guest.add("DD_OPEN_DRIVER=1")
         }
+        if (venus && !bridge && SessionPrefs.steamSoftwareCompositingChosen(this)) {
+            guest.add("DD_STEAM_SOFT_COMPOSITING=1")
+            Log.i(TAG, "steam: software web compositing over Venus (Setup's \"Steam interface: GPU drawing\" is off)")
+        }
         if (!bridge) LinuxRuntime.gpuStandIn(this)?.takeIf { it == LinuxRuntime.MALI_DEVICE }?.let { guest.add("DD_DRM_STANDIN=$it") }
         val tuOverride = tuDebugOverride()
         val tuDriver = sysmemDriver(linuxDriverId)
@@ -1723,7 +1728,7 @@ class SessionService : Service() {
     /** False when a thawed session's virtual pads could not be put back: its programs need them. */
     private fun addControllerEnvironment(guest: MutableList<String>, fakeInputDir: File, sessionDir: File): Boolean {
         DirectControllerSwitch.clear(this)
-        FakeInputWriter.prepareRingSlots(fakeInputDir, 5)
+        FakeInputWriter.prepareRingSlots(fakeInputDir)
         val builtinPad = SessionPrefs.builtinPad(this)
         val hiddenPad = SessionState.mode == MODE_STEAM && !builtinPad &&
             !com.droiddeck.launcher.input.PadBridge.anyControllerConnected()
@@ -3524,17 +3529,40 @@ class SessionService : Service() {
             val allowed = DeviceSupport.lowLatencyWifiSafe()
             if (!allowed) Log.i(TAG, "wifi lock skipped: its low-latency mode resets this device")
             @Suppress("DEPRECATION")
-            if (allowed && wifiLock?.isHeld != true) {
+            if (allowed && wifiLock == null) {
                 wifiLock = wifi?.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "DroidDeck:session-wifi")
                     ?.apply {
                         setReferenceCounted(false)
                         acquire()
+                        holdWhileUsed(this)
                     }
+            } else {
+                wifiUse?.restart(SystemClock.elapsedRealtime())
+                wifiLock?.takeIf { !it.isHeld }?.acquire()
             }
             Log.i(TAG, "wifi lock held=${wifiLock?.isHeld}")
         } catch (t: Throwable) {
             Log.w(TAG, "no wifi lock (${t.message}) - a backgrounded download may stall")
         }
+    }
+
+    private fun holdWhileUsed(lock: WifiManager.WifiLock) {
+        val use = WifiUse(SystemClock.elapsedRealtime()).also { wifiUse = it }
+        mainHandler.postDelayed(object : Runnable {
+            override fun run() {
+                if (wifiLock !== lock) return
+                val awake = use.stayAwake(SystemClock.elapsedRealtime(), TrafficStats.getUidRxPackets(android.os.Process.myUid()))
+                try {
+                    if (awake != lock.isHeld) {
+                        if (awake) lock.acquire() else lock.release()
+                        Log.i(TAG, "wifi lock held=$awake")
+                    }
+                } catch (t: Throwable) {
+                    Log.w(TAG, "wifi lock", t)
+                }
+                mainHandler.postDelayed(this, WifiUse.POLL_MS)
+            }
+        }, WifiUse.POLL_MS)
     }
 
     private fun releaseLocks() {

@@ -99,10 +99,13 @@
         android:isGame="true">
 
         <meta-data android:name="android.game_mode_config" android:resource="@xml/game_mode_config" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
         <uses-native-library android:name="libcdsprpc.so" android:required="false" />
         <uses-native-library android:name="libQnnHtp.so" android:required="false" />
         <uses-native-library android:name="libQnnHtpPrepare.so" android:required="false" />
         <uses-native-library android:name="libQnnSystem.so" android:required="false" />
+        <service android:name=".HexenService" android:exported="false" android:process=":hexen" />
+        <service android:name=".HexenCompiler" android:exported="false" android:process=":hexenbuild" />
         <service android:name="com.droiddeck.launcher.npu.NpuUpscalerService"
             android:exported="false" android:process=":npu" />
         <!-- In-game upscaler: builds the NPU graph caches before a game needs them, in its own process (session.UpscaleNpuCache). -->
@@ -405,6 +408,13 @@
             android:taskAffinity="${applicationId}.agent"
             android:permission="android.permission.DUMP"
             android:theme="@style/SessionTheme" />
+
+        <activity
+            android:name=".ui.RemoteControllerActivity"
+            android:exported="false"
+            android:theme="@style/SessionTheme"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density" />
 
         <activity
             android:name=".SessionActivity"
