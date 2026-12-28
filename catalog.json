@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-b2e0999",
-    "title": "测试包 b2e0999",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：chore: 升级版本到 0.9.0-zh.25\n\n版本：0.9.0-zh.25（b2e0999）\n文件名带 -test.b2e0999，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "b2e09990762e4e66389de9bc44690b2f7a1d9985",
+    "tag": "test-19c9d3f",
+    "title": "测试包 19c9d3f",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：sync: 合并上游 28 个提交并补齐中文词条 (#29)\n\n版本：0.9.0-zh.25（19c9d3f）\n文件名带 -test.19c9d3f，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "19c9d3f24187a1a25ab073befcffbe52ae9a23e3",
     "pr": 0,
     "version": "0.9.0-zh.25",
     "versionCode": 48,
-    "publishedAt": 1798418372000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-b2e0999",
+    "publishedAt": 1798446964000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-19c9d3f",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.9.0-zh.25-test.b2e0999.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-b2e0999/DroidDeck-0.9.0-zh.25-test.b2e0999.apk",
-        "size": 124109446,
-        "sha256": "750d874ee77ecad600c74ac128742a47bcddd6cbaaab895a17ff1ba81cf98fb2",
+        "name": "DroidDeck-0.9.0-zh.25-test.19c9d3f.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-19c9d3f/DroidDeck-0.9.0-zh.25-test.19c9d3f.apk",
+        "size": 125447178,
+        "sha256": "9ade6d825451f039077b04ae832ae4bb3c4e419913235b2c58d1cd2d21aa6b43",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 48,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-19c9d3f",
+      "title": "测试包 19c9d3f",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：sync: 合并上游 28 个提交并补齐中文词条 (#29)\n\n版本：0.9.0-zh.25（19c9d3f）\n文件名带 -test.19c9d3f，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "19c9d3f24187a1a25ab073befcffbe52ae9a23e3",
+      "pr": 0,
+      "version": "0.9.0-zh.25",
+      "versionCode": 48,
+      "publishedAt": 1798446964000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-19c9d3f",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.9.0-zh.25-test.19c9d3f.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-19c9d3f/DroidDeck-0.9.0-zh.25-test.19c9d3f.apk",
+          "size": 125447178,
+          "sha256": "9ade6d825451f039077b04ae832ae4bb3c4e419913235b2c58d1cd2d21aa6b43",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 48,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-b2e0999",
       "title": "测试包 b2e0999",
@@ -66,28 +88,6 @@
           "sha256": "750d874ee77ecad600c74ac128742a47bcddd6cbaaab895a17ff1ba81cf98fb2",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 48,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-338cd98",
-      "title": "测试包 338cd98",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：feat: 设置与更新页新增反馈入口\n\n版本：0.9.0-zh.24（338cd98）\n文件名带 -test.338cd98，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "338cd987de0be391ccaeee34c44996b151bb64fa",
-      "pr": 0,
-      "version": "0.9.0-zh.24",
-      "versionCode": 47,
-      "publishedAt": 1798343842000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-338cd98",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.9.0-zh.24-test.338cd98.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-338cd98/DroidDeck-0.9.0-zh.24-test.338cd98.apk",
-          "size": 123892273,
-          "sha256": "4e55153a1439cf8f8feb2ea5cf4421ebe5323147bb8c91e736947952e59be16b",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 47,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
         }
       }
