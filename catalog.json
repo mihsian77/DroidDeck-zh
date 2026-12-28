@@ -25,21 +25,21 @@
     }
   },
   "preview": {
-    "tag": "test-dc2c9b9",
-    "title": "测试包 dc2c9b9",
-    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：sync: 合并上游至 ab52da7ad (#31)\n\n版本：0.9.0-zh.25（dc2c9b9）\n文件名带 -test.dc2c9b9，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-    "commit": "dc2c9b99b00ffede8116be5326a0b3282d0d4e6f",
+    "tag": "test-9558f46",
+    "title": "测试包 9558f46",
+    "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：feat(i18n): finish Xbox backend errors and regression guard (#34)\n\n版本：0.9.0-zh.25（9558f46）\n文件名带 -test.9558f46，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+    "commit": "9558f4601b84c0e8befa91af0b64f918a90e28a5",
     "pr": 0,
     "version": "0.9.0-zh.25",
     "versionCode": 48,
-    "publishedAt": 1798450556000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-dc2c9b9",
+    "publishedAt": 1798469794000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-9558f46",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.9.0-zh.25-test.dc2c9b9.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-dc2c9b9/DroidDeck-0.9.0-zh.25-test.dc2c9b9.apk",
-        "size": 125525074,
-        "sha256": "0b8414478df46ddee6eb7e825a33c6a2a7301c54b21828ac38ef77a0c86f9f03",
+        "name": "DroidDeck-0.9.0-zh.25-test.9558f46.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-9558f46/DroidDeck-0.9.0-zh.25-test.9558f46.apk",
+        "size": 125684818,
+        "sha256": "08a0bff623c2477aeeae36cac06778735d85736bc2ec9686ac02342bbfafe399",
         "packageName": "com.droiddeck.launcher",
         "versionCode": 48,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
@@ -48,6 +48,28 @@
   },
   "tests": [],
   "recentPreviews": [
+    {
+      "tag": "test-9558f46",
+      "title": "测试包 9558f46",
+      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：feat(i18n): finish Xbox backend errors and regression guard (#34)\n\n版本：0.9.0-zh.25（9558f46）\n文件名带 -test.9558f46，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
+      "commit": "9558f4601b84c0e8befa91af0b64f918a90e28a5",
+      "pr": 0,
+      "version": "0.9.0-zh.25",
+      "versionCode": 48,
+      "publishedAt": 1798469794000,
+      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-9558f46",
+      "apks": {
+        "com.droiddeck.launcher": {
+          "name": "DroidDeck-0.9.0-zh.25-test.9558f46.apk",
+          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-9558f46/DroidDeck-0.9.0-zh.25-test.9558f46.apk",
+          "size": 125684818,
+          "sha256": "08a0bff623c2477aeeae36cac06778735d85736bc2ec9686ac02342bbfafe399",
+          "packageName": "com.droiddeck.launcher",
+          "versionCode": 48,
+          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
+        }
+      }
+    },
     {
       "tag": "test-dc2c9b9",
       "title": "测试包 dc2c9b9",
@@ -64,28 +86,6 @@
           "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-dc2c9b9/DroidDeck-0.9.0-zh.25-test.dc2c9b9.apk",
           "size": 125525074,
           "sha256": "0b8414478df46ddee6eb7e825a33c6a2a7301c54b21828ac38ef77a0c86f9f03",
-          "packageName": "com.droiddeck.launcher",
-          "versionCode": 48,
-          "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
-        }
-      }
-    },
-    {
-      "tag": "test-19c9d3f",
-      "title": "测试包 19c9d3f",
-      "summary": "自动构建的测试包，没经过完整验证，装了可能有问题。\n\n改动：sync: 合并上游 28 个提交并补齐中文词条 (#29)\n\n版本：0.9.0-zh.25（19c9d3f）\n文件名带 -test.19c9d3f，versionName 和稳定版一致，看文件名或应用内构建标签区分。\n每个包都能覆盖稳定版安装，数据保留，用同一个签名。",
-      "commit": "19c9d3f24187a1a25ab073befcffbe52ae9a23e3",
-      "pr": 0,
-      "version": "0.9.0-zh.25",
-      "versionCode": 48,
-      "publishedAt": 1798446964000,
-      "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/test-19c9d3f",
-      "apks": {
-        "com.droiddeck.launcher": {
-          "name": "DroidDeck-0.9.0-zh.25-test.19c9d3f.apk",
-          "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/test-19c9d3f/DroidDeck-0.9.0-zh.25-test.19c9d3f.apk",
-          "size": 125447178,
-          "sha256": "9ade6d825451f039077b04ae832ae4bb3c4e419913235b2c58d1cd2d21aa6b43",
           "packageName": "com.droiddeck.launcher",
           "versionCode": 48,
           "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
