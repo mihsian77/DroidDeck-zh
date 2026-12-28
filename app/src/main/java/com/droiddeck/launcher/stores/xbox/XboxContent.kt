@@ -94,7 +94,7 @@ internal object XboxContent {
 
     fun complete(context: Context, item: CatalogItem, folder: File) {
         val base = base(context, item)
-        val parent = XboxManifest.read(base.folder, app)
+        val parent = XboxManifest.read(base.folder, context)
         val content = XboxManifest.read(folder, context)
         check(item.id in parent.related && content.storeId == item.id && content.dependency == parent.name && content.publisher == parent.publisher && item.extra["family"].orEmpty().startsWith(content.name + "_")) {
             context.getString(R.string.xbox_ui_downloaded_content_foreign)
