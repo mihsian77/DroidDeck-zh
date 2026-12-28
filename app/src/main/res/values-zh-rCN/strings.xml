@@ -65,6 +65,12 @@
     <string name="game_env_open">打开</string>
     <string name="game_env_profile">游戏 %1$s</string>
     <string name="game_env_add">添加变量</string>
+    <string name="game_env_import_preset">导入预设</string>
+    <string name="game_env_export_preset">导出预设</string>
+    <string name="game_env_import_done">已导入 %1$d 个变量，跳过 %2$d 个不支持的变量。</string>
+    <string name="game_env_preset_unsupported">该 MiceWine .mwp 预设只包含 Box64 设置，DroidDeck 使用 FEX 预设。</string>
+    <string name="game_env_preset_invalid">无法读取该预设文件。</string>
+    <string name="game_env_preset_exported">预设已导出。</string>
     <string name="game_env_name">变量名</string>
     <string name="game_env_value">值</string>
     <string name="game_env_save">保存</string>
