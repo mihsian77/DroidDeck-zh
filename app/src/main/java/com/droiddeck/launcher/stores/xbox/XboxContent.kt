@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,8 +21,8 @@ internal object XboxContent {
         Thread({
             try {
                 val manifest = XboxManifest.read(base.folder)
-                check(manifest.storeId.matches(Regex("[A-Z0-9]{12}"))) { "The package has no valid Store ID." }
-                val account = StoreAccounts.signedInAs(app, Store.XBOX) ?: error("Sign in to Xbox first.")
+                check(manifest.storeId.matches(Regex("[A-Z0-9]{12}"))) { app.getString(R.string.xbox_ui_no_valid_store_id) }
+                val account = StoreAccounts.signedInAs(app, Store.XBOX) ?: error(app.getString(R.string.xbox_ui_sign_in_xbox_first))
                 val market = base.sidecar.extra["market"] ?: Xodus.market()
                 val licenses = XboxCatalog.access(Xodus.run(app, listOf("library", "--json", "--market", market)), account, market)
                 val products = XboxCatalog.rawProducts(listOf(manifest.storeId) + manifest.related, market)
@@ -45,7 +46,7 @@ internal object XboxContent {
                     Offer(item, File(base.folder, ".xbox-content/$id/.droiddeck-content.json").isFile)
                 }
                 StoresState.post { plan = Plan(base, offers) }
-            } catch (e: Exception) { StoresState.post { plan = Plan(base, emptyList(), e.message ?: "Xbox content could not be loaded.") } }
+            } catch (e: Exception) { StoresState.post { plan = Plan(base, emptyList(), e.message ?: app.getString(R.string.xbox_ui_content_load_failed)) } }
         }, "xbox-content").start()
     }
 
@@ -61,17 +62,17 @@ internal object XboxContent {
     fun install(context: Context, item: CatalogItem, xboxStarted: Boolean = false) {
         plan = null
         val base = runCatching { base(context, item) }.getOrElse { error ->
-            StoresState.post { StoresState.problems[Store.XBOX] = error.message ?: "The base game is not available." }
+            StoresState.post { StoresState.problems[Store.XBOX] = error.message ?: context.getString(R.string.xbox_ui_base_unavailable) }
             return
         }
         if (XboxRuntime.isActive(base.sidecar.id)) {
-            StoresState.post { StoresState.problems[Store.XBOX] = "Close the Xbox game before changing its content." }
+            StoresState.post { StoresState.problems[Store.XBOX] = context.getString(R.string.xbox_ui_close_before_content) }
             return
         }
         parents[item.id] = base.sidecar.id
         val folder = File(base.folder, ".xbox-content/${item.id}")
         if (folder.canonicalPath != base.folder.canonicalPath + "/.xbox-content/${item.id}") {
-            StoresState.post { StoresState.problems[Store.XBOX] = "The Xbox content folder contains a link outside this game." }
+            StoresState.post { StoresState.problems[Store.XBOX] = context.getString(R.string.xbox_ui_content_link_outside) }
             return
         }
         val root = base.folder.parentFile!!.parentFile!!
@@ -85,9 +86,9 @@ internal object XboxContent {
 
     fun base(context: Context, item: CatalogItem): InstalledStoreGame {
         require(item.id.matches(Regex("[A-Z0-9]{12}")))
-        val id = item.extra["baseId"] ?: error("Missing Xbox base game")
+        val id = item.extra["baseId"] ?: error(context.getString(R.string.xbox_ui_no_base_game))
         val folder = StoreInstallRoot.gameFolders(context).firstOrNull { StoreGameSidecar.read(it)?.let { s -> s.store == Store.XBOX && s.id == id && s.isInstalled } == true }
-            ?: error("The Xbox base game is not installed.")
+            ?: error(context.getString(R.string.xbox_ui_base_not_installed))
         return InstalledStoreGame(StoreGameSidecar.read(folder)!!, folder)
     }
 
@@ -96,7 +97,7 @@ internal object XboxContent {
         val parent = XboxManifest.read(base.folder)
         val content = XboxManifest.read(folder)
         check(item.id in parent.related && content.storeId == item.id && content.dependency == parent.name && content.publisher == parent.publisher && item.extra["family"].orEmpty().startsWith(content.name + "_")) {
-            "The downloaded content does not belong to this Xbox game."
+            context.getString(R.string.xbox_ui_downloaded_content_foreign)
         }
         require(folder.canonicalPath == base.folder.canonicalPath + "/.xbox-content/${item.id}")
         val marker = File(folder, ".droiddeck-content.json")

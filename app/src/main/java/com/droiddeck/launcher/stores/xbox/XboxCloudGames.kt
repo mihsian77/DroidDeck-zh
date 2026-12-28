@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.mutableStateListOf
@@ -112,7 +113,7 @@ object XboxCloudGames {
 
     fun stream(context: Context, id: String, title: String) {
         if (SessionState.running) {
-            android.widget.Toast.makeText(context, "Close the Steam session to stream Xbox games.", android.widget.Toast.LENGTH_LONG).show()
+            android.widget.Toast.makeText(context, context.getString(R.string.xbox_ui_close_steam_session), android.widget.Toast.LENGTH_LONG).show()
             return
         }
         context.startActivity(XboxCloudPlayerActivity.playerIntent(context, id, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

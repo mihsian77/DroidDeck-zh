@@ -51,7 +51,7 @@ class XboxLoginActivity : ComponentActivity() {
         setContentView(buildChrome())
         if (android.os.Build.VERSION.SDK_INT < 28 || !WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) ||
             !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            status.text = "Update Android System WebView to sign in to Xbox."
+            status.text = getString(R.string.xbox_ui_update_webview)
             return
         }
         CookieManager.getInstance().removeAllCookies { begin() }
@@ -62,19 +62,19 @@ class XboxLoginActivity : ComponentActivity() {
         Thread({
             if (closed) return@Thread
             try {
-                progress("preparing the sign-in", "Preparing Microsoft sign-in…")
+                progress("preparing the sign-in", getString(R.string.xbox_ui_preparing_sign_in))
                 val leftover = StoreAccounts.read(applicationContext, Store.XBOX)
                 if (leftover != null && leftover.optString("username").isBlank()) {
                     XboxCredentials.invalidate(applicationContext)
                     logStep("discarded credentials from an unfinished sign-in")
                 }
                 val accountGeneration = XboxCredentials.lifecycle(applicationContext) { it }
-                progress("downloading the Xbox components", "Downloading Xbox components…")
+                progress("downloading the Xbox components", getString(R.string.xbox_ui_downloading_components))
                 check(AddonPack.XBOX.await(applicationContext, { !closed }) { state ->
-                    if (state is AddonPack.State.Downloading) show("Downloading Xbox components… ${(state.progress * 100).toInt()}%")
-                }) { "Couldn't download the Xbox components. Check your connection and try again." }
+                    if (state is AddonPack.State.Downloading) show(getString(R.string.xbox_ui_downloading_components_pct, (state.progress * 100).toInt()))
+                }) { getString(R.string.xbox_ui_download_components_failed) }
                 if (closed) return@Thread
-                progress("starting the Xbox helper", "Starting the Xbox helper…")
+                progress("starting the Xbox helper", getString(R.string.xbox_ui_starting_helper))
                 Xodus.start(applicationContext, listOf("--external-webview-stdio", "login"), credentialGeneration = accountGeneration).use { process ->
                     child = process
                     if (closed) return@use
@@ -82,7 +82,7 @@ class XboxLoginActivity : ComponentActivity() {
                         logStep(line)
                         line.removePrefix("NEXUS_CREDENTIAL_ERROR_V1 ").takeIf { it != line && it !in codes && codes.size < 6 }?.let(codes::add)
                     }
-                    progress("waiting for the Xbox helper", "Waiting for the Xbox helper…")
+                    progress("waiting for the Xbox helper", getString(R.string.xbox_ui_waiting_helper))
                     val timer = Thread({
                         runCatching { if (!process.process.waitFor(10, TimeUnit.MINUTES)) process.process.destroy() }
                     }, "xbox-login-timeout").apply { start() }
@@ -98,7 +98,7 @@ class XboxLoginActivity : ComponentActivity() {
                                 check(!ready && frame.getInt("version") == 1)
                                 ready = true
                                 process.send(JSONObject().put("type", "hello").put("version", 1))
-                                progress("waiting for Microsoft's sign-in page", "Opening Microsoft sign-in…")
+                                progress("waiting for Microsoft's sign-in page", getString(R.string.xbox_ui_opening_sign_in))
                             }
                             "open" -> {
                                 val next = frame.getLong("session")
@@ -111,7 +111,7 @@ class XboxLoginActivity : ComponentActivity() {
                                 check(frame.getLong("session") == session)
                                 session = 0L
                                 step = "completing the sign-in"
-                                runOnUiThread { disposeView(); status.text = "Completing Microsoft sign-in…" }
+                                runOnUiThread { disposeView(); status.text = getString(R.string.xbox_ui_completing_sign_in) }
                             }
                             "context" -> {
                                 check(frame.getLong("session") == session)
@@ -159,7 +159,7 @@ class XboxLoginActivity : ComponentActivity() {
                 runOnUiThread {
                     disposeView()
                     val details = if (codes.isEmpty()) "" else "\nDetails: ${codes.joinToString(", ")}"
-                    status.text = "Microsoft sign-in did not complete.\nFailed while $failed: $reason$details"
+                    status.text = getString(R.string.xbox_ui_sign_in_incomplete, failed, reason, details)
                     retry.visibility = View.VISIBLE
                 }
             }
@@ -198,7 +198,7 @@ class XboxLoginActivity : ComponentActivity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundColor(BACKGROUND)
             setPadding(dp(24), dp(24), dp(24), dp(24))
         }
-        status = TextView(this).apply { setTextColor(TEXT); textSize = 15f; gravity = Gravity.CENTER; text = "Preparing Microsoft sign-in…" }
+        status = TextView(this).apply { setTextColor(TEXT); textSize = 15f; gravity = Gravity.CENTER; text = getString(R.string.xbox_ui_preparing_sign_in) }
         retry = Button(this).apply {
             text = getString(R.string.stores_login_retry); visibility = View.GONE
             setOnClickListener { startActivity(Intent(intent)); finish() }

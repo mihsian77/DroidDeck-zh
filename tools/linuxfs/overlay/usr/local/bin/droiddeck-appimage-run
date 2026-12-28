@@ -1,6 +1,12 @@
 #!/bin/bash
 set -u
-dir=${1:?usage: droiddeck-appimage-run <imported AppImage directory> [args...]}
+_i18n=/usr/local/lib/droiddeck/cli-i18n.sh
+if [ -r "$_i18n" ]; then . "$_i18n"; else dd_t() { printf '%s' "$2"; }; fi
+if [ "$#" -lt 1 ]; then
+  echo "$(dd_t usage "usage: droiddeck-appimage-run <imported AppImage directory> [args...]" "用法：droiddeck-appimage-run <已导入的 AppImage 目录> [参数...]")" >&2
+  exit 2
+fi
+dir=$1
 shift
 [ "$dir" != "/" ] && dir=${dir%/}
 export DROIDDECK_APP_DIR=$dir
@@ -8,7 +14,7 @@ export APPDIR=$dir/app
 unset APPIMAGE
 export ARGV0=$(cat "$dir/name" 2>/dev/null || basename "$dir")
 if [ ! -x "$APPDIR/AppRun" ]; then
-  echo "droiddeck-appimage-run: $APPDIR/AppRun is missing; import the AppImage again" >&2
+  echo "$(dd_t missing_apprun "droiddeck-appimage-run: $APPDIR/AppRun is missing; import the AppImage again" "droiddeck-appimage-run：缺少 $APPDIR/AppRun，请重新导入 AppImage")" >&2
   exit 127
 fi
 export MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1

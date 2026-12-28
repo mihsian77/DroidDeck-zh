@@ -48,8 +48,8 @@ class XboxCloudSettingsActivity : ComponentActivity() {
                 }
                 Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState())) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedButton(onClick = { finish() }, modifier = Modifier.focusGlide(CircleShape)) { Text("Back") }
-                        Text("Xbox Cloud Gaming", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                        OutlinedButton(onClick = { finish() }, modifier = Modifier.focusGlide(CircleShape)) { Text(getString(R.string.xbox_ui_back)) }
+                        Text(getString(R.string.xbox_cloud_gaming), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.padding(horizontal = 16.dp))
                     }
                     XboxCloudSettingsPanel(settings, regions, live = false) { changed ->

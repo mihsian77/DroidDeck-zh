@@ -1,5 +1,7 @@
 #!/bin/bash
 set -u
+_i18n=/usr/local/lib/droiddeck/cli-i18n.sh
+if [ -r "$_i18n" ]; then . "$_i18n"; else dd_t() { printf '%s' "$2"; }; fi
 umask 077
 self=${BASH_SOURCE[0]}
 proc=${DD_PROC:-/proc}
@@ -10,9 +12,9 @@ wait_s=${DD_CURSEFORGE_WAIT:-60}
 cmd=${1:-}
 dir=${2:-}
 flag=--inspect-publish-uid=stderr
-case $cmd in start|stop) ;; *) echo "usage: droiddeck-curseforge start|stop <imported AppImage directory>" >&2; exit 2 ;; esac
+case $cmd in start|stop) ;; *) echo "$(dd_t usage "usage: droiddeck-curseforge start|stop <imported AppImage directory>" "用法：droiddeck-curseforge start|stop <已导入的 AppImage 目录>")" >&2; exit 2 ;; esac
 if [ ! -d "$dir/app" ]; then
-  echo "droiddeck-curseforge: $dir is not an imported AppImage" >&2
+  echo "$(dd_t not_imported "droiddeck-curseforge: $dir is not an imported AppImage" "droiddeck-curseforge：$dir 不是已导入的 AppImage")" >&2
   exit 2
 fi
 

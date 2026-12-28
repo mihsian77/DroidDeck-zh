@@ -14,6 +14,7 @@
 
 package com.droiddeck.launcher.hud;
 
+import com.droiddeck.launcher.R;
 import com.droiddeck.launcher.session.BatteryRuntimeEstimator;
 
 import android.app.ActivityManager;
@@ -641,8 +642,8 @@ public class HudMetrics {
                 ? batteryRuntimeEstimator.estimateHours(chargeCounter, Math.abs((double) currentMicroAmps))
                 : null;
         String runtimeText;
-        if (st == BatteryManager.BATTERY_STATUS_FULL || (percent != null && percent >= 100)) runtimeText = "Full";
-        else if (charging) runtimeText = "Charging";
+        if (st == BatteryManager.BATTERY_STATUS_FULL || (percent != null && percent >= 100)) runtimeText = context.getString(R.string.hud_battery_full);
+        else if (charging) runtimeText = context.getString(R.string.hud_battery_charging);
         else runtimeText = BatteryRuntimeEstimator.formatDuration(runtimeHours);
         return new Battery(watts, charging, percent, tempC, runtimeText);
     }

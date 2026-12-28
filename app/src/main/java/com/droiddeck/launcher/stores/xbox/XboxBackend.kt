@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.getValue
@@ -41,7 +42,7 @@ object XboxBackend : StoreBackend {
         syncing = current
         Thread({
             try {
-                val account = StoreAccounts.signedInAs(app, store) ?: error("Sign in to Xbox first.")
+                val account = StoreAccounts.signedInAs(app, store) ?: error(app.getString(R.string.xbox_ui_sign_in_xbox_first))
                 val market = Xodus.market()
                 val cached = XboxLibraryCache.read(app, account, market)
                 synchronized(this) {
@@ -104,7 +105,7 @@ object XboxBackend : StoreBackend {
                 StoresState.post {
                     if (current == generation) {
                         StoresState.status.remove(store)
-                        StoresState.problems[store] = e.message ?: "Xbox library could not be loaded."
+                        StoresState.problems[store] = e.message ?: app.getString(R.string.xbox_ui_library_load_failed)
                     }
                 }
             } finally {
@@ -118,7 +119,7 @@ object XboxBackend : StoreBackend {
         Thread({
             runCatching { XboxCatalog.featured(access) }.onSuccess { games ->
                 if (current == generation) StoresState.post { StoresState.shelves[store] = StoreShelves(trending = games) }
-            }.onFailure { if (current == generation) StoresState.post { StoresState.problems[store] = "Microsoft Store could not be reached. Try again." } }
+            }.onFailure { if (current == generation) StoresState.post { StoresState.problems[store] = context.getString(R.string.xbox_ui_ms_store_unreachable) } }
         }, "xbox-store").start()
     }
 
@@ -158,19 +159,19 @@ object XboxBackend : StoreBackend {
                 val plan = Xodus.run(app, listOf("resolve-package", item.id, "--json", "--market", item.extra["market"] ?: Xodus.market()))
                 require(plan.getInt("schema") == 1 && plan.getString("rootProductId") == item.id)
                 val choices = XboxCatalog.objects(plan.getJSONArray("choices")).filter { it.optBoolean("supported") && it.optString("kind") == "Game" }
-                check(choices.isNotEmpty()) { "This offer has no supported PC package." }
+                check(choices.isNotEmpty()) { app.getString(R.string.xbox_ui_no_supported_pc_package) }
                 if (plan.getString("status") == "ready" && choices.size == 1) {
                     val selected = item.chosen(choices.single())
                     enqueue(app, selected, root, xboxStarted)
                 } else StoresState.post { packageChoice = PackageChoice(item, root, choices) }
             } catch (e: Exception) {
-                DownloadQueue.recordFailed(app, DownloadEntry(store, item.id, item.title), e.message ?: "Xbox package could not be resolved.") { install(app, item, root, xboxStarted) }
+                DownloadQueue.recordFailed(app, DownloadEntry(store, item.id, item.title), e.message ?: app.getString(R.string.xbox_ui_package_unresolved)) { install(app, item, root, xboxStarted) }
             }
         }, "xbox-package").start()
     }
 
     fun update(context: Context, game: InstalledStoreGame) {
-        check(!XboxRuntime.isActive(game.sidecar.id)) { "Close this Xbox game before updating it." }
+        check(!XboxRuntime.isActive(game.sidecar.id)) { context.getString(R.string.xbox_ui_close_game_before_update) }
         val sidecar = game.sidecar
         val item = CatalogItem(store, sidecar.id, sidecar.title, sidecar.hero, tallImageUrl = sidecar.cover,
             owned = sidecar.extra["access"] == "owned", subscription = sidecar.extra["access"] == "gamepass", extra = sidecar.extra)

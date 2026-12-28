@@ -83,17 +83,17 @@ class XboxCloudPlayerActivity : ComponentActivity() {
         }
         root.addView(artStatus, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { bottomMargin = 120 })
         art.load(requested)
-        showNotice("Signing in to Xbox Cloud Gaming…", withButtons = false)
+        showNotice(getString(R.string.xbox_ui_signing_in), withButtons = false)
         worker.execute {
             val result = runCatching {
-                val account = StoreAccounts.signedInAs(applicationContext, Store.XBOX) ?: error("Sign in to the Xbox store first.")
+                val account = StoreAccounts.signedInAs(applicationContext, Store.XBOX) ?: error(getString(R.string.xbox_ui_sign_in_store_first))
                 val cached = XboxLibraryCache.read(applicationContext, account, Xodus.market())?.games?.firstOrNull { it.id == requested }
                 val product = cached?.extra?.get("cloudId")?.takeIf { it.isNotEmpty() } ?: requested
                 val name = cached?.title ?: intent.getStringExtra("title").orEmpty()
                 webUrl = XboxCatalog.cloudUrl(requested, name, product)
                 val active = XboxCloudSession.get(applicationContext, account)
                 val title = XboxCloudSession.titleFor(active, product, name) { diag("cloud player: $it") }
-                    ?: error("This game can't be streamed with this account here.")
+                    ?: error(getString(R.string.xbox_ui_account_cannot_stream))
                 settings = XboxCloudSettings.load(applicationContext)
                 startedWith = settings
                 session = active.forStream(settings.region, settings.osName); titleId = title
@@ -104,7 +104,7 @@ class XboxCloudPlayerActivity : ComponentActivity() {
                 result.onSuccess { openPlayer() }.onFailure {
                     diag("cloud player not started: ${it.javaClass.simpleName}: ${it.message?.take(160)}")
                     hideArt()
-                    showNotice(it.message ?: "Xbox Cloud Gaming could not start.", withButtons = true)
+                    showNotice(it.message ?: getString(R.string.xbox_ui_start_failed), withButtons = true)
                 }
             }
         }
@@ -192,7 +192,7 @@ class XboxCloudPlayerActivity : ComponentActivity() {
         fun failed(stage: String, detail: String) {
             diag("cloud player failed at ${stage.take(40)}: ${detail.take(300)}")
             hideArt()
-            runOnUiThread { if (!closed) showNotice("The stream could not start ($stage).", withButtons = true) }
+            runOnUiThread { if (!closed) showNotice(getString(R.string.xbox_ui_stream_start_failed, stage), withButtons = true) }
         }
     }
 
@@ -220,9 +220,9 @@ class XboxCloudPlayerActivity : ComponentActivity() {
         if (withButtons) {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
             (webUrl ?: intent.getStringExtra("webUrl"))?.let { url ->
-                row.addView(Button(this).apply { this.text = "Open in Microsoft's player"; setOnClickListener { startActivity(XboxCloudActivity.intent(this@XboxCloudPlayerActivity, url)); finish() } })
+                row.addView(Button(this).apply { this.text = getString(R.string.xbox_ui_open_ms_player); setOnClickListener { startActivity(XboxCloudActivity.intent(this@XboxCloudPlayerActivity, url)); finish() } })
             }
-            row.addView(Button(this).apply { this.text = "Close"; setOnClickListener { finish() } })
+            row.addView(Button(this).apply { this.text = getString(R.string.xbox_ui_close); setOnClickListener { finish() } })
             box.addView(row)
         }
         notice = box
@@ -345,25 +345,25 @@ class XboxCloudPlayerActivity : ComponentActivity() {
                         androidx.compose.ui.Modifier.fillMaxHeight().width(400.dp).background(cs.surface.copy(alpha = 0.95f))
                             .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(vertical = 12.dp),
                     ) {
-                        androidx.compose.material3.Text(intent.getStringExtra("title").orEmpty().ifEmpty { "Xbox Cloud Gaming" },
+                        androidx.compose.material3.Text(intent.getStringExtra("title").orEmpty().ifEmpty { getString(R.string.xbox_cloud_gaming) },
                             style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = cs.onSurface,
                             modifier = androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                         if (menuPage.isEmpty()) {
-                            MenuEntry("Resume", "Back to the game", entries[0], 0) { closeMenu() }
-                            MenuEntry("Xbox menu", "The game's Xbox menu (also: Guide once, or View + Menu)", entries[1], 1) {
+                            MenuEntry(getString(R.string.xbox_ui_resume), getString(R.string.xbox_ui_back_to_game), entries[0], 0) { closeMenu() }
+                            MenuEntry(getString(R.string.xbox_ui_xbox_menu), getString(R.string.xbox_ui_xbox_menu_note), entries[1], 1) {
                                 closeMenu(); web?.evaluateJavascript("window.__ddNexus && window.__ddNexus()", null)
                             }
-                            MenuEntry("Screen effects", "Sharpen, colour, deband, FXAA, CRT, NTSC, Toon, fps cap", entries[2], 2) { menuPage = "picture" }
-                            MenuEntry("Stream quality", "Resolution, region, language, codec, bitrate (next stream)", entries[3], 3) { menuPage = "stream" }
-                            MenuEntry("Performance overlay and sound", "Overlay level and layout, volume, controller rumble", entries[4], 4) { menuPage = "overlay" }
-                            MenuEntry("Leave", "End the stream", entries[5], 5) { finish() }
-                            androidx.compose.material3.Text("Guide twice opens this menu; Back or Guide closes it.",
+                            MenuEntry(getString(R.string.xbox_ui_screen_effects), getString(R.string.xbox_ui_screen_effects_note), entries[2], 2) { menuPage = "picture" }
+                            MenuEntry(getString(R.string.xbox_ui_stream_quality), getString(R.string.xbox_ui_stream_quality_note), entries[3], 3) { menuPage = "stream" }
+                            MenuEntry(getString(R.string.xbox_ui_overlay_sound), getString(R.string.xbox_ui_overlay_sound_note), entries[4], 4) { menuPage = "overlay" }
+                            MenuEntry(getString(R.string.xbox_ui_leave), getString(R.string.xbox_ui_leave_note), entries[5], 5) { finish() }
+                            androidx.compose.material3.Text(getString(R.string.xbox_ui_guide_twice),
                                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                                 modifier = androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
                         } else {
-                            MenuEntry("‹  Back", null) { menuPage = "" }
-                            if (menuPage == "stream") MenuEntry("Restart the stream with these settings",
-                                "Ends this cloud session and starts a new one; the game restarts, unsaved progress is lost.") { restartStream() }
+                            MenuEntry("‹  " + getString(R.string.xbox_ui_back), null) { menuPage = "" }
+                            if (menuPage == "stream") MenuEntry(getString(R.string.xbox_ui_restart_settings),
+                                getString(R.string.xbox_ui_restart_settings_note)) { restartStream() }
                             val page = menuPage
                             XboxCloudSettingsPanel(current, regions, live = true, section = page, restoreRow = lastRow[page] ?: 0,
                                 onRowFocused = { lastRow[page] = it }, startedWith = startedWith) { changed ->
@@ -400,7 +400,7 @@ class XboxCloudPlayerActivity : ComponentActivity() {
         val active = session; val path = sessionPath
         sessionPath = null
         closeMenu()
-        showNotice("Restarting the stream…", withButtons = false)
+        showNotice(getString(R.string.xbox_ui_restarting), withButtons = false)
         Thread({
             if (active != null && path != null) runCatching { XboxCloudSession.request(active, "DELETE", "/$path") }
                 .onSuccess { diag("cloud player restart: session closed ${it.status}") }
