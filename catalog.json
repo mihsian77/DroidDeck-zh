@@ -3,23 +3,23 @@
   "sourceRepo": "mihsian77/DroidDeck-zh",
   "ciRepo": "mihsian77/DroidDeck-zh",
   "stable": {
-    "tag": "0.8.0085-zh.23",
-    "title": "0.8.0085-zh.23 (stable)",
-    "summary": "## 0.8.0085-zh.23 (stable)\n\n合并上游 0.8.0085 后续 58 个提交；升级 targetSdk 34、新增装机与修复中心、清理遗留文件。\n\n基于上游 DroidDeck 源码编译的中文优化版，CI 全流程通过。\n\n### 独家功能\n- 全量中文精翻（Linux/Wine/Steam 术语）\n- 竖屏适配（管理界面跟随系统旋转，游戏会话保持横屏）\n- 中文字体注入（文泉驿微米黑兜底，Steam 中文不乱码）\n- 退出 Steam 登录按钮（主页设置旁，只清凭证保留设置）\n- MirrorHub 智能加速（Linux 运行时/Proton 下载自动选最快节点）\n- 数据包本地导入（离线安装 Linux 运行时/桌面/Proton）\n\n### 注意\n- 签名由本仓 release key 完成，并带从 AOSP 公共 testkey 起头的 v3 轮换链；上游原…",
-    "commit": "6f4aa2b3482b087a15c368ee59c02eda85e6a5dc",
+    "tag": "0.9.0-zh.25",
+    "title": "0.9.0-zh.25 (stable)",
+    "summary": "## 0.9.0-zh.25 (stable)\n\n新增\n- 应用内反馈入口：设置 › 关于与反馈、更新页可直接填写反馈，支持复制、分享和预填 GitHub issue，无需登录。\n- 文件标签页：内置完整文件管理器，支持浏览各存储、打开文件夹、关闭窗口以及用返回键回到上一层。\n- 后台休眠：已暂停的 Steam 会话可在切换应用后自动保存到存储，内存不足时可提前保存，便于稍后恢复；需先开启即时存档。\n- 支持隐藏全部商店、在游戏封面上显示商店名称；部分商店与启动器修复（EA、Epic、GOG、Ubisoft、Xbox 等）。\n- GOG macOS 游戏可通过 Machlator 安装和启动。\n- DroidDeck-Bionic 内置 Wine Mono，可直接运行 .NET 程序和启动器。\n- Xbox 云游戏可见文案完成资源化与中文本地化，补齐繁体资源对齐和 CLI 中文提示。\n\n改…",
+    "commit": "9558f4601b84c0e8befa91af0b64f918a90e28a5",
     "pr": 0,
-    "version": "0.8.0085-zh.23",
-    "versionCode": 46,
-    "publishedAt": 1797826074000,
-    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.8.0085-zh.23",
+    "version": "0.9.0-zh.25",
+    "versionCode": 48,
+    "publishedAt": 1798482897000,
+    "url": "https://github.com/mihsian77/DroidDeck-zh/releases/tag/0.9.0-zh.25",
     "apks": {
       "com.droiddeck.launcher": {
-        "name": "DroidDeck-0.8.0085-zh.23.apk",
-        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.8.0085-zh.23/DroidDeck-0.8.0085-zh.23.apk",
-        "size": 112250257,
-        "sha256": "4501be6a6439386fbafb7c2e85aadb021dca7c952a63adf20d69d662dcbf53a6",
+        "name": "DroidDeck-0.9.0-zh.25.apk",
+        "url": "https://github.com/mihsian77/DroidDeck-zh/releases/download/0.9.0-zh.25/DroidDeck-0.9.0-zh.25.apk",
+        "size": 125684818,
+        "sha256": "08a0bff623c2477aeeae36cac06778735d85736bc2ec9686ac02342bbfafe399",
         "packageName": "com.droiddeck.launcher",
-        "versionCode": 46,
+        "versionCode": 48,
         "signerSha256": "d3d2eceb0daf85cbaafd90df34048ed5f63bc6ff17bc492847d56c59b12470ec"
       }
     }
