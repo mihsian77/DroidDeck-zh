@@ -186,6 +186,7 @@ printf '#define %s\n' 'PACKAGE "gst-libav"' "PACKAGE_VERSION \"$GST_LIBAV_VERSIO
 # GStreamer plugins: add the libraries they need from the imagefs; drop plugins needing something it lacks
 python3 "$HERE/check-needed.py" "$READELF" "$PACK" --available "$LAYERLIB" --fill "$IMG" --prune lib/gstreamer-1.0
 cp -a "$WORK/imagefs/usr/share/X11" "$PACK/share/"
+cp "$ROOT/tools/bionic-runtime/x11/en_US.UTF-8.Compose" "$PACK/share/X11/locale/en_US.UTF-8/Compose"
 cp -a "$WORK/imagefs/etc/fonts" "$WORK/imagefs/etc/tls" "$PACK/etc/"
 
 echo "== gamescope $GAMESCOPE_TAG WSI layer (+ DroidDeck patches: $GAMESCOPE_PATCHES)"
