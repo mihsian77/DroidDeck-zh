@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hud_battery_charging">充电中</string>
+    <string name="hud_battery_full">已充满</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
+import androidx.compose.ui.platform.LocalContext
 import com.droiddeck.launcher.ui.glideBorder
 import androidx.compose.foundation.shape.CircleShape
 import com.droiddeck.launcher.ui.focusGlide
@@ -94,92 +96,92 @@ private fun PanelContent(
     startedWith: XboxCloudSettings?,
     onChange: (XboxCloudSettings) -> Unit,
 ) {
+    val ctx = LocalContext.current
+    fun str(id: Int) = ctx.getString(id)
     fun pending(differs: (XboxCloudSettings) -> Boolean) = startedWith != null && differs(startedWith)
 
-    if (section == null || section == "stream") Section("Stream", if (live) "Applies to the next stream." else "Applies when a stream starts.") {
+    if (section == null || section == "stream") Section(str(R.string.xbox_ui_stream),
+        str(if (live) R.string.xbox_ui_next_stream else R.string.xbox_ui_when_stream_starts)) {
         if (XboxNativePlayerActivity.supported()) {
-            Choice("Player engine", listOf("web" to "Web", "native" to "Native (frame gen)"), settings.playerEngine,
+            Choice(str(R.string.xbox_ui_player_engine), listOf("web" to str(R.string.xbox_ui_web), "native" to str(R.string.xbox_ui_native_frame_gen)), settings.playerEngine,
                 pending { it.playerEngine != settings.playerEngine }) { onChange(settings.copy(playerEngine = it)) }
-            val ctx = androidx.compose.ui.platform.LocalContext.current
             val lsfg = androidx.compose.runtime.remember { XboxNativeVideo.lsfgReady(ctx) }
-            Choice("Frame generation", XboxNativeVideo.modes(lsfg).map { it to XboxNativeVideo.modeName(it) }, settings.frameGen) {
-                onChange(settings.copy(frameGen = it))
-            }
-            Text("Native engine (experimental): Google's WebRTC and DroidDeck's own compositor, so DroidDeck frame generation " +
-                "(DDFG), ZeroFG or LSFG can add frames. LSFG requires Lossless Scaling installed through Steam. Screen effects " +
-                "apply to the web engine.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Choice(str(R.string.xbox_ui_frame_generation), XboxNativeVideo.modes(lsfg).map {
+                it to if (it == XboxNativeVideo.FG_OFF) str(R.string.xbox_ui_off) else XboxNativeVideo.modeName(it)
+            }, settings.frameGen) { onChange(settings.copy(frameGen = it)) }
+            Text(str(R.string.xbox_ui_native_engine_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 8.dp, bottom = 6.dp))
         }
-        Choice("Resolution", listOf("720p" to "720p (phone)", "1080p" to "Best (PC)", "1080p_hq" to "1080p HQ (TV)"),
+        Choice(str(R.string.xbox_ui_resolution), listOf("720p" to str(R.string.xbox_ui_res_720p_phone), "1080p" to str(R.string.xbox_ui_res_best_pc), "1080p_hq" to str(R.string.xbox_ui_res_1080p_hq_tv)),
             settings.resolution, pending { it.resolution != settings.resolution }) { onChange(settings.copy(resolution = it)) }
-        Choice("Server region", listOf("" to "Automatic") + regions.map { it to it }, settings.region,
+        Choice(str(R.string.xbox_ui_server_region), listOf("" to str(R.string.xbox_ui_automatic)) + regions.map { it to it }, settings.region,
             pending { it.region != settings.region }) { onChange(settings.copy(region = it)) }
-        Choice("Game language", XboxCloudSettings.LANGUAGES, settings.language,
+        Choice(str(R.string.xbox_ui_game_language), XboxCloudSettings.LANGUAGES, settings.language,
             pending { it.language != settings.language }) { onChange(settings.copy(language = it)) }
-        Choice("Video codec quality", listOf("default" to "Automatic", "high" to "High", "normal" to "Normal", "low" to "Low"), settings.codec,
+        Choice(str(R.string.xbox_ui_video_codec_quality), listOf("default" to str(R.string.xbox_ui_automatic), "high" to str(R.string.xbox_ui_high),
+            "normal" to str(R.string.xbox_ui_normal), "low" to str(R.string.xbox_ui_low)), settings.codec,
             pending { it.codec != settings.codec }) { onChange(settings.copy(codec = it)) }
-        Choice("Bitrate limit", listOf(0 to "No limit") + listOf(5, 8, 10, 12, 15, 20, 25, 30, 40, 50).map { it to "$it Mb/s" }, settings.bitrateMbps,
+        Choice(str(R.string.xbox_ui_bitrate_limit), listOf(0 to str(R.string.xbox_ui_no_limit)) + listOf(5, 8, 10, 12, 15, 20, 25, 30, 40, 50).map { it to "$it Mb/s" }, settings.bitrateMbps,
             pending { it.bitrateMbps != settings.bitrateMbps }) { onChange(settings.copy(bitrateMbps = it)) }
-        Toggle("Stop quality drops", "Keeps the resolution up when this device decodes slowly.", settings.preventDrops) { onChange(settings.copy(preventDrops = it)) }
+        Toggle(str(R.string.xbox_ui_stop_quality_drops), str(R.string.xbox_ui_stop_quality_drops_note), settings.preventDrops) { onChange(settings.copy(preventDrops = it)) }
     }
 
-    if (section == null || section == "picture") Section("Picture", "Shader effects on the stream.") {
-        Step("Brightness", "${settings.brightness}", { onChange(settings.copy(brightness = (settings.brightness - 5).coerceAtLeast(-50))) },
+    if (section == null || section == "picture") Section(str(R.string.xbox_ui_picture), str(R.string.xbox_ui_picture_note)) {
+        Step(str(R.string.xbox_ui_brightness), "${settings.brightness}", { onChange(settings.copy(brightness = (settings.brightness - 5).coerceAtLeast(-50))) },
             { onChange(settings.copy(brightness = (settings.brightness + 5).coerceAtMost(50))) })
-        Step("Contrast", "${settings.contrast}", { onChange(settings.copy(contrast = (settings.contrast - 10).coerceAtLeast(-100))) },
+        Step(str(R.string.xbox_ui_contrast), "${settings.contrast}", { onChange(settings.copy(contrast = (settings.contrast - 10).coerceAtLeast(-100))) },
             { onChange(settings.copy(contrast = (settings.contrast + 10).coerceAtMost(100))) })
-        Step("Gamma", String.format("%.1f", settings.gamma), { onChange(settings.copy(gamma = ((settings.gamma * 10).toInt() - 1).coerceAtLeast(5) / 10f)) },
+        Step(str(R.string.xbox_ui_gamma), String.format("%.1f", settings.gamma), { onChange(settings.copy(gamma = ((settings.gamma * 10).toInt() - 1).coerceAtLeast(5) / 10f)) },
             { onChange(settings.copy(gamma = ((settings.gamma * 10).toInt() + 1).coerceAtMost(30) / 10f)) })
-        Step("Saturation", "${settings.saturation}%", { onChange(settings.copy(saturation = (settings.saturation - 10).coerceAtLeast(0))) },
+        Step(str(R.string.xbox_ui_saturation), "${settings.saturation}%", { onChange(settings.copy(saturation = (settings.saturation - 10).coerceAtLeast(0))) },
             { onChange(settings.copy(saturation = (settings.saturation + 10).coerceAtMost(200))) })
-        Step("Sharpen", if (settings.sharpen == 0) "Off" else "${settings.sharpen}", { onChange(settings.copy(sharpen = (settings.sharpen - 1).coerceAtLeast(0))) },
+        Step(str(R.string.xbox_ui_sharpen), if (settings.sharpen == 0) str(R.string.xbox_ui_off) else "${settings.sharpen}", { onChange(settings.copy(sharpen = (settings.sharpen - 1).coerceAtLeast(0))) },
             { onChange(settings.copy(sharpen = (settings.sharpen + 1).coerceAtMost(10))) })
-        Choice("Sharpen type", listOf("cas" to "Contrast-adaptive", "usm" to "Unsharp mask"), settings.sharpenMode) { onChange(settings.copy(sharpenMode = it)) }
-        Step("Deband", if (settings.deband == 0) "Off" else "${settings.deband}", { onChange(settings.copy(deband = (settings.deband - 1).coerceAtLeast(0))) },
+        Choice(str(R.string.xbox_ui_sharpen_type), listOf("cas" to str(R.string.xbox_ui_contrast_adaptive), "usm" to str(R.string.xbox_ui_unsharp_mask)), settings.sharpenMode) { onChange(settings.copy(sharpenMode = it)) }
+        Step(str(R.string.xbox_ui_deband), if (settings.deband == 0) str(R.string.xbox_ui_off) else "${settings.deband}", { onChange(settings.copy(deband = (settings.deband - 1).coerceAtLeast(0))) },
             { onChange(settings.copy(deband = (settings.deband + 1).coerceAtMost(8))) })
-        Toggle("FXAA", "Smooths jagged edges.", settings.fxaa) { onChange(settings.copy(fxaa = it)) }
-        Toggle("CRT", "Scanlines and colour fringes.", settings.crt) { onChange(settings.copy(crt = it)) }
-        Toggle("NTSC", "Old TV signal look.", settings.ntsc) { onChange(settings.copy(ntsc = it)) }
-        Toggle("Toon", "Cartoon outlines.", settings.toon) { onChange(settings.copy(toon = it)) }
-        Choice("Frame-rate cap", listOf(0 to "Off", 30 to "30 fps", 45 to "45 fps", 60 to "60 fps"), settings.maxFps) { onChange(settings.copy(maxFps = it)) }
+        Toggle("FXAA", str(R.string.xbox_ui_fxaa_note), settings.fxaa) { onChange(settings.copy(fxaa = it)) }
+        Toggle("CRT", str(R.string.xbox_ui_crt_note), settings.crt) { onChange(settings.copy(crt = it)) }
+        Toggle("NTSC", str(R.string.xbox_ui_ntsc_note), settings.ntsc) { onChange(settings.copy(ntsc = it)) }
+        Toggle("Toon", str(R.string.xbox_ui_toon_note), settings.toon) { onChange(settings.copy(toon = it)) }
+        Choice(str(R.string.xbox_ui_framerate_cap), listOf(0 to str(R.string.xbox_ui_off), 30 to "30 fps", 45 to "45 fps", 60 to "60 fps"), settings.maxFps) { onChange(settings.copy(maxFps = it)) }
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { onChange(settings.withoutEffects()) }, modifier = Modifier.focusGlide(CircleShape)) { Text("Reset picture") }
+            OutlinedButton(onClick = { onChange(settings.withoutEffects()) }, modifier = Modifier.focusGlide(CircleShape)) { Text(str(R.string.xbox_ui_reset_picture)) }
         }
-        Text("Effects cost a little GPU time; with none set the stream is shown directly.", style = MaterialTheme.typography.bodySmall,
+        Text(str(R.string.xbox_ui_effects_note), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     }
 
-    if ((section == null && XboxNativePlayerActivity.supported()) || section == "framerate") Section("Frame rate (native engine)",
-        "With frame generation this is the rate shown; without it, only targets below the stream's 60 fps change anything.") {
-        Choice("Target", listOf(0 to "Screen's rate", 30 to "30 fps", 45 to "45 fps", 60 to "60 fps", 120 to "120 fps", 144 to "144 fps", 165 to "165 fps"),
+    if ((section == null && XboxNativePlayerActivity.supported()) || section == "framerate") Section(str(R.string.xbox_ui_framerate_native),
+        str(R.string.xbox_ui_framerate_note)) {
+        Choice(str(R.string.xbox_ui_target), listOf(0 to str(R.string.xbox_ui_screen_rate), 30 to "30 fps", 45 to "45 fps", 60 to "60 fps", 120 to "120 fps", 144 to "144 fps", 165 to "165 fps"),
             settings.fpsLimit) { onChange(settings.copy(fpsLimit = it, fpsCustomOn = false)) }
-        Toggle("Custom frame rate", "Set any rate from 10 to 165 fps with the slider.", settings.fpsCustomOn) { onChange(settings.copy(fpsCustomOn = it)) }
-        if (settings.fpsCustomOn) SliderRow("Custom", settings.fpsCustom, 10, 165) { onChange(settings.copy(fpsCustom = it)) }
+        Toggle(str(R.string.xbox_ui_custom_frame_rate), str(R.string.xbox_ui_custom_frame_rate_note), settings.fpsCustomOn) { onChange(settings.copy(fpsCustomOn = it)) }
+        if (settings.fpsCustomOn) SliderRow(str(R.string.xbox_ui_custom), settings.fpsCustom, 10, 165) { onChange(settings.copy(fpsCustom = it)) }
     }
 
-    if ((section == null && XboxNativePlayerActivity.supported()) || section == "latency") Section("Low latency (native engine)", null) {
-        Toggle("Instant controller input", "Sends each press the moment it happens instead of every 16 ms.", settings.instantInput) {
+    if ((section == null && XboxNativePlayerActivity.supported()) || section == "latency") Section(str(R.string.xbox_ui_low_latency), null) {
+        Toggle(str(R.string.xbox_ui_instant_input), str(R.string.xbox_ui_instant_input_note), settings.instantInput) {
             onChange(settings.copy(instantInput = it))
         }
-        Toggle("Small network buffer", "Shows frames as soon as they are decoded. Less delay; may stutter on weak Wi-Fi.",
+        Toggle(str(R.string.xbox_ui_small_buffer), str(R.string.xbox_ui_small_buffer_note),
             settings.smallBuffer, pending { it.smallBuffer != settings.smallBuffer }) { onChange(settings.copy(smallBuffer = it)) }
-        Toggle("Fast decoder", "The video chip's low-latency mode.", settings.fastDecoder,
+        Toggle(str(R.string.xbox_ui_fast_decoder), str(R.string.xbox_ui_fast_decoder_note), settings.fastDecoder,
             pending { it.fastDecoder != settings.fastDecoder }) { onChange(settings.copy(fastDecoder = it)) }
-        Toggle("Zero-copy picture", "Frames go straight from the video chip to the screen: the lowest delay. Used while frame generation is off and no target below 60 fps is set; switches live.",
+        Toggle(str(R.string.xbox_ui_zero_copy), str(R.string.xbox_ui_zero_copy_note),
             settings.zeroCopy) { onChange(settings.copy(zeroCopy = it)) }
     }
 
-    if (section == null || section == "overlay" || section == "overlay-native") Section("Overlay and sound", null) {
-        Choice("Performance overlay", listOf(0 to "Off", 1 to "FPS only", 2 to "Basic", 3 to "Detailed", 4 to "Full"), settings.statsLevel) {
+    if (section == null || section == "overlay" || section == "overlay-native") Section(str(R.string.xbox_ui_overlay_sound), null) {
+        Choice(str(R.string.xbox_ui_performance_overlay), listOf(0 to str(R.string.xbox_ui_off), 1 to str(R.string.xbox_ui_fps_only), 2 to str(R.string.xbox_ui_basic), 3 to str(R.string.xbox_ui_detailed), 4 to str(R.string.xbox_ui_full)), settings.statsLevel) {
             onChange(settings.copy(statsLevel = it))
         }
-        Choice("Overlay layout", listOf("horizontal" to "Horizontal", "vertical" to "Vertical"), settings.statsLayout) { onChange(settings.copy(statsLayout = it)) }
-        Choice("Overlay position", listOf("right" to "Top right", "left" to "Top left"), settings.statsCorner) { onChange(settings.copy(statsCorner = it)) }
-        Text("Basic: fps, ping, resolution. Detailed: + bitrate, decode time, packet loss. Full: + codec, jitter, " +
-            "dropped frames, server.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (section != "overlay-native") Step("Volume", "${settings.volume}%", { onChange(settings.copy(volume = (settings.volume - 25).coerceAtLeast(100))) },
+        Choice(str(R.string.xbox_ui_overlay_layout), listOf("horizontal" to str(R.string.xbox_ui_horizontal), "vertical" to str(R.string.xbox_ui_vertical)), settings.statsLayout) { onChange(settings.copy(statsLayout = it)) }
+        Choice(str(R.string.xbox_ui_overlay_position), listOf("right" to str(R.string.xbox_ui_top_right), "left" to str(R.string.xbox_ui_top_left)), settings.statsCorner) { onChange(settings.copy(statsCorner = it)) }
+        Text(str(R.string.xbox_ui_overlay_levels_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (section != "overlay-native") Step(str(R.string.xbox_ui_volume), "${settings.volume}%", { onChange(settings.copy(volume = (settings.volume - 25).coerceAtLeast(100))) },
             { onChange(settings.copy(volume = (settings.volume + 25).coerceAtMost(300))) })
-        Step("Controller rumble", if (settings.rumble == 0) "Off" else "${settings.rumble}%", { onChange(settings.copy(rumble = (settings.rumble - 25).coerceAtLeast(0))) },
+        Step(str(R.string.xbox_ui_controller_rumble), if (settings.rumble == 0) str(R.string.xbox_ui_off) else "${settings.rumble}%", { onChange(settings.copy(rumble = (settings.rumble - 25).coerceAtLeast(0))) },
             { onChange(settings.copy(rumble = (settings.rumble + 25).coerceAtMost(100))) })
     }
 }
@@ -261,7 +263,7 @@ private fun <T> Choice(label: String, options: List<Pair<T, String>>, selected: 
     Step(label, options.getOrNull(index)?.second ?: "",
         { if (options.isNotEmpty()) onSelect(options[(index - 1 + options.size) % options.size].first) },
         { if (options.isNotEmpty()) onSelect(options[(index + 1) % options.size].first) })
-    if (needsRestart) Text("Takes effect when you restart the stream.", style = MaterialTheme.typography.bodySmall,
+    if (needsRestart) Text(LocalContext.current.getString(R.string.xbox_ui_takes_effect_restart), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.padding(start = 8.dp, bottom = 4.dp))
 }
 
@@ -275,7 +277,7 @@ private fun Toggle(label: String, note: String, checked: Boolean, needsRestart: 
         Spacer(Modifier.width(8.dp))
         Switch(checked = checked, onCheckedChange = onToggle, modifier = noFocus)
     }
-    if (needsRestart) Text("Takes effect when you restart the stream.", style = MaterialTheme.typography.bodySmall,
+    if (needsRestart) Text(LocalContext.current.getString(R.string.xbox_ui_takes_effect_restart), style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.padding(start = 8.dp, bottom = 4.dp))
 }
 

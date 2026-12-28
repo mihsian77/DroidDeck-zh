@@ -142,7 +142,7 @@ class XboxNativePlayerActivity : ComponentActivity() {
                 if (zeroCopy) decoders?.setZeroCopySurface(null) else nativeVideo.setSurface(null, 0, 0, 60f)
             }
         })
-        show("Signing in to Xbox Cloud Gaming…")
+        show(getString(R.string.xbox_ui_signing_in))
         worker.execute { runCatching { run() }.onFailure { fail("start", it.message ?: it.javaClass.simpleName) } }
     }
 
@@ -155,12 +155,10 @@ class XboxNativePlayerActivity : ComponentActivity() {
         log("failed at $stage: $detail")
         art.hide()
         if (closed) return
-        if (connectedOnce) showNotice("The connection to the cloud console was lost",
-            "The stream stopped reaching this device ($detail). Restart the stream to play again: the game starts over, " +
-                "unsaved progress is lost.", webPlayer = false)
-        else showNotice("The native stream could not start ($stage)",
-            "$detail\n\nYou can try again, or use the web player instead (Stores › Xbox › Cloud settings › Player engine).",
-            webPlayer = true)
+        if (connectedOnce) showNotice(getString(R.string.xbox_ui_connection_lost),
+            getString(R.string.xbox_ui_connection_lost_detail, detail), webPlayer = false)
+        else showNotice(getString(R.string.xbox_ui_native_stream_start_failed, stage),
+            getString(R.string.xbox_ui_native_fail_detail, detail), webPlayer = true)
     }
 
     private fun showNotice(title: String, text: String, webPlayer: Boolean) = runOnUiThread {
@@ -188,13 +186,13 @@ class XboxNativePlayerActivity : ComponentActivity() {
                     text = { androidx.compose.material3.Text(text) },
                     confirmButton = {
                         androidx.compose.foundation.layout.Row {
-                            NoticeButton(if (connectedOnce) "Restart the stream" else "Try again", first) { restartStream() }
-                            if (webPlayer) NoticeButton("Open the web player", null) {
+                            NoticeButton(getString(if (connectedOnce) R.string.xbox_ui_restart_stream else R.string.xbox_ui_try_again), first) { restartStream() }
+                            if (webPlayer) NoticeButton(getString(R.string.xbox_ui_open_web_player), null) {
                                 startActivity(Intent(this@XboxNativePlayerActivity, XboxCloudPlayerActivity::class.java).putExtras(intent)); finish()
                             }
                         }
                     },
-                    dismissButton = { NoticeButton("Close", null) { finish() } },
+                    dismissButton = { NoticeButton(getString(R.string.xbox_ui_close), null) { finish() } },
                 )
             }
         }
@@ -215,9 +213,8 @@ class XboxNativePlayerActivity : ComponentActivity() {
         super.onStart()
         backgroundEnd?.let { root.removeCallbacks(it); log("back before the stream was ended") }
         backgroundEnd = null
-        if (endedInBackground && notice == null) showNotice("The stream ended while DroidDeck was in the background",
-            "Cloud sessions are closed after ${BACKGROUND_GRACE_MS / 1000} s away, before Android pauses the app. Restart the " +
-                "stream to play again: the game starts over, unsaved progress is lost.", webPlayer = false)
+        if (endedInBackground && notice == null) showNotice(getString(R.string.xbox_ui_background_ended),
+            getString(R.string.xbox_ui_background_ended_detail, BACKGROUND_GRACE_MS / 1000), webPlayer = false)
     }
 
     private fun endInBackground() {
@@ -236,7 +233,7 @@ class XboxNativePlayerActivity : ComponentActivity() {
 
     private fun run() {
         val account = com.droiddeck.launcher.stores.StoreAccounts.signedInAs(applicationContext, com.droiddeck.launcher.stores.Store.XBOX)
-            ?: error("Sign in to the Xbox store first.")
+            ?: error(getString(R.string.xbox_ui_sign_in_store_first))
         val requested = intent.getStringExtra("product").orEmpty()
         val cached = XboxLibraryCache.read(applicationContext, account, Xodus.market())?.games?.firstOrNull { it.id == requested }
         val product = cached?.extra?.get("cloudId")?.takeIf { it.isNotEmpty() } ?: requested
@@ -247,11 +244,11 @@ class XboxNativePlayerActivity : ComponentActivity() {
         regionNames = active.regionList.map { it.name }
         serverName = active.regionList.firstOrNull { it.baseUri == active.baseUri }?.name
         val title = XboxCloudSession.titleFor(active, product, cached?.title ?: intent.getStringExtra("title").orEmpty()) { log(it) }
-            ?: error("This game can't be streamed with this account here.")
+            ?: error(getString(R.string.xbox_ui_account_cannot_stream))
         val signals = XboxCloudSignalling(active, title, settings).also { signalling = it }
         log("$product -> $title, region ${java.net.URI(active.baseUri).host}, frame gen ${settings.frameGen}")
 
-        show("Starting the game on Xbox Cloud Gaming…")
+        show(getString(R.string.xbox_ui_starting_game))
         expect("start", signals.start())
         if (closed) { runCatching { signals.stop() }.onSuccess { log("cancelled: session closed ${it?.status}") }; return }
         var connected = false
@@ -261,15 +258,15 @@ class XboxNativePlayerActivity : ComponentActivity() {
             when (state.optString("state")) {
                 "Provisioned" -> break
                 "Failed" -> error("provision: ${state.optJSONObject("errorDetails")}")
-                "ReadyToConnect" -> if (!connected) { connected = true; show("Signing in to the cloud console…"); expect("connect", signals.connect()) }
-                "WaitingForResources" -> show("In the queue for a cloud console… ${waited / 1000} s")
-                else -> show("Getting a cloud console ready… ${waited / 1000} s")
+                "ReadyToConnect" -> if (!connected) { connected = true; show(getString(R.string.xbox_ui_signing_in_console)); expect("connect", signals.connect()) }
+                "WaitingForResources" -> show(getString(R.string.xbox_ui_in_queue, waited / 1000))
+                else -> show(getString(R.string.xbox_ui_preparing_console, waited / 1000))
             }
             Thread.sleep(1000); waited += 1000
         }
         if (closed) return
 
-        show("Connecting…")
+        show(getString(R.string.xbox_ui_connecting))
         val trials = if (settings.smallBuffer) "WebRTC-ForcePlayoutDelay/min_ms:0,max_ms:0/WebRTC-ZeroPlayoutDelay/min_pacing:0ms,max_decode_queue_size:8/" else ""
         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(applicationContext)
             .setFieldTrials(trials).createInitializationOptions())
@@ -394,7 +391,7 @@ class XboxNativePlayerActivity : ComponentActivity() {
                     video?.setFrameGeneration(effectiveFrameGen())
                 }
                 PeerConnection.PeerConnectionState.FAILED -> fail("webrtc", "connection failed")
-                PeerConnection.PeerConnectionState.DISCONNECTED -> show("Connection lost…")
+                PeerConnection.PeerConnectionState.DISCONNECTED -> show(getString(R.string.xbox_ui_connection_lost_short))
                 else -> {}
             }
         }
@@ -604,41 +601,41 @@ class XboxNativePlayerActivity : ComponentActivity() {
                     androidx.compose.material3.Text("${intent.getStringExtra("title").orEmpty()} · native",
                         style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = cs.onSurface,
                         modifier = androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-                    fun fgName(mode: String) = XboxNativeVideo.modeName(mode)
-                    fun fpsName(s: XboxCloudSettings) = if (s.fpsTarget == 0) "the screen's rate" else "${s.fpsTarget} fps"
+                    fun fgName(mode: String) = if (mode == XboxNativeVideo.FG_OFF) getString(R.string.xbox_ui_off) else XboxNativeVideo.modeName(mode)
+                    fun fpsName(s: XboxCloudSettings) = if (s.fpsTarget == 0) getString(R.string.xbox_ui_screen_rate) else "${s.fpsTarget} fps"
                     when (menuPage) {
                         "" -> {
-                            XboxMenuEntry("Resume", "Back to the game", entries[0], { lastMainEntry = 0 }) { closeMenu() }
-                            XboxMenuEntry("Xbox menu", "The game's Xbox menu (also: Guide once)", entries[1], { lastMainEntry = 1 }) { closeMenu(); pressNexus() }
-                            XboxMenuEntry("Frame generation & low latency", "Now: ${fgName(current.frameGen)}" + if (zeroCopy) " · zero-copy" else "",
+                            XboxMenuEntry(getString(R.string.xbox_ui_resume), getString(R.string.xbox_ui_back_to_game), entries[0], { lastMainEntry = 0 }) { closeMenu() }
+                            XboxMenuEntry(getString(R.string.xbox_ui_xbox_menu), getString(R.string.xbox_ui_xbox_menu_note_native), entries[1], { lastMainEntry = 1 }) { closeMenu(); pressNexus() }
+                            XboxMenuEntry(getString(R.string.xbox_ui_frame_gen_low_latency), getString(R.string.xbox_ui_now, fgName(current.frameGen)) + if (zeroCopy) " · zero-copy" else "",
                                 entries[2], { lastMainEntry = 2 }) { menuPage = "framegen" }
-                            XboxMenuEntry("Frame rate", "Target: ${fpsName(current)}", entries[3], { lastMainEntry = 3 }) { menuPage = "framerate" }
-                            XboxMenuEntry("Stream quality", "Engine, resolution, region, codec, bitrate (next stream)", entries[4], { lastMainEntry = 4 }) { menuPage = "stream" }
-                            XboxMenuEntry("Performance overlay and rumble", if (current.statsLevel == 0) "Overlay off"
-                                else "Overlay: " + listOf("", "FPS only", "Basic", "Detailed", "Full")[current.statsLevel] + ", " + current.statsLayout,
+                            XboxMenuEntry(getString(R.string.xbox_ui_frame_rate), getString(R.string.xbox_ui_target_value, fpsName(current)), entries[3], { lastMainEntry = 3 }) { menuPage = "framerate" }
+                            XboxMenuEntry(getString(R.string.xbox_ui_stream_quality), getString(R.string.xbox_ui_stream_quality_note_native), entries[4], { lastMainEntry = 4 }) { menuPage = "stream" }
+                            XboxMenuEntry(getString(R.string.xbox_ui_overlay_rumble), if (current.statsLevel == 0) getString(R.string.xbox_ui_overlay_off)
+                                else getString(R.string.xbox_ui_performance_overlay) + ": " + listOf("", getString(R.string.xbox_ui_fps_only), getString(R.string.xbox_ui_basic), getString(R.string.xbox_ui_detailed), getString(R.string.xbox_ui_full))[current.statsLevel] + ", " + current.statsLayout,
                                 entries[5], { lastMainEntry = 5 }) { menuPage = "overlay-native" }
-                            XboxMenuEntry("Leave", "End the stream", entries[6], { lastMainEntry = 6 }) { finish() }
-                            androidx.compose.material3.Text("Guide twice opens this menu; Back or Guide closes it.",
+                            XboxMenuEntry(getString(R.string.xbox_ui_leave), getString(R.string.xbox_ui_leave_note), entries[6], { lastMainEntry = 6 }) { finish() }
+                            androidx.compose.material3.Text(getString(R.string.xbox_ui_guide_twice),
                                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                                 modifier = androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
                         }
                         "framegen" -> {
-                            XboxMenuEntry("‹  Back", null) { menuPage = "" }
+                            XboxMenuEntry("‹  " + getString(R.string.xbox_ui_back), null) { menuPage = "" }
                             fgModes.forEachIndexed { i, mode ->
                                 XboxMenuEntry((if (current.frameGen == mode) "✓  " else "") + fgName(mode), when (mode) {
-                                    XboxNativeVideo.FG_DDFG -> "DroidDeck's own frame generation (DDFG); doubles the shown frame rate"
+                                    XboxNativeVideo.FG_DDFG -> getString(R.string.xbox_ui_fg_ddfg_note)
                                     XboxNativeVideo.FG_ZEROFG, XboxNativeVideo.FG_ZEROFG3, XboxNativeVideo.FG_ZEROFG4 ->
-                                        "ZeroFG frame generation, built into DroidDeck; the frame-rate target caps the output"
+                                        getString(R.string.xbox_ui_fg_zerofg_note)
                                     XboxNativeVideo.FG_LSFG, XboxNativeVideo.FG_LSFG3, XboxNativeVideo.FG_LSFG4 ->
-                                        "Lossless Scaling frame generation from the Steam installation; the frame-rate target caps the output"
-                                    else -> "Show the stream's own frames only"
+                                        getString(R.string.xbox_ui_fg_lsfg_note)
+                                    else -> getString(R.string.xbox_ui_fg_off_note)
                                 }, choices[i]) { setFrameGen(mode)?.let { current = it } }
                             }
-                            if (!lsfg) androidx.compose.material3.Text("LSFG appears here once Lossless Scaling is installed through Steam.",
+                            if (!lsfg) androidx.compose.material3.Text(getString(R.string.xbox_ui_lsfg_appears),
                                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                                 modifier = androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
                             if (current.zeroCopy) androidx.compose.material3.Text(
-                                "Zero-copy is used while frame generation is Off; picking a frame generation mode switches to the compositor live.",
+                                getString(R.string.xbox_ui_zero_copy_frame_gen_note),
                                 style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
                                 modifier = androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
                             XboxCloudSettingsPanel(current, regionNames, live = true, section = "latency", restoreRow = null,
@@ -646,13 +643,13 @@ class XboxNativePlayerActivity : ComponentActivity() {
                                 val before = current
                                 applyLive(before, changed)?.let { current = it }
                             }
-                            XboxMenuEntry("Restart the stream with these settings",
-                                "Ends this cloud session and starts a new one; the game restarts, unsaved progress is lost.") { restartStream() }
+                            XboxMenuEntry(getString(R.string.xbox_ui_restart_settings),
+                                getString(R.string.xbox_ui_restart_settings_note)) { restartStream() }
                         }
                         else -> {
-                            XboxMenuEntry("‹  Back", null) { menuPage = "" }
-                            if (menuPage == "stream") XboxMenuEntry("Restart the stream with these settings",
-                                "Ends this cloud session and starts a new one; the game restarts, unsaved progress is lost.") { restartStream() }
+                            XboxMenuEntry("‹  " + getString(R.string.xbox_ui_back), null) { menuPage = "" }
+                            if (menuPage == "stream") XboxMenuEntry(getString(R.string.xbox_ui_restart_settings),
+                                getString(R.string.xbox_ui_restart_settings_note)) { restartStream() }
                             val page = menuPage
                             XboxCloudSettingsPanel(current, regions, live = true, section = page, restoreRow = lastRow[page] ?: 0,
                                 onRowFocused = { lastRow[page] = it }, startedWith = startedWith) { changed ->
@@ -705,7 +702,7 @@ class XboxNativePlayerActivity : ComponentActivity() {
         closeMenu()
         notice?.let { root.removeView(it) }
         notice = null
-        show("Restarting the stream…")
+        show(getString(R.string.xbox_ui_restarting))
         Thread({
             signals?.stop()?.let { log("restart: session closed ${it.status}") }
             runOnUiThread { if (!isFinishing) { startActivity(XboxCloudPlayerActivity.playerIntent(this, intent.getStringExtra("product").orEmpty(), intent.getStringExtra("title").orEmpty())); finish() } }

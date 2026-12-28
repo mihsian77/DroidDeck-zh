@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
 import android.content.Context
 import com.droiddeck.launcher.stores.*
 import com.droiddeck.launcher.stores.download.DownloadQueue
@@ -27,14 +28,14 @@ internal class XboxInstaller(
 
     override fun run(handle: DownloadQueue.JobHandle): String? {
         if (cancelled.get()) return null
-        check(StoreAccounts.signedInAs(app, Store.XBOX) != null) { "Sign in to Xbox before installing." }
+        check(StoreAccounts.signedInAs(app, Store.XBOX) != null) { app.getString(R.string.xbox_ui_sign_in_before_install) }
         val market = item.extra["market"]?.takeIf { it.matches(Regex("[A-Z]{2}")) } ?: Xodus.market()
         val selected = item.extra["contentId"].orEmpty()
-        require(selected.matches(Regex("[a-fA-F0-9-]{36}"))) { "Select a PC game package before installing." }
+        require(selected.matches(Regex("[a-fA-F0-9-]{36}"))) { app.getString(R.string.xbox_ui_select_pc_package) }
         val content = !item.extra["baseId"].isNullOrBlank()
         if (content) {
-            check(!XboxRuntime.isActive(item.extra["baseId"].orEmpty())) { "Close the base game before changing Xbox content." }
-            check(item.id in XboxManifest.read(XboxContent.base(app, item).folder).related) { "This content is not related to the base game." }
+            check(!XboxRuntime.isActive(item.extra["baseId"].orEmpty())) { app.getString(R.string.xbox_ui_close_base_before_content) }
+            check(item.id in XboxManifest.read(XboxContent.base(app, item).folder).related) { app.getString(R.string.xbox_ui_content_not_related) }
             val base = XboxContent.base(app, item)
             require(folder.canonicalPath == base.folder.canonicalPath + "/.xbox-content/${item.id}")
             val installed = File(folder, ".droiddeck-content.json")
@@ -42,7 +43,7 @@ internal class XboxInstaller(
             installed.delete()
             folder.mkdirs()
         } else {
-            check(!XboxRuntime.isActive(item.id)) { "Close this Xbox game before updating it." }
+            check(!XboxRuntime.isActive(item.id)) { app.getString(R.string.xbox_ui_close_game_before_update) }
             if (legacy) {
                 val installed = StoreGameSidecar.read(folder)?.let { it.store == Store.XBOX && it.id == item.id && it.isInstalled } == true
                 beginLegacyAttempt(installed, selected)
@@ -97,7 +98,7 @@ internal class XboxInstaller(
                         }
                     }
                 } }
-                check(process.process.waitFor(15, TimeUnit.SECONDS)) { "Xbox installer did not exit." }
+                check(process.process.waitFor(15, TimeUnit.SECONDS)) { app.getString(R.string.xbox_ui_installer_not_exit) }
                 diagnostics.join(2000)
                 if (cancelled.get()) return null
                 check(!rejected.get()) { app.getString(com.droiddeck.launcher.R.string.stores_xbox_sign_in_again) }
@@ -106,7 +107,7 @@ internal class XboxInstaller(
                     val tail = errors.toList().takeLast(MAX_ERROR_LINES)
                     report(command, source, market, exit, tail)
                     licenseRefusal(tail)?.let { error(app.getString(it)) }
-                    error("Xbox download did not complete. Resume to retry with fresh licenses." +
+                    error(app.getString(R.string.xbox_ui_download_failed_resume) +
                         tail.takeLast(3).joinToString("") { "\n$it" })
                 }
             }

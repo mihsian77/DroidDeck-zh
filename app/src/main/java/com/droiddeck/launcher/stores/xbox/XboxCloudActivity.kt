@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -142,10 +143,10 @@ class XboxCloudActivity : ComponentActivity() {
     private fun confirmLeave() {
         if (leaving?.isShowing == true) return
         leaving = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Leave Xbox Cloud Gaming?")
-            .setMessage("The stream ends when you leave.")
-            .setPositiveButton("Leave") { _, _ -> finish() }
-            .setNegativeButton("Stay", null)
+            .setTitle(getString(R.string.xbox_ui_leave_title))
+            .setMessage(getString(R.string.xbox_ui_leave_message))
+            .setPositiveButton(getString(R.string.xbox_ui_leave)) { _, _ -> finish() }
+            .setNegativeButton(getString(R.string.xbox_ui_stay), null)
             .show()
     }
 
