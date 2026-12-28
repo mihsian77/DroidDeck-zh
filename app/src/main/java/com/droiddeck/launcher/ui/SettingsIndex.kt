@@ -114,6 +114,7 @@ internal object SettingsIndex {
         s(SettingsSection.PERFORMANCE, R.string.perf_fsync, "fsync", "sync", "wine"),
         s(SettingsSection.PERFORMANCE, R.string.perf_fastsync, "ntsync", "sync", "wine"),
         s(SettingsSection.PERFORMANCE, R.string.perf_cursor_composite, "mouse", "cursor"),
+        s(SettingsSection.CONTROLLER, R.string.perf_cursor_size, "mouse", "cursor", "size"),
         s(SettingsSection.PERFORMANCE, R.string.perf_hostname, "name"),
         s(SettingsSection.PERFORMANCE, R.string.perf_desktop_as_user, "root", "user", "sudo", "fakeroot"),
 
@@ -186,6 +187,7 @@ internal object SettingsIndex {
 
         d(R.string.drawer_page_display, R.string.drawer_frame_limit, "fps", "cap", "limit", "non-steam", "desktop"),
         d(R.string.drawer_page_display, R.string.frame_gen_title, "lsfg", "lossless", "fps"),
+        d(R.string.drawer_page_display, R.string.display_picture_position, "align", "anchor", "top", "bottom", "left", "right", "center", "desktop", "keyboard"),
         d(R.string.drawer_page_display, R.string.display_filter, "upscale", "fsr", "sharpness"),
         d(R.string.drawer_hud, R.string.drawer_hud, "fps", "counter", "overlay", "performance"),
         d(R.string.drawer_hud, R.string.perf_gpuclock, "gpu", "clock", "max"),

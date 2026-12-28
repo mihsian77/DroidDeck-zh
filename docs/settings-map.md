@@ -36,6 +36,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | droiddeck-fsync first | Settings › Performance (`droiddeck://settings/performance`) | fsync, sync, wine |
 | droiddeck-ntsync | Settings › Performance (`droiddeck://settings/performance`) | ntsync, sync, wine |
 | Draw the cursor inside gamescope | Settings › Performance (`droiddeck://settings/performance`) | mouse, cursor |
+| Mouse cursor size | Settings › Controller (`droiddeck://settings/controller`) | mouse, cursor, size |
 | Host name | Settings › Performance (`droiddeck://settings/performance`) | name |
 | Desktop runs as a user | Settings › Performance (`droiddeck://settings/performance`) | root, user, sudo, fakeroot |
 | Controller | Settings › Controller (`droiddeck://settings/controller`) | gamepad, buttons, mapping, profile, remap, default profile, desktop mode, game mode |
@@ -108,6 +109,7 @@ Links of the form `droiddeck://settings/<section>` open a Settings section direc
 | --- | --- | --- |
 | Frame limit | In-game menu › Display | fps, cap, limit, non-steam, desktop |
 | Frame generation | In-game menu › Display | lsfg, lossless, fps |
+| Picture position | In-game menu › Display | align, anchor, top, bottom, left, right, center, desktop, keyboard |
 | Scaling filter | In-game menu › Display | upscale, fsr, sharpness |
 | Performance HUD | In-game menu › Performance HUD | fps, counter, overlay, performance |
 | Hold the GPU at its top clock | In-game menu › Performance HUD | gpu, clock, max |

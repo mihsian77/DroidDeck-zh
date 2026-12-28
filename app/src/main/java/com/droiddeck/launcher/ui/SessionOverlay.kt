@@ -259,6 +259,7 @@ data class AirTriggerMenu(
 
 class DrawerActions(
     val hexen: com.droiddeck.launcher.Hexen? = null,
+    val nss: com.droiddeck.launcher.Hexen? = null,
     val steam: Boolean,
     val desktop: Boolean,
     val direct: Boolean = false,
@@ -375,6 +376,9 @@ class DrawerActions(
     val onOsc: (String) -> Unit,
     val controller: com.droiddeck.launcher.input.ControllerPrefs.Settings? = null,
     val onControllerSize: (Int) -> Unit = {},
+    val cursorSizePercent: Int = 100,
+    val cursorSizeAvailable: Boolean = true,
+    val onCursorSizePercent: (Int) -> Unit = {},
     val onControllerOpacity: (Int) -> Unit = {},
     val onRumble: (Boolean) -> Unit = {},
     val airTriggers: AirTriggerMenu? = null,
@@ -1047,6 +1051,18 @@ private fun DrawerPerformancePage(host: MenuHost, a: DrawerActions, track: (Stri
             stringResource(R.string.drawer_low_latency_hint), a.lowLatency,
             chipModifier = track("low-latency"), onChange = a.onLowLatency)
     }
+    if (a.cursorSizeAvailable) SettingsGroup(stringResource(R.string.drawer_section_mouse), key = "performance-mouse",
+        detail = summary("${a.cursorSizePercent}%")) {
+        SettingsRow(stringResource(R.string.perf_cursor_size), stringResource(R.string.perf_cursor_size_hint), stacked = true) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (percent in listOf(100, 150, 200, 300)) {
+                    DrawerOutlineButton("$percent%", modifier = Modifier.weight(1f)) {
+                        a.onCursorSizePercent(percent)
+                    }
+                }
+            }
+        }
+    }
     DroidDeckHudSettings(host, a, track)
 }
 
@@ -1080,17 +1096,25 @@ private fun DrawerFrameGenSettings(host: MenuHost, a: DrawerActions, track: (Str
 @Composable
 private fun DrawerFrameGenPage(host: MenuHost, a: DrawerActions, track: (String) -> Modifier) {
     DrawerFrameGenSettings(host, a, track)
-    val effect = a.hexen ?: return
+    a.nss?.let { NeuralEffect(host, it, track) }
+    a.hexen?.let { NeuralEffect(host, it, track) }
+}
+
+@Composable
+private fun NeuralEffect(host: MenuHost, effect: com.droiddeck.launcher.Hexen, register: (String) -> Modifier) {
+    val nss = effect.nss
+    val key = if (nss) "nss" else "hexen"
+    fun track(id: String) = register(id.replaceFirst("hexen", key))
     val on = stringResource(if (effect.enabled) R.string.hexen_on else R.string.hexen_off)
-    val ready = com.droiddeck.launcher.HexenPack.ready(LocalContext.current, effect.gpu, effect.detail)
-    SettingsGroup(stringResource(R.string.hexen_title), compact = true, key = "hexen",
+    val ready = nss || com.droiddeck.launcher.HexenPack.ready(LocalContext.current, effect.gpu, effect.detail)
+    SettingsGroup(stringResource(if (nss) R.string.nss_title else R.string.hexen_title), compact = true, key = key,
         detail = if (!ready) stringResource(R.string.hexen_setup) else summary(on, "${effect.strength}%")) {
-        if (effect.hasNpu && effect.hasGpu) ChoiceRow(host, "hexen-backend", stringResource(R.string.hexen_backend), null,
+        if (effect.hasNpu && effect.hasGpu) ChoiceRow(host, "$key-backend", stringResource(R.string.hexen_backend), null,
             listOf(false to "NPU", true to "GPU"), effect.gpu,
             chipModifier = track("hexen-backend"), onPick = effect::select)
         SettingsRow(stringResource(R.string.hexen_effect),
             if (!ready) stringResource(R.string.hexen_missing)
-            else effect.status.ifEmpty { stringResource(R.string.hexen_hint) }) {
+            else effect.status.ifEmpty { stringResource(if (nss) R.string.nss_hint else R.string.hexen_hint) }) {
             PadTextButton(onClick = effect::toggle, enabled = ready || effect.enabled, modifier = track("hexen")) { Text(on) }
         }
         if (ready) {
@@ -1098,18 +1122,18 @@ private fun DrawerFrameGenPage(host: MenuHost, a: DrawerActions, track: (String)
                 stringResource(R.string.hexen_detail_cost),
                 listOf(false to "128 × 64", true to "320 × 192"), effect.detail,
                 chipModifier = track("hexen-field"), onPick = effect::chooseDetail)
-            ChoiceRow(host, "hexen-strength", stringResource(R.string.hexen_strength), null,
+            ChoiceRow(host, "$key-strength", stringResource(R.string.hexen_strength), null,
                 com.droiddeck.launcher.hexenStrengths.map { it to "$it%" }, effect.strength,
                 chipModifier = track("hexen-strength"), onPick = effect::adjust)
-            ChoiceRow(host, "hexen-view", stringResource(R.string.hexen_view), null,
+            ChoiceRow(host, "$key-view", stringResource(R.string.hexen_view), null,
                 listOf(false to stringResource(R.string.hexen_full), true to stringResource(R.string.hexen_split)),
                 effect.split, chipModifier = track("hexen-view"), onPick = effect::compare)
-            if (!effect.gpu) ChoiceRow(host, "hexen-rate", stringResource(R.string.hexen_rate), null,
+            if (nss || !effect.gpu) ChoiceRow(host, "$key-rate", stringResource(if (nss) R.string.nss_rate else R.string.hexen_rate), null,
                 listOf(5, 10, 15, 20, 30).map { it to "$it Hz" }, effect.rate,
                 chipModifier = track("hexen-rate"), onPick = effect::setLimit)
-            if (!effect.gpu) ToggleRow(host, "hexen-motion", stringResource(R.string.hexen_motion),
+            if (nss || !effect.gpu) ToggleRow(host, "$key-motion", stringResource(if (nss) R.string.nss_motion else R.string.hexen_motion),
                 null, effect.stabilize, chipModifier = track("hexen-motion"), onChange = effect::setStabilization)
-            if (effect.gpu) {
+            if (effect.gpu && !nss) {
                 ChoiceRow(host, "hexen-duty", stringResource(R.string.hexen_duty), stringResource(R.string.hexen_gpu_cost),
                     listOf(0 to stringResource(R.string.hexen_manual), 10 to "10%", 20 to "20%", 35 to "35%"),
                     effect.duty, chipModifier = track("hexen-duty"), onPick = effect::chooseDuty)
@@ -1119,7 +1143,7 @@ private fun DrawerFrameGenPage(host: MenuHost, a: DrawerActions, track: (String)
                     }
                 }
             }
-            SettingsRow(stringResource(R.string.hexen_float), null) {
+            SettingsRow(stringResource(if (nss) R.string.nss_float else R.string.hexen_float), null) {
                 PadTextButton(onClick = effect::toggleStats, modifier = track("hexen-stats")) {
                     Text(stringResource(if (effect.showStats) R.string.hexen_on else R.string.hexen_off))
                 }
@@ -1141,7 +1165,7 @@ private fun DrawerDisplayPage(host: MenuHost, a: DrawerActions, track: (String) 
             stringResource(R.string.setup_fullscreen_on),
             FullscreenMode.entries.map { it to stringResource(it.label) }, a.fullscreenMode,
             chipModifier = track("session-fullscreen"), onPick = a.onFullscreenMode)
-        if (a.steam) PicturePositionRow(host, a.picturePosition, track("picture-position"), onPick = a.onPicturePosition)
+        if (a.steam || a.desktop) PicturePositionRow(host, a.picturePosition, track("picture-position"), onPick = a.onPicturePosition)
     }
     val filters = SessionPrefs.upscalerChoices(LocalContext.current)
     val integer = stringResource(if (a.integerScaling) R.string.display_scaling_integer else R.string.display_scaling_fit)
