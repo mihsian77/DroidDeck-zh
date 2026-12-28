@@ -35,7 +35,7 @@ internal class XboxInstaller(
         val content = !item.extra["baseId"].isNullOrBlank()
         if (content) {
             check(!XboxRuntime.isActive(item.extra["baseId"].orEmpty())) { app.getString(R.string.xbox_ui_close_base_before_content) }
-            check(item.id in XboxManifest.read(XboxContent.base(app, item).folder).related) { app.getString(R.string.xbox_ui_content_not_related) }
+            check(item.id in XboxManifest.read(XboxContent.base(app, item).folder, app).related) { app.getString(R.string.xbox_ui_content_not_related) }
             val base = XboxContent.base(app, item)
             require(folder.canonicalPath == base.folder.canonicalPath + "/.xbox-content/${item.id}")
             val installed = File(folder, ".droiddeck-content.json")
@@ -118,7 +118,7 @@ internal class XboxInstaller(
                     StoresState.logLine("Xbox: install folder holds ${folder.list().orEmpty().sorted().take(MAX_ERROR_LINES).joinToString()}")
                 }.getOrThrow()
                 StoreInstalls.complete(app, folder, StoreGameSidecar(Store.XBOX, item.id, item.title, exe,
-                    installVersion = XboxManifest.read(folder).version, installedAt = System.currentTimeMillis(), cover = item.tallImageUrl, hero = item.imageUrl,
+                    installVersion = XboxManifest.read(folder, app).version, installedAt = System.currentTimeMillis(), cover = item.tallImageUrl, hero = item.imageUrl,
                     extra = item.extra + mapOf("contentId" to selected, "market" to market)))
             }
             if (legacy) runCatching { XboxInstallReceipt.acknowledge(folder, item.id, selected) }
@@ -181,6 +181,6 @@ internal class XboxInstaller(
             "content-device-name" -> com.droiddeck.launcher.R.string.stores_xbox_license_refused
             else -> null
         }
-        internal fun executable(folder: File): String = XboxManifest.executable(folder)
+        internal fun executable(folder: File, context: Context? = null): String = XboxManifest.executable(folder, context)
     }
 }

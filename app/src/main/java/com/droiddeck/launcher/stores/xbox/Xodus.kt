@@ -1,5 +1,6 @@
 package com.droiddeck.launcher.stores.xbox
 
+import com.droiddeck.launcher.R
 import android.content.Context
 import com.droiddeck.launcher.core.AddonPack
 import com.droiddeck.launcher.runtime.LinuxNetworkLinkComponent
@@ -47,7 +48,7 @@ internal object Xodus {
     }
 
     @Synchronized private fun stage(app: Context): File {
-        check(AddonPack.XBOX.await(app)) { "Couldn't download the Xbox components. Check your connection and try again." }
+        check(AddonPack.XBOX.await(app)) { app.getString(R.string.xbox_ui_download_components_failed) }
         val pack = AddonPack.XBOX.dir(app)
         val root = File(LinuxRuntime.rootDir(app), DIR.removePrefix("/"))
         val packaged = File(pack, "version").readText()
@@ -68,10 +69,10 @@ internal object Xodus {
     }
 
     fun start(app: Context, args: List<String>, service: Boolean = false, runtimeDirectory: File? = null, launchDirectory: File? = null, credentialGeneration: String? = null): Child {
-        check(LinuxRuntime.isInstalled(app)) { "Install the Linux runtime before using Xbox." }
+        check(LinuxRuntime.isInstalled(app)) { app.getString(R.string.xbox_ui_install_runtime_first) }
         val pack = stage(app)
         val binary = "$DIR/${if (service) "xodus-service" else "xodus-cli"}"
-        check(File(LinuxRuntime.rootDir(app), binary.removePrefix("/")).isFile) { "The Xbox backend is missing. Update the Linux runtime." }
+        check(File(LinuxRuntime.rootDir(app), binary.removePrefix("/")).isFile) { app.getString(R.string.xbox_ui_backend_missing) }
         val networkLink = LinuxNetworkLinkComponent(app, LinuxRuntime.rootDir(app))
         val credentials = XboxCredentials(app, credentialGeneration)
         try {
@@ -142,10 +143,10 @@ internal object Xodus {
                 } catch (t: Throwable) { readError = t; child.process.destroy() }
             }, "xbox-result").apply { start() }
             val diagnostic = diagnostics(child)
-            check(child.process.waitFor(timeout, TimeUnit.SECONDS)) { "Xbox request timed out. Try again." }
+            check(child.process.waitFor(timeout, TimeUnit.SECONDS)) { app.getString(R.string.xbox_ui_request_timeout) }
             reader.join(3000); diagnostic.join(3000)
-            check(readError == null && !reader.isAlive) { "Xbox returned an invalid response." }
-            check(child.process.exitValue() == 0) { "Xbox request failed. Check your account and network connection." }
+            check(readError == null && !reader.isAlive) { app.getString(R.string.xbox_ui_invalid_response) }
+            check(child.process.exitValue() == 0) { app.getString(R.string.xbox_ui_request_failed) }
             return JSONObject(output.toString("UTF-8"))
         }
     }

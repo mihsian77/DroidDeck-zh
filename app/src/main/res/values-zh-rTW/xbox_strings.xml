@@ -185,4 +185,14 @@
     <string name="xbox_ui_installer_not_exit">Xbox 安裝程式未結束。</string>
     <string name="xbox_ui_cloud_region_missing">沒有可用的 Xbox Cloud Gaming 區域</string>
     <string name="xbox_ui_cloud_answered">Xbox Cloud Gaming 回傳狀態碼 %1$d</string>
+    <string name="xbox_ui_install_runtime_first">使用 Xbox 前请先安装 Linux 运行时。</string>
+    <string name="xbox_ui_backend_missing">缺少 Xbox 后端，请更新 Linux 运行时。</string>
+    <string name="xbox_ui_request_timeout">Xbox 请求超时，请重试。</string>
+    <string name="xbox_ui_invalid_response">Xbox 返回了无效响应。</string>
+    <string name="xbox_ui_request_failed">Xbox 请求失败，请检查账号和网络连接。</string>
+    <string name="xbox_ui_manifest_missing">游戏清单缺失或不唯一。</string>
+    <string name="xbox_ui_manifest_dtd">Xbox 游戏清单不能包含 DTD。</string>
+    <string name="xbox_ui_manifest_complex">Xbox 游戏清单过于复杂。</string>
+    <string name="xbox_ui_manifest_invalid">Xbox 游戏清单无效。</string>
+    <string name="xbox_ui_launch_path_missing">Xbox 启动路径缺失或不唯一。</string>
 </resources>
