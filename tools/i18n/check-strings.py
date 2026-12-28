@@ -98,23 +98,34 @@ def collect_strings(root, locale_dir):
     return merged, dupes
 
 
+LOCALE_DIRS = ("values-zh-rCN", "values-zh-rHK", "values-zh-rTW")
+
+
 def check_i18n(root):
     bad = 0
     en, en_dupes = collect_strings(root, "values")
-    zh, zh_dupes = collect_strings(root, "values-zh-rCN")
-    if not en or not zh:
-        return fail("找不到 values 或 values-zh-rCN 下的字符串资源")
-    for key, first, second in en_dupes + zh_dupes:
+    if not en:
+        return fail("找不到 values 下的字符串资源")
+    for key, first, second in en_dupes:
         bad |= fail(f"同名资源跨文件重复: {key}（{first} 与 {second}）")
-    for key in sorted(set(en) - set(zh)):
-        bad |= fail(f"英文有、中文没有: {key}")
-    for key in sorted(set(zh) - set(en)):
-        bad |= fail(f"中文有、英文没有: {key}")
-    for key in sorted(set(en) & set(zh)):
-        if set(PH_RE.findall(en[key])) != set(PH_RE.findall(zh[key])):
-            bad |= fail(f"占位符不一致: {key}")
+    counts = []
+    for locale in LOCALE_DIRS:
+        zh, zh_dupes = collect_strings(root, locale)
+        if not zh:
+            bad |= fail(f"找不到 {locale} 下的字符串资源")
+            continue
+        for key, first, second in zh_dupes:
+            bad |= fail(f"{locale} 同名资源跨文件重复: {key}（{first} 与 {second}）")
+        for key in sorted(set(en) - set(zh)):
+            bad |= fail(f"{locale} 英文有、中文没有: {key}")
+        for key in sorted(set(zh) - set(en)):
+            bad |= fail(f"{locale} 中文有、英文没有: {key}")
+        for key in sorted(set(en) & set(zh)):
+            if set(PH_RE.findall(en[key])) != set(PH_RE.findall(zh[key])):
+                bad |= fail(f"{locale} 占位符不一致: {key}")
+        counts.append(f"{locale} {len(zh)}")
     if not bad:
-        print(f"字符串资源干净：en {len(en)} 条，zh {len(zh)} 条（含分文件）")
+        print(f"字符串资源干净：en {len(en)} 条（含分文件）；" + "、".join(counts))
     return bad
 
 
