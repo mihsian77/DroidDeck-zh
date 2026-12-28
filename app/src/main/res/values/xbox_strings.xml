@@ -185,4 +185,14 @@ Failed while %1$s: %2$s%3$s</string>
     <string name="xbox_ui_installer_not_exit">Xbox installer did not exit.</string>
     <string name="xbox_ui_cloud_region_missing">No Xbox Cloud Gaming region</string>
     <string name="xbox_ui_cloud_answered">Xbox Cloud Gaming answered %1$d</string>
+    <string name="xbox_ui_install_runtime_first">Install the Linux runtime before using Xbox.</string>
+    <string name="xbox_ui_backend_missing">The Xbox backend is missing. Update the Linux runtime.</string>
+    <string name="xbox_ui_request_timeout">Xbox request timed out. Try again.</string>
+    <string name="xbox_ui_invalid_response">Xbox returned an invalid response.</string>
+    <string name="xbox_ui_request_failed">Xbox request failed. Check your account and network connection.</string>
+    <string name="xbox_ui_manifest_missing">Missing or ambiguous game manifest.</string>
+    <string name="xbox_ui_manifest_dtd">Xbox game manifests cannot contain a DTD.</string>
+    <string name="xbox_ui_manifest_complex">Xbox game manifest is too complex.</string>
+    <string name="xbox_ui_manifest_invalid">Invalid Xbox game manifest.</string>
+    <string name="xbox_ui_launch_path_missing">Missing or ambiguous Xbox launch path.</string>
 </resources>

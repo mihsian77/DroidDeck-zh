@@ -20,7 +20,7 @@ internal object XboxContent {
         val app = context.applicationContext
         Thread({
             try {
-                val manifest = XboxManifest.read(base.folder)
+                val manifest = XboxManifest.read(base.folder, app)
                 check(manifest.storeId.matches(Regex("[A-Z0-9]{12}"))) { app.getString(R.string.xbox_ui_no_valid_store_id) }
                 val account = StoreAccounts.signedInAs(app, Store.XBOX) ?: error(app.getString(R.string.xbox_ui_sign_in_xbox_first))
                 val market = base.sidecar.extra["market"] ?: Xodus.market()
@@ -94,8 +94,8 @@ internal object XboxContent {
 
     fun complete(context: Context, item: CatalogItem, folder: File) {
         val base = base(context, item)
-        val parent = XboxManifest.read(base.folder)
-        val content = XboxManifest.read(folder)
+        val parent = XboxManifest.read(base.folder, app)
+        val content = XboxManifest.read(folder, context)
         check(item.id in parent.related && content.storeId == item.id && content.dependency == parent.name && content.publisher == parent.publisher && item.extra["family"].orEmpty().startsWith(content.name + "_")) {
             context.getString(R.string.xbox_ui_downloaded_content_foreign)
         }

@@ -1,5 +1,7 @@
 package com.droiddeck.launcher.stores.xbox
 
+import android.content.Context
+import com.droiddeck.launcher.R
 import java.io.File
 import org.xmlpull.v1.XmlPullParser
 
@@ -15,14 +17,15 @@ internal object XboxManifest {
     private const val APP_MODEL = "windowsApp"
     private val directBehaviors = setOf("packagedClassicApp", "win32App")
 
-    fun read(folder: File): Info {
+    fun read(folder: File, context: Context? = null): Info {
+        fun text(id: Int, fallback: String) = context?.getString(id) ?: fallback
         // Both manifests are read the same way: an identity, an executable path and,
         // for a Store package, related content.
         val files = folder.listFiles().orEmpty()
         val config = files.filter { it.name.equals(GAME_CONFIG, true) && it.isFile }
         val legacy = files.filter { it.name.equals(APPX_MANIFEST, true) && it.isFile }
         val manifests = config.ifEmpty { legacy }
-        require(manifests.size == 1) { "Missing or ambiguous game manifest." }
+        require(manifests.size == 1) { text(R.string.xbox_ui_manifest_missing, "Missing or ambiguous game manifest.") }
         val manifest = manifests.single()
         val rootTag = if (config.isEmpty()) "Package" else "Game"
         require(manifest.length() <= 1_048_576)
@@ -44,9 +47,9 @@ internal object XboxManifest {
             while (true) {
                 when (parser.nextToken()) {
                     XmlPullParser.END_DOCUMENT -> break
-                    XmlPullParser.DOCDECL -> error("Xbox game manifests cannot contain a DTD.")
+                    XmlPullParser.DOCDECL -> error(text(R.string.xbox_ui_manifest_dtd, "Xbox game manifests cannot contain a DTD."))
                     XmlPullParser.START_TAG -> {
-                        require(++elements <= 10_000 && parser.depth <= 64) { "Xbox game manifest is too complex." }
+                        require(++elements <= 10_000 && parser.depth <= 64) { text(R.string.xbox_ui_manifest_complex, "Xbox game manifest is too complex.") }
                         if (parser.depth == 1) { require(!root && parser.name == rootTag); root = true }
                         when (parser.name) {
                             "Identity" -> identities.add(listOf(attribute("Name"), attribute("Publisher"), attribute("Version")))
@@ -69,12 +72,12 @@ internal object XboxManifest {
                 }
             }
         }
-        require(root && identities.size <= 1 && storeIds.size <= 1 && dependencies.size <= 1) { "Invalid Xbox game manifest." }
+        require(root && identities.size <= 1 && storeIds.size <= 1 && dependencies.size <= 1) { text(R.string.xbox_ui_manifest_invalid, "Invalid Xbox game manifest.") }
         val ids = related.distinct()
         require(ids.size <= 128 && ids.all { it.matches(Regex("[A-Z0-9]{12}")) })
         val entry = entryPoints.distinct()
         val behavior = behaviors.distinct()
-        require(entry.size <= 1 && behavior.size <= 1) { "Invalid Xbox game manifest." }
+        require(entry.size <= 1 && behavior.size <= 1) { text(R.string.xbox_ui_manifest_invalid, "Invalid Xbox game manifest.") }
         val identity = identities.singleOrNull()
         return Info(storeIds.singleOrNull().orEmpty(), identity?.get(0).orEmpty(), identity?.get(1).orEmpty(), identity?.get(2).orEmpty(),
             dependencies.singleOrNull().orEmpty(), ids, entries, entry.singleOrNull().orEmpty(), behavior.singleOrNull().orEmpty())
@@ -97,8 +100,8 @@ internal object XboxManifest {
         return info.entryPoint.isNotEmpty() && !info.entryPoint.equals(FULL_TRUST, true)
     }
 
-    fun executable(folder: File): String {
-        val listed = read(folder).executables
+    fun executable(folder: File, context: Context? = null): String {
+        val listed = read(folder, context).executables
         for (path in listed) {
             require(!path.startsWith('/') && !path.contains(':') && path.split('/').none { it == ".." || it.isEmpty() })
             val file = path.split('/').fold<String, File?>(folder) { dir, part ->
@@ -107,8 +110,8 @@ internal object XboxManifest {
             require(file.canonicalPath.startsWith(folder.canonicalPath + File.separator))
             if (file.isFile) return forwarded(folder, file) ?: file.relativeTo(folder).invariantSeparatorsPath
         }
-        require(listed.isEmpty()) { "Missing or ambiguous Xbox launch path." }
-        error("The Xbox package has no supported PC launch executable.")
+        require(listed.isEmpty()) { context?.getString(R.string.xbox_ui_launch_path_missing) ?: "Missing or ambiguous Xbox launch path." }
+        error(context?.getString(R.string.xbox_ui_no_supported_exe) ?: "The Xbox package has no supported PC launch executable.")
     }
 
     private fun forwarded(folder: File, launcher: File): String? = try {
