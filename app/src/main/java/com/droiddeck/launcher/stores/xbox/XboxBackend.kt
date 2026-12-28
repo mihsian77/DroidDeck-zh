@@ -119,7 +119,7 @@ object XboxBackend : StoreBackend {
         Thread({
             runCatching { XboxCatalog.featured(access) }.onSuccess { games ->
                 if (current == generation) StoresState.post { StoresState.shelves[store] = StoreShelves(trending = games) }
-            }.onFailure { if (current == generation) StoresState.post { StoresState.problems[store] = app.getString(R.string.xbox_ui_ms_store_unreachable) } }
+            }.onFailure { if (current == generation) StoresState.post { StoresState.problems[store] = context.getString(R.string.xbox_ui_ms_store_unreachable) } }
         }, "xbox-store").start()
     }
 
